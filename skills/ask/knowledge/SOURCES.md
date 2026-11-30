@@ -1,13 +1,13 @@
 ---
 bundle_version: 0.6.0
-synced_at: 2026-11-30T14:33:08.675Z
+synced_at: 2026-11-30T16:42:01.147Z
 latest_ep: 16
 latest_episode: 16
 ---
 
 # 出处与版本
 
-同步时间：2026-11-30T14:33:08.675Z
+同步时间：2026-11-30T16:42:01.147Z
 随包版本：0.6.0
 最新一集：EP16（取自《落地指南》附录 EP Review 的最后一节）
 
@@ -20,7 +20,7 @@ latest_episode: 16
 
 | 文件 | 标题 | 源文件 | 源字节 | 包内字节 | 包内 sha256（前 12 位） |
 |---|---|---|---:|---:|---|
-| `so101-guide.md` | 偃师傅的 SO-101 落地指南 | `偃师傅的SO101落地指南.md` | 232474 | 222490 | `836bc49e0056` |
+| `so101-guide.md` | 偃师傅的 SO-101 落地指南 | `偃师傅的SO101落地指南.md` | 241766 | 228687 | `9fbbd2d98cd6` |
 | `pc-checkup.md` | 偃师傅的电脑体检指南 | `偃师傅的电脑体检指南.md` | 7019 | 6984 | `45b634a59a06` |
 | `github-signup.md` | GitHub 注册指南 | `GitHub注册指南.md` | 7862 | 7703 | `0d7daead4f98` |
 | `dsh-install.md` | DeepSeek Harness 安装指南 | `DeepSeek-Harness安装指南.md` | 5654 | 5654 | `388aa5909ff6` |
