@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""看一眼 SO-101 学员的项目，判断他做到哪一步了。
+"""看一眼 SO-101 学员的项目，判断他做到哪一步了（覆盖 EP1–EP16 与模块 4 VLA 预习）。
 
 只读文件状态，不开任何设备、不碰串口与相机、不执行仓里的程序。
 跨平台，只用标准库。
@@ -118,31 +118,100 @@ def is_lerobot_dataset(path: Path) -> bool:
     return (path / "meta" / "info.json").is_file()
 
 
-def find_datasets(candidates: list[Path]) -> list[dict]:
-    """在候选根下找数据集。⛔ 不能只看「有子目录」——~/.cache/huggingface/lerobot 里有
-    calibration、videos 这些 LeRobot 自己的缓存目录，那样会把没录过数据的人判成「已经录完了」。"""
+def find_datasets(candidates: list[Path], max_depth: int = 3) -> list[dict]:
+    """在候选根下找数据集（支持至多 3 层嵌套，兼容 datasets/vla/snack_sorting/sort_train）。
+
+    ⛔ 不能只看「有子目录」——~/.cache/huggingface/lerobot 里有 calibration、videos
+    这些 LeRobot 自己的缓存目录，那样会把没录过数据的人判成「已经录完了」。"""
     found: list[dict] = []
     seen: set[str] = set()
+    skip = {".git", "__pycache__", "videos", "data", "meta"}
     for base in candidates:
         if not base.is_dir():
             continue
         hits: list[Path] = []
-        if is_lerobot_dataset(base):
-            hits.append(base)
-        for child in sorted(p for p in base.iterdir() if p.is_dir()):
-            if is_lerobot_dataset(child):
-                hits.append(child)
+        base_depth = len(base.parts)
+        for dirpath, dirs, _files in os.walk(base):
+            here = Path(dirpath)
+            if is_lerobot_dataset(here):
+                hits.append(here)
+                dirs[:] = []
                 continue
-            # 缓存目录常见的是两级：<user>/<dataset>
-            for grandchild in sorted(p for p in child.iterdir() if p.is_dir()):
-                if is_lerobot_dataset(grandchild):
-                    hits.append(grandchild)
-        names = [f"{p.parent.name}/{p.name}" if p.parent != base else p.name for p in hits]
+            if len(here.parts) - base_depth >= max_depth:
+                dirs[:] = []
+                continue
+            dirs[:] = sorted(d for d in dirs if d not in skip)
+        names = [
+            str(p.relative_to(base)).replace("\\", "/") if p != base else base.name
+            for p in sorted(hits)
+        ]
         names = [n for n in names if n not in seen]
         if names:
             seen.update(names)
-            found.append({"where": str(base), "names": names[:20]})
+            found.append({"where": str(base), "names": names[:25]})
     return found
+
+
+def find_training_runs(repo: Path) -> list[dict]:
+    """查找 outputs/train/* 以及 outputs/* 下含 checkpoints/ 的训练输出目录。"""
+    runs: list[dict] = []
+    seen: set[Path] = set()
+    for base in (repo / "outputs" / "train", repo / "outputs"):
+        if not base.is_dir():
+            continue
+        for run in sorted(p for p in base.iterdir() if p.is_dir()):
+            if run.name == "train" and base == repo / "outputs":
+                continue
+            ckpts = run / "checkpoints"
+            if base == repo / "outputs" and not ckpts.is_dir():
+                continue
+            resolved = run.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            rel_name = str(run.relative_to(repo / "outputs")).replace("\\", "/")
+            runs.append({
+                "run": rel_name,
+                "checkpoints": sorted(p.name for p in ckpts.iterdir()) if ckpts.is_dir() else [],
+            })
+    return runs
+
+
+def find_vla_policies(repo: Path) -> list[str]:
+    """在 policies/ 与 models/ 下浅扫已下载或训出的 VLA 模型包（认 config.json + model.safetensors/pretrained_model）。"""
+    hits: list[str] = []
+    for sub in ("policies", "models"):
+        root = repo / sub
+        if not root.is_dir():
+            continue
+        base_depth = len(root.parts)
+        for dirpath, dirs, files in os.walk(root):
+            here = Path(dirpath)
+            if here.name == "so101" and here.parent == repo / "models":
+                dirs[:] = []
+                continue
+            if "config.json" in files and (
+                "model.safetensors" in files
+                or "policy_preprocessor.json" in files
+                or any(f.endswith(".safetensors") for f in files)
+            ):
+                hits.append(str(here.relative_to(repo)).replace("\\", "/"))
+                dirs[:] = []
+                continue
+            if len(here.parts) - base_depth >= 3:
+                dirs[:] = []
+                continue
+            dirs[:] = sorted(d for d in dirs if d not in {".git", "__pycache__"})
+    return sorted(hits)[:20]
+
+
+def detect_sorting_factory(repo: Path) -> str | None:
+    """检查同级或上一级目录是否克隆了独立仓 alice-sorting-factory。"""
+    for parent in (repo.parent, repo.parent.parent):
+        cand = parent / "alice-sorting-factory"
+        if cand.is_dir() and ((cand / "core-harness").is_dir() or (cand / "Makefile").is_file()):
+            return str(cand.resolve())
+    return None
 
 
 def scan(repo: Path) -> dict:
@@ -201,22 +270,38 @@ def scan(repo: Path) -> dict:
     out["datasets"] = find_datasets(
         [repo / "datasets", repo / "data", Path.home() / ".cache" / "huggingface" / "lerobot"]
     )
-
-    train_root = repo / "outputs" / "train"
-    runs = []
-    if train_root.is_dir():
-        for run in sorted(p for p in train_root.iterdir() if p.is_dir()):
-            ckpts = run / "checkpoints"
-            runs.append({"run": run.name, "checkpoints": sorted(p.name for p in ckpts.iterdir()) if ckpts.is_dir() else []})
-    out["training_runs"] = runs
-
+    out["training_runs"] = find_training_runs(repo)
     out["act_task_tooling"] = (repo / "ACT-1-Pick").is_dir()
+    out["act_finetune_tooling"] = (
+        (repo / "ACT-1-Pick" / "finetune").is_dir()
+        or any("finetune" in r["run"].lower() for r in out["training_runs"])
+    )
+
+    vla_dir = repo / "VLA"
+    nb_dir = repo / "notebooks"
+    out["vla_tooling"] = {
+        "vla_dir": vla_dir.is_dir(),
+        "collection": (vla_dir / "collection").is_dir(),
+        "training": (vla_dir / "training").is_dir(),
+        "evaluation": (vla_dir / "evaluation").is_dir(),
+        "rollout": (vla_dir / "rollout").is_dir(),
+        "notebooks": sorted(p.name for p in nb_dir.glob("*.ipynb")) if nb_dir.is_dir() else [],
+    }
+    records_vla = repo / "records" / "vla"
+    out["vla_records"] = len(list(records_vla.rglob("recording.json"))) if records_vla.is_dir() else 0
+    out["vla_datasets"] = find_datasets([repo / "datasets" / "vla"])
+    out["vla_policies"] = find_vla_policies(repo)
+    out["sorting_factory"] = detect_sorting_factory(repo)
 
     # 阶段推断：每条都带证据，判断权交回给模型和用户
     if not out["is_course_repo"]:
         out["stage"] = {"label": "这不像课程仓", "evidence": ["没找到 Bringup/ Cameras/ Teleop/ Cartesian/，README 里也没有课程字样"]}
         return out
 
+    has_vla_runs = any(
+        any(k in r["run"].lower() for k in ("smolvla", "pi05", "groot", "vla", "sort"))
+        for r in out["training_runs"]
+    )
     if not out["venv"]:
         stage = ("EP3 之前：环境还没建", ".venv/ 不在")
     elif not (calibration["follower"] and calibration["leader"]):
@@ -231,10 +316,19 @@ def scan(repo: Path) -> dict:
         stage = ("EP10–11：相机还没配", "cameras.json 不在")
     elif not out["datasets"]:
         stage = ("EP12：录制数据集", "cameras.json 有了，但没找到数据集目录")
-    elif not out["training_runs"]:
-        stage = ("EP13：开始训练", f"有数据集（{out['datasets'][0]['names'][:3]}），outputs/train/ 还是空的")
+    elif not out["training_runs"] and not out["vla_datasets"] and not out["vla_policies"]:
+        stage = ("EP13：开始训练 ACT", f"有数据集（{out['datasets'][0]['names'][:3]}），outputs/ 还没有训练输出")
+    elif out["sorting_factory"] and (has_vla_runs or out["vla_policies"]):
+        stage = ("模块 4 预习 · 零食分拣工厂联调", f"检测到 VLA 策略/训练产物，且同级存在 alice-sorting-factory（{out['sorting_factory']}）")
+    elif has_vla_runs or out["vla_policies"]:
+        ev_items = [r["run"] for r in out["training_runs"]][:3] + out["vla_policies"][:3]
+        stage = ("模块 4 预习 · VLA 离线选点与安全部署", f"检测到 VLA 模型或训练输出：{ev_items}")
+    elif out["vla_datasets"] or out["vla_records"]:
+        stage = ("模块 4 预习 · VLA 数据清洗审计与训练", f"检测到 VLA 数据集/录证（vla_datasets={len(out['vla_datasets'])}, records={out['vla_records']}）")
+    elif any("finetune" in r["run"].lower() for r in out["training_runs"]):
+        stage = ("EP16 附近：ACT 新机位微调验收，或准备进入模块 4 VLA 预习", f"检测到微调训练输出：{[r['run'] for r in out['training_runs']][:4]}")
     else:
-        stage = ("训练跑过了：下一步是离线评估与真机验收", f"outputs/train/ 里有 {[r['run'] for r in out['training_runs']]}")
+        stage = ("EP13–EP16：ACT 离线评估、真机验收或新机位微调", f"outputs/ 里有 {[r['run'] for r in out['training_runs']][:5]}")
     out["stage"] = {"label": stage[0], "evidence": [stage[1]]}
     return out
 
@@ -276,8 +370,18 @@ def render(state: dict) -> str:
         for r in state["training_runs"]:
             lines.append(f"训练输出：{r['run']}（检查点 {', '.join(r['checkpoints']) or '无'}）")
     else:
-        lines.append("训练输出 outputs/train/：✗")
+        lines.append("训练输出 outputs/：✗")
     lines.append(f"ACT-1-Pick 工装：{mark(state['act_task_tooling'])}")
+
+    vla = state.get("vla_tooling", {})
+    if vla.get("vla_dir") or vla.get("notebooks"):
+        mods = [k for k in ("collection", "training", "evaluation", "rollout") if vla.get(k)]
+        lines.append(f"VLA 工装（模块 4 预习）：{', '.join(mods) or '无'} · Colab 模板 {len(vla.get('notebooks', []))} 份")
+    if state.get("vla_policies"):
+        lines.append(f"本地 VLA 策略包：{', '.join(state['vla_policies'][:6])}")
+    if state.get("sorting_factory"):
+        lines.append(f"零食分拣工厂独立仓：{state['sorting_factory']}")
+
     lines.append("")
     lines.append(f"推断阶段：{state['stage']['label']}")
     for ev in state["stage"]["evidence"]:
