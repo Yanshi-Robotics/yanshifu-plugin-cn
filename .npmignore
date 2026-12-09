@@ -1,3 +1,15 @@
-# npm pack 只看这个文件，不看 .gitignore —— Python 缓存必须在这里挡一次
+# npm pack 只看这个文件，不看 .gitignore —— 临时文件、PDF、包产物与 Python 缓存都在这里拦住
+temp/
+*.pdf
+**/*.pdf
+*.tgz
+**/*.tgz
+*.sha256
+**/*.sha256
 __pycache__/
+**/__pycache__/
+**/__pycache__/**
 *.pyc
+**/*.pyc
+.DS_Store
+**/.DS_Store

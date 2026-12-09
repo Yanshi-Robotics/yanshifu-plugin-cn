@@ -1,0 +1,20 @@
+{
+  "season_id": "s1-so101",
+  "title": "《一起手搓机器人》第一季 · SO-101",
+  "robot": "SO-101 (6-DoF Leader + Follower)",
+  "status": "active",
+  "latest_episode": "18",
+  "baseline": {
+    "python": "3.12",
+    "lerobot": "0.6.1",
+    "dataset_schema": "v3.0",
+    "so_arm100_commit": "7629d2a"
+  },
+  "guide_file": "so101-guide.md",
+  "public_repos": [
+    "https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101",
+    "https://github.com/Yanshi-Robotics/alice-sorting-factory",
+    "https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101-PingPong-RL-Sim2Real"
+  ],
+  "notes": "涵盖 EP1–EP18 正式更新、模块 4 其余 VLA 与分拣工厂预习、V2 三模型公开权重与乒乓球 Sim2Real RL 公开测试台。"
+}

@@ -89,278 +89,56 @@
 
 ## 三、做好准备：打印与购买机械臂所需的一切内容
 
-**抖音橱窗入口**：打开“偃师傅造机器人”抖音主页点击橱窗进入（中国境内发货，标价以商品页实时为准；某版本未显示即已售罄，通常 1 至 3 天内补货）。自 2026 年 11 月第三代升级起，原单卖的同步配件、3D 打印件与 TPU 柔性夹爪全部整合为内置标配或随箱免费赠品，不再拆卖散件。所有套件均为开源 DIY 散件包，需自行组装、接线与校准，不含电脑、显示器、手柄与云端算力。
+**抖音橱窗与开源说明**：打开抖音“偃师傅造机器人”主页点击橱窗进入。店铺现聚焦**项目与软件增值服务**，第一季仅提供在售**完整学习套件**（¥3280），随箱附赠 **¥1,000 项目代金券**（满 ¥1,000 的偃师造物项目、集训营或工作坊均可抵扣，单个限用 1 张、不叠加、长期有效；专项小班见第三章“项目介绍”）。硬件方案保持开源，同时寻找合适的硬件合作商家；全部自行采购链接与开源 3D 打印文件收在后文第 3.1 节。套件为开源 DIY 散件包，需自行组装、接线与校准，不含电脑、显示器、手柄与云端算力；中国境内发货，标价与库存以商品页实时为准。
 
 〔配图：整臂装配实拍.jpg〕
 
-SO-101 主从双臂整机装配参考（Leader 遥操作主臂 ＋ Follower 6 自由度执行从臂）
+SO-101 主从双臂整机装配参考（Leader 主臂 ＋ Follower 6 自由度从臂）
 
 〔配图：TPU柔性夹爪抓物实拍.png〕
 
-从臂配随箱白色 TPU 柔性夹爪实机抓取效果（第三代三档套件全系免费附赠）
+从臂配随箱白色 TPU 柔性夹爪实机抓取效果（随箱免费附赠）
 
-##### 基础套件 · 无电机整合包
+| 配置与核心权益 | 偃师造物 SO-101 完整学习套件（¥3280 · 第一季唯一在售） |
+|---|---|
+| 双臂核心硬件底座 | 12 台原盒飞特 7.4 V 总线舵机（C001×7、C044×2、C046×3，原盒含舵盘、螺丝与 12 根三针总线线；请保留原盒至装完以便区分减速比）、23 件白色 PETG 标准结构件（官方提交 `7629d2a`）、HF867-720P 无畸变广角双摄、微雪驱动板 ×2、5 V / 4 A 电源 ×2、USB-C 线 ×4（2 装机 2 备用）、德力西 3 寸重型 G 字夹 ×4 与桌夹式悬臂相机架 |
+| 随箱免费五大赠品 | 同步配件套装（腕部支架、俯视转接件、控制板平台及 M2.5/M3 备用五金）、白色 TPU 柔性夹爪 1 套、夹爪防滑垫 ×2、白色迷你分拣筐 ×3、适配 #0/#1 十字螺丝刀 ×1 |
+| 软件与知识底座（永久） | 第一季互动学习中心（3D 拆解、端口参数联动与 ACT 实验台，含该季后续更新）与四维知识底座（787 条机器人知识笔记、190 篇中英双语论文精读、128 张前沿研究看板、11 类 39 项工具与知识库） |
+| 装配容错补件保障 | 收货后 12 个月内享 3 次非电子件装配损坏免费包邮补发（覆盖结构件、同步件、五金、TPU 夹爪与防滑垫，不占用开箱缺错坏补发） |
+| 项目代金券权益 | 随箱附赠 **¥1,000 项目代金券**，满 ¥1,000 的偃师造物项目、集训营与工作坊均可抵扣 ¥1,000（单个限用 1 张、不叠加、长期有效）；报名第三章首期专项计划立减 ¥1,000 |
 
-**¥808**
+#### 专属软件增值、售后保障与排障
 
-适合**已有 12 台飞特舵机**的股东：配齐除舵机外的全套结构件、双摄、驱动供电、桌面重型固定件与五大随箱赠品。
-
-##### 标准套件 · 全套纯硬件包
-
-**¥2180**
-
-适合**一步配齐双臂全套硬件**的股东：含 12 台飞特原盒总线舵机与全套配件，照公开节目与本指南独立装机实验。
-
-##### 完整学习套件 · 硬件＋资料＋补件
-
-**¥3280**
-
-适合**零基础系统推进**的股东：全套纯硬件 ＋ 互动 3D/交互课件与知识底座永久权限 ＋ 12 个月 3 次非电子件装坏免费补件。
-
-| 核心配置与服务 | 基础套件 ¥808 | 标准套件 ¥2180 | 完整学习套件 ¥3280 |
-|---|---|---|---|
-| 飞特 7.4 V 总线舵机（12 台原盒含舵盘、螺丝、三针线） | 需自备 12 台 | ● 含 12 台原盒 | ● 含 12 台原盒 |
-| 白色 PETG 标准结构件（Leader 12 ＋ Follower 11） | ● 23 件全配 | ● 23 件全配 | ● 23 件全配 |
-| 杰锐微通 HF867-720P 无畸变广角双摄（俯视＋腕部） | ● 2 台 | ● 2 台 | ● 2 台 |
-| 微雪驱动板 ×2 ＋ 5 V / 4 A 电源 ×2 ＋ USB-C 线 | ● 含 2 根线 | ● 含 4 根（2 备） | ● 含 4 根（2 备） |
-| 德力西 3 寸黑色重型 G 字夹 ×4 ＋ 桌夹式悬臂相机架 | ● 标配 | ● 标配 | ● 标配 |
-| 全系随箱免费五大赠品（同步件/TPU夹爪/防滑垫/3筐/螺丝刀） | ● 5 项全赠 | ● 5 项全赠 | ● 5 项全赠 |
-| 第一季互动学习中心（3D/交互课件）＋ 四维知识底座 | — | — | ● 永久可用 |
-| 收货后 12 个月非电子件装配损坏免费包邮补件 | — | — | ● 3 次免费补发 |
-
-### 3.1 核心硬件与五大随箱赠品实物一览
-
-第三代三档套件共享同一套经过验证的硬件底座（仅基础套件不含 12 台飞特舵机与 2 根备用 USB 线），并在所有档位中全额随箱附赠五项实操高频配件，拆箱后无需再零碎补买支架、垫片或工具。
-
-#### 一、核心硬件三组标配
-
-〔配图：标准结构件-23件白底.png〕
-
-##### 23 件白色 PETG 标准结构件
-
-主臂 Leader 12 件 ＋ 从臂 Follower 11 件，严格按官方 `SO-ARM100` 提交 `7629d2a` 开源模型切片打印。
-
-〔配图：电子配件-白底.png〕
-
-##### 舵机、双摄、驱动与供电
-
-飞特 ST-3215 总线舵机（标准/完整档含 12 台原盒）、HF867-720P 无畸变双摄、微雪驱动板 ×2、5 V / 4 A 电源 ×2 与 USB 线。
-
-〔配图：桌面重型固定-白底.png〕
-
-##### 重型桌面夹具与悬臂相机架
-
-第三代升级配发德力西 3 寸黑色碳钢重型 G 字夹 ×4（夹稳双臂底座防晃动）与桌夹式悬臂相机支架 ×1（固定俯视摄像头）。
-
-#### 二、全系随箱免费五大赠品（三档通用，不另收费）
-
-〔配图：同步配件-三件白底.png〕
-
-##### 赠 1 · 同步配件套装
-
-腕部支架窄版×1、俯视转接件×1、沉槽控制板平台×2 及备用五金
-
-〔配图：柔性夹爪-白色FDM.png〕
-
-##### 赠 2 · TPU 柔性夹爪
-
-白色柔性夹爪 1 套（固定爪 ＋ 活动爪各 1 件），贴合异形零食与方块
-
-〔配图：夹爪防滑垫.png〕
-
-##### 赠 3 · 夹爪防滑垫
-
-防滑硅胶纹理垫 ×2 片，贴于标准硬质夹爪内侧提升抓取摩擦力
-
-〔配图：迷你购物筐.png〕
-
-##### 赠 4 · 桌面分拣筐篮
-
-白色迷你分拣筐 ×3 个，直接用于 ACT 抓取与模块 4 零食分拣实验
-
-〔配图：十字螺丝刀-白底.png〕
-
-##### 赠 5 · 十字螺丝刀
-
-适配 #0/#1 规格的十字装配螺丝刀 ×1 把，开箱即可上手拧装
-
-**同步配件随包五金明细（含备用防丢余量）**：M2.5×5 螺丝 **8＋2 枚**、M3×8 螺丝 **2＋1 枚**、M3 六角螺母 **2＋1 个**、M3 垫片 **4＋2 片**。三件同步配件的 3D 打印文件同样已在开源仓 `Yanshi-Robotics/Lets-Build-Robots-S1-SO101` 的 `Yanshifu-DIY-STL-Files` 目录公开，有打印机的股东可直接下载自打。
-
-### 3.2 三档套件规格明细与选型指南
-
-三档套件按“是否需要 12 台飞特舵机”与“是否需要互动课件及知识底座”清晰切分，按需选档不花冤枉钱；如果只需要纯硬件，选 **2180 元标准套件**或按 **3.4 自行采购 BOM** 逐项采购即可。
-
-#### 一、SO-101 基础套件（无电机整合包） · ¥808
-
-**适用对象**：手里已有 12 台飞特 ST-3215 舵机（或打算单独采买舵机），希望一次性配齐其余全部结构件、双摄、电控与固定件的股东。
-
-- **标准结构件**：主臂 Leader 12 件 ＋ 从臂 Follower 11 件白色 PETG 结构件（共 23 件，基于 `SO-ARM100` 提交 `7629d2a`）。
-- **双视觉与电控**：杰锐微通 HF867-720P 无畸变摄像头 ×2（2.8 mm 110°，640×480 @ 30 fps）、微雪总线驱动板 Bus Servo Adapter (A) ×2、微雪 5 V / 4 A 电源（DC5521）×2、USB-A 至 USB-C 数据线 ×2。
-- **桌面重型固定与随箱赠品**：德力西 3 寸黑色碳钢重型 G 字夹 ×4、桌夹式悬臂相机支架（含手机夹）×1，以及全系随箱免费五大赠品。
-
-**明确边界**：需自备 12 台 7.4 V 飞特 ST-3215 舵机（C001 ×7、C044 ×2、C046 ×3）及原盒舵盘、装配螺丝与三针总线线；本档为纯硬件无电机包，不含 3280 元档数字权益及 12 个月 3 次非电子件装配损坏免费补件保障。开箱缺件、错件或运输损坏在平台售后时效内免费补发。
-
-#### 二、SO-101 标准套件（全套纯硬件包） · ¥2180
-
-**适用对象**：希望一次性买齐一对双臂**全套纯硬件散件**（含 12 台飞特舵机），跟着公开节目和本落地指南独立装机、采数与训模型的股东。
-
-- **12 台飞特总线舵机与原盒附件**：7.4 V 飞特 ST-3215-C001（1:345）×7、C044（1:191）×2、C046（1:147）×3；每台原盒均含 2 个舵盘、装配螺丝与 1 根三针总线线（共 12 根）。
-- **全套结构、双摄、电控与固定**：白色 PETG 标准结构件 23 件、HF867-720P 摄像头 ×2、微雪驱动板 ×2、5 V / 4 A 电源 ×2、USB 数据线 ×4（2 装机 2 备用）、德力西 3 寸重型 G 字夹 ×4、桌夹式悬臂相机支架 ×1。
-- **全系随箱免费五大赠品**：同步配件套装（含备用五金）＋ TPU 柔性夹爪 ×1 套 ＋ 防滑垫 ×2 片 ＋ 白色分拣筐 ×3 个 ＋ 十字螺丝刀 ×1 把。
-
-**明确边界**：收到包裹即可配齐一对主从臂全部硬件（仅需自备电脑、排插及 EP9 选配手柄）。请保留 12 台舵机原厂包装盒至装配完成，凭盒侧 Code 区分三种减速比后缀；本档不含数字权益及 12 个月 3 次装配损坏免费补件保障，开箱缺错坏在平台时效内免费补发。
-
-#### 三、偃师造物 SO-101 完整学习套件（硬件 ＋ 资料 ＋ 补件） · ¥3280
-
-**适用对象**：希望在配齐双臂全套硬件的同时，配合视频同款 3D 拆解、可交互调参课件与双语论文/机器人知识底座系统推进，并享有装配容错保障的股东。
-
-- **硬件与赠品**：完整包含上述 **2180 元标准套件的全部双臂硬件散件与五大随箱免费赠品**。
-- **互动学习中心与知识底座永久权限**：第一季 SO-101 互动学习中心全部内容（含该季后续更新，改版或迁移不重复收费）＋ 约定范围内的四维知识底座永久可用（787 条机器人知识笔记、190 篇中英双语论文精读、128 张前沿研究看板、知识库与工具库 11 类 39 个条目）。
-- **装配容错补件保障**：收货后 **12 个月内享 3 次非电子件装配损坏免费包邮补件**（覆盖 3D 打印结构件、同步配件、螺丝螺母垫片、TPU 柔性夹爪与防滑垫，不占用开箱缺错坏补发）。
-
-**明确边界**：永久权限指资料服务存续期内，约定范围内已发布内容及后续更新可用；数字权益仅覆盖第一季（SO-101），第二季及后续机器人系列需另购，且不含每日 AI 新闻、划词笔记、评论及人工代装/答疑服务。
-
-### 3.3 完整学习套件专属：交互课件与具身知识底座
-
-以下功能与知识底座**仅随完整学习套件（3280 元）包含**，全部围绕 SO-101 从硬件拆装、串口校准、ACT 调参到 VLA 前沿跟进的实际痛点设计，而非通用课程录像。
-
-#### 一、3D 机器人馆交互拆解与三系统命令联动
-
-装机与调试阶段最容易出错的两件事，一是把三种不同减速比舵机装错关节，二是跨系统改串口号时敲错命令。互动学习中心将这两处直接做成了网页随课工具：
+完整学习套件包含第一季互动学习中心与四维知识底座（787 条机器人知识笔记、190 篇中英双语论文精读、128 张具身与世界模型前沿研究看板、11 类 39 项工程工具与知识库），并支持 Linux / macOS / Windows 11 个人串口参数保存与全季命令自动代入。
 
 〔配图：3D分解视图-核心画布.png〕
 
-**SO-101 3D 交互分解视图**：支持自由旋转、缩放与滑块控制分解程度，自由切换全部／Follower／Leader 视图；右侧同步列出 12 路关节对应的 C001（1:345）／C044（1:191）／C046（1:147）舵机型号，点击编号或模型中的舵机双向高亮，装机核对零装错。
-
-〔配图：端口记录与命令联动.png〕
-
-**个人参数保存与命令自动代入**：选定系统并填入本机实测端口后，命令模板自动替换为你的实际串口与机械臂名称。
-
-##### 填一次参数，全季命令自动对齐
-
-- **跨系统自适应**：支持 `Linux`、`macOS` 与 `Windows 11`，自动切换换行符与串口路径形态。
-- **一次填报、全季复用**：登录账号后保存 Leader / Follower 控制板端口与 ID，后续校准、遥操作与采数命令直接按保存值渲染，减少手抄出错。
-- **使用边界**：端口值必须按自己电脑实际识别结果填写，不可照抄示例；个人参数保存属于学习中心本地/账号配置功能，不等于划词笔记服务。
-
-#### 二、ACT 动作分块交互实验台与四维知识底座
-
-进入模仿学习与 VLA 阶段后，仅靠静态公式很难直观看清动作分块（Action Chunking）与重查询周期对真机跟踪的影响；可交互课件允许直接在浏览器里拖动滑块观察曲线与 3D 机械臂联动变化。
+**SO-101 3D 交互分解视图**：自由旋转分解，12 路关节与 C001 / C044 / C046 舵机双向高亮，装机核对零装错。
 
 〔配图：ACT交互实验台-弹窗主体.png〕
 
-**ACT 预测长度与执行长度交互实验台**：实时调节预测长度 `k`、执行长度 `h` 与控制频率 `f`，直观观察第 35 步目标突变时，策略重查询间隔 `h/f` 如何改变响应延迟与轨迹跟踪误差，把枯燥超参变成可手调的直觉。
+**ACT 动作分块交互实验台**：实时拖动预测长度 `k`、执行长度 `h` 与控制频率 `f`，直观联动观察 3D 臂与轨迹曲线。
 
-#### 四维机器人与 AI 知识底座（一次买断，持续更新）
+| 售后与保障情形 | 完整学习套件（¥3280）保障标准 |
+|---|---|
+| 开箱缺件、错件或运输损坏 | 平台售后时效内拍照核对，免费补发且免寄回，不计入 3 次补件次数 |
+| 装配中装坏非电子件 | 收货后 12 个月内享 3 次免费包邮补发（结构件、同步件、五金、TPU 夹爪与防滑垫） |
+| 电子件故障 | 舵机、驱动板、电源与摄像头按厂家保修政策协助转交处理 |
+| 人工服务边界 | 不含人工答疑、代装、接线校准代做、远程代操作或代写代码 |
 
-**247 / 190 篇**
+**数字权益、版权与项目代金券边界**：下单后按订单页随单指引绑定账号启用。本套件含第一季（SO-101）全部互动资料及后续更新（后续其他机器人系列需另购），以及四维知识底座一次买断；个人参数保存不等同于划词笔记服务，每日 AI 新闻、划词笔记与评论不在范围内。原创图文与交互内容仅限本人学习，严禁打包传播、上传网盘资料群、转售或共享账号（开源代码与 STL 按各自许可）。随赠的 **¥1,000 项目代金券**满 ¥1,000 的偃师造物项目、集训营与工作坊均可抵扣，单个限用 1 张、不叠加，跨季多张可分用于不同项目、长期有效。
 
-AI 演进里程碑与中英双语论文精读
+**五步自助排障通道**：
 
-**787 条**
+<ol class="ed-steps-list">
+<li><strong>环境体检</strong>：先跑开源体检工具 <code>lerobot-doctor</code>，快速排除 Python、CUDA 与依赖缺口。</li>
+<li><strong>硬件自检</strong>：按本指南依次完成串口识别、双摄帧率与 12 路舵机总线通信自检。</li>
+<li><strong>插件定位</strong>：将终端报错与完整日志交给第七章的开源辅助插件 <code>yanshifu</code> 辅助定位根因。</li>
+<li><strong>排障核对</strong>：对照各期指南与排障表，按「现象 → 原因 → 处置」复核接线与参数。</li>
+<li><strong>订单售后</strong>：确认为开箱缺错坏、补件范围内损坏或电子件故障，通过平台订单页申请处理。</li>
+</ol>
 
-分层体系化机器人知识笔记
-
-**128 张**
-
-前沿研究动态追踪看板
-
-**11 类 39 项**
-
-机器人知识库与工程工具条目
-
-〔配图：机器人知识笔记-洁净视口.png〕
-
-**机器人知识笔记（787 条）**：按嵌入式、电子电路、电机与执行器、坐标与刚体运动、运动学、动力学、反馈控制与仿真分层梳理，随时回查底层的数理与工程概念。
-
-〔配图：前沿研究看板-洁净视口.png〕
-
-**前沿研究看板（128 张）**：按具身智能、世界模型、机器人基础模型、灵巧操作与长时程智能体持续跟踪近 18 个月高信号工作（如 `π₀.₅`、`Gemini Robotics 1.5`）。
-
-#### 三、面向 SO-101 的具身智能演进谱系与 ACT 论文精读
-
-全站《AI 演进谱系图》覆盖 6 大时代、8 条主线、247 个里程碑、3 专题与 2 综述；对 SO-101 学习者，核心是右侧直接衔接本季实操的**「具身智能」与「世界模型与空间智能」**两条交汇主线：
-
-##### 2023 · ALOHA 与 ACT（本季模块 3 实操）
-
-用「动作分块 ＋ CVAE」攻克精细双臂模仿学习的误差累积，也是你用 SO-101 亲手采数、训练并跑通的第一条端到端策略。
-
-##### 2024 · OpenVLA 与 π₀（迈向通才 VLA）
-
-将视觉-语言大模型接入机器人动作预测，结合流匹配（Flow Matching）连续动作头，让机械臂开始听懂自然语言指令。
-
-##### 2025 · SmolVLA / π₀.₅ / GR00T N1 / Gemini Robotics（本季模块 4）
-
-消费级单卡可微调的轻量化 VLA 与异构数据开放世界泛化并进；本季模块 4 实机横评其中三款主流模型，并收录专题三《世界模型与具身智能》与综述二《Learning Based Manipulation (1985–2026)》。
-
-##### 空间交汇 · DUSt3R / V-JEPA → VGGT / Dreamer 4 / V-JEPA 2
-
-三维几何重建与视频世界模型正与具身操作加速合流，帮助机器人预测物理后果与长时程规划（衔接后续仿真与长时程模块）。
-
-网站原图其余 6 条主线同步覆盖推理与测试时计算、基座模型、安全对齐、AI Agent、生成模型与 AI for Science；点击任意节点均可查看上游渊源并一键跳转双语精读。
-
-〔配图：AI演进谱系-具身与世界模型双列聚焦.png〕
-
-**谱系图实景局部聚焦（世界模型 ＋ 具身智能双列）**：直接呈现节点间的虚实演进连线，点击卡片即可展开上游论文与精读入口。
-
-#### 从论文到真机：ACT 中英双语精读示例（190 篇精读之一）
-
-〔配图：ACT论文精读-洁净视口.png〕
-
-**《ACT 精读》真实页面视口**：把 2023 RSS 经典论文拆解为带图、带公式与复现陷阱的中文精读，并直接串联到 π₀ 的动作分块源头。
-
-##### 每篇精读的四层实操读法
-
-- **① 速览结论**：3 分钟看清论文解决了什么工程痛点、为什么值得读。
-- **② 逐节精读**：保留原文核心图表与公式推导，不跳步、不喊口号。
-- **③ 批判性审视**：直指方法盲点、实验边界与现实局限，避免盲从指标。
-- **④ 落到 SO-101 实践**：总结可迁移配方与真机复现常见陷阱，直接反哺本季调参。
-
-#### 四、制作理念、数字权益边界、三档售后与五步排障
-
-##### 制作投入与三档透明定价理念
-
-知识笔记、中英双语论文精读、前沿研究看板与视频同款交互课件的制作，历时至少 6 个月，高额度 AI 工具订阅合计约每月 400 美元，并叠加大量一手文献核对、交互开发与真机实验验证时间，后续仍会持续修订更新。
-
-第三代升级将硬件与数字学习资料彻底分档透明定价（808 / 2180 / 3280 元），同时完整保留下文开源自行采购 BOM 与 3D 打印文件，方便有条件的股东自行采买。偃师傅希望进入高科技行业的股东把更多时间投入到算法、机器人技术与产品研发之中，做出高附加值的中国智造产品。
-
-##### 个人使用与版权保护说明
-
-偃师造物制作的原创图文、论文精读讲解和交互课件依法享有著作权。购买获得的是本人学习使用许可，不是复制发行、转售或向他人授权的权利。未经书面许可，不得将受保护内容打包传播、上传网盘或资料群、公开转载、转售，也不得通过共享账号向他人提供付费内容；法律允许的使用情形除外。
-
-对未经授权的盗版分发，偃师造物将依法保全证据、要求停止侵权，并视情形采取平台投诉、提起诉讼等措施追究侵权责任并主张赔偿。开源代码、开源打印文件和引用的原始论文仍按各自许可使用。
-
-| 售后与保障情形 | 基础套件 ¥808 | 标准套件 ¥2180 | 完整学习套件 ¥3280 |
-|---|---|---|---|
-| 开箱缺件、错件或运输损坏（平台售后时效内拍照核对） | ● 免费补发（免寄回） | ● 免费补发（免寄回） | ● 免费补发（不计次数） |
-| 装配中装坏非电子件（结构件、同步件、五金、TPU 夹爪、防滑垫） | — | — | ● 12 个月内 3 次免费包邮补发 |
-| 电子件故障（舵机、驱动板、电源、摄像头） | ● 按厂家保修协助转交 | ● 按厂家保修协助转交 | ● 按厂家保修协助转交 |
-| 人工答疑、代装、接线校准代做、远程代操作或代写代码 | 不包含 | 不包含 | 不包含 |
-
-**数字权益领取与封闭范围（仅限 3280 元完整学习套件）**：下单后查看平台订单页消息，按随单指引绑定站上账号即可启用。完整学习套件仅包含《一起手搓机器人》第一季（SO-101）全部课件及该季后续更新；第二季及以后各季（含后续其他机器人系列）需另行购买。约定的四维知识底座（787 条知识笔记、190 篇双语论文精读、128 张前沿研究看板、知识库与工具库 11 类 39 个条目）一次买断，后续购买新一季时不重复收费。个人参数保存不等于划词笔记服务；每日 AI 新闻、划词笔记与评论等账号功能不在本套件权益范围内。
-
-#### 五步自助排障通道（三档通用）
-
-##### 01 · 环境体检
-
-先跑开源环境体检工具 `lerobot-doctor`，快速排除 Python、CUDA 与依赖缺口。
-
-##### 02 · 硬件自检
-
-按本指南依次完成串口识别、双摄帧率与 12 路舵机总线通信自检。
-
-##### 03 · 插件定位
-
-将终端报错与完整日志交给第六章的开源辅助插件 `yanshifu` 辅助定位根因。
-
-##### 04 · 排障核对
-
-对照各期指南与排障表，按「现象 → 原因 → 处置」逐项复核接线与参数。
-
-##### 05 · 订单售后
-
-确认为开箱缺错坏、补件范围内损坏或电子件故障后，通过平台订单页申请补发或保修。
-
-### 3.4 自行采购 BOM 与结构件打印
+### 3.1 自行采购 BOM 与结构件打印
 
 本节保留完整开源自行采购清单与 3D 打印说明。手里有 3D 打印机或偏好分渠道自行采买的股东，可以直接照下表逐项采购与打印，不依赖任何套件购买。
 
@@ -370,8 +148,8 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 
 | 物料 | 数量 | 单价（元） | 小计（元） | 备注 | 参考链接 |
 |---|---|---:|---:|---|---|
-| 同步配件 | 1 套 | 29.9 | 29.9 | 杰锐微通相机支架、俯视转接件与控制板优化平台；STL 已在开源仓 `Yanshifu-DIY-STL-Files` 公开可自打；第三代三档套件均随箱免费附赠 | 开源自打或随三代套件附赠 |
-| 3D 打印结构件 | 1 套（Leader + Follower） | 169 | 169 | 市场均价，可按官方仓 `7629d2a` 自打，或直接选购第三代基础／标准套件 | 官方开源 STL 或第三代套件 |
+| 同步配件 | 1 套 | 29.9 | 29.9 | 杰锐微通相机支架、俯视转接件与控制板优化平台；STL 文件已开源可自打，完整学习套件随箱免费附赠 | 已开源：https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/tree/main/Yanshifu-DIY-STL-Files |
+| 3D 打印结构件 | 1 套（Leader + Follower） | 169 | 169 | 市场均价，可按官方开源仓提交 `7629d2a` 自行打印或网购打印服务（完整学习套件已包含） | 已开源：https://github.com/TheRobotStudio/SO-ARM100 |
 | 飞特舵机 ST-3215-C001 | 7 个 | 99 | 693 | Follower F1–F6 加 Leader L2；三款舵机都买飞特官方旗舰店或官方工厂店，进店按型号选 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
 | 飞特舵机 ST-3215-C044 | 2 个 | 110 | 220 | Leader L1、L3 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
 | 飞特舵机 ST-3215-C046 | 3 个 | 110 | 330 | Leader L4–L6 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
@@ -380,7 +158,7 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 | 杰锐微通 HF867-720P USB 摄像头 | 2 个 | 148 | 296 | 2.8 mm 无畸变 110° 版，俯视和腕部各 1 台；买杰锐微通官方旗舰店或官方工厂店 | https://e.tb.cn/h.8vDk9BTeECZZW5n?tk=Ex7ITNTWtdS |
 | USB 数据线 | 4 条 | 4 | 16 | 装机只用 2 条，多买的 2 条备用；控制板那头是 USB-C，电脑那头按自己电脑的接口挑；要支持数据传输，USB 2.0（480 Mbps）就够用 | https://e.tb.cn/h.8DePb0fWhGf1yhK?tk=uhzZTNT9Bfo |
 | 螺丝、垫片、螺丝刀等 | 1 批 | | 约 20 | 估算值；舵机原盒内已含装配螺丝与三针线 | |
-| 3 英寸 G 字夹 | 4 个 | 12.8 | 51.2 | 每臂 2 个夹稳底座；第三代套件已升级配发德力西 3 寸黑色碳钢重型款 | https://e.tb.cn/h.8vDGJ503K7fvxwR?tk=kXl8TNTlUqw |
+| 3 英寸 G 字夹 | 4 个 | 12.8 | 51.2 | 每臂 2 个夹稳底座；完整学习套件标配德力西 3 寸黑色碳钢重型款 | https://e.tb.cn/h.8vDGJ503K7fvxwR?tk=kXl8TNTlUqw |
 | 桌夹式悬臂相机支架 | 1 个 | 17 | 17 | 固定俯视相机；要能稳稳立在桌面上，伸到工作区上方俯拍 | https://e.tb.cn/h.8xrzPE6bVtBwwk6?tk=umbJTNgAPr1 |
 | 合计 | | | 约 1980 | 不含电脑；USB 延长线、Hub 及柔性夹爪与分拣筐未计入 | |
 
@@ -391,6 +169,77 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 两台臂的标准结构件共 23 件（Leader 12 件、Follower 11 件），源文件在官方仓库 `TheRobotStudio/SO-ARM100`（锁定提交 `7629d2a`），切片参数、耗材和树状支撑设置见 EP2“自己 3D 打印”。网络商城搜 SO-101 打印件也能买到成品，购买前先问清耗材类型，避免刺鼻劣质耗材。
 
 **同步配件已完全开源**：在本资料开头的偃师造物开源代码仓中打开 `Yanshifu-DIY-STL-Files` 文件夹，即可免费下载 3 种优化支架的 STL（控制板平台、腕部相机窄版支架、俯视相机转接件），配套 M2.5 / M3 螺丝螺母垫片清单见 EP2“装配清单”。同步配件不是必需项，官方件同样能完成装配。
+
+## 三·附、项目介绍
+
+**偃师造物三类实作体系**：对外统一分为 **项目**（Program，数月级长期深度实作）、**集训营**（Bootcamp，2 周至 2 个月阶段实战）与 **工作坊**（Workshop，1 至 2 天高密度体验）。购买完整学习套件随赠的 **¥1,000 项目代金券** 满 ¥1,000 均可抵扣（单个限用 1 张、不叠加、长期有效），报名下方首期专项计划立减 ¥1,000，实付 **¥19,000**。
+
+### 人工智能第一性原理专项计划
+
+<p class="ed-proj-sub">First-Principles Specialization in Artificial Intelligence · 2027 首期闭门小班 · 偃师傅（Jeff Liu）亲自实时主讲</p>
+
+<p class="ed-proj-lead">通过 5 个月高强度工程训练，把 AI 的第一性原理与底层概念真正弄透；同时练出工程实践、持续自学（Learn to Learn）与快速开发能力，自己能把一个想法从头做成可现场演示的产品。</p>
+
+    〔配图：m1-deep-learning.jpg〕
+
+      <p class="ed-proj-mod-meta">12 学时 · 01–06</p>
+
+    〔配图：m2-foundation-models.jpg〕
+
+      <p class="ed-proj-mod-meta">10 学时 · 07–11</p>
+
+    〔配图：m3-reinforcement-learning.jpg〕
+
+      <p class="ed-proj-mod-meta">10 学时 · 12–16</p>
+
+    〔配图：m4-agent.jpg〕
+
+      <p class="ed-proj-mod-meta">8 学时 · 17–20</p>
+
+| 首期核心规格 | 安排说明 |
+|---|---|
+| 开营与实时节奏 | 2027 年 1 月开营，共 40 学时（20 次），每周四 20:00–22:00 腾讯会议实时讲授（遇法定假期顺延） |
+| 班容与结营专场 | 4–6 人闭门小班（满 4 人发车、6 人封顶，实时席位请扫码确认）；第 20 次后另约 Final Project & Pitch 专场 |
+| 首期费用与抵扣 | ¥20,000 / 人（含 40 学时实时带教、偃师傅本人逐份评代码与结营路演）；完整学习套件买家凭券立减 ¥1,000，实付 ¥19,000 |
+
+    〔配图：cohort-bus.jpg〕
+
+    <h5>怎么报名（先聊 15 分钟，双向确认）</h5>
+    <p><strong>01 带作品来聊</strong>：扫码加微信，发一个你做过的 GitHub、视频或项目介绍（不看学校背景、不考笔试）。</p>
+    <p><strong>02 聊 15–20 分钟</strong>：文字或语音确认基础匹配度、周内投入时间与当前余位，合拍再上车。</p>
+    <p><strong>03 出示订单抵扣</strong>：核验完整学习套件订单，直接抵扣 ¥1,000（单个项目限用 1 张）。</p>
+
+      〔配图：founder-wechat-qr.jpg〕
+
+<p class="ed-proj-legal">说明：偃师造物全部学习项目均为非学历工程实作，采用腾讯会议真人实时带教，不设录播网校；不颁发文凭，也不作院校录取、就业、竞赛获奖或商业收益承诺。具体签约主体、增值税发票与付款方式在微信确认基础匹配度和开营档期时核对。</p>
+
+### 小班怎么带、模块安排与常见问题
+
+<ul class="ed-proj-bullets">
+<li><strong>周四晚 2 小时实时讲原理</strong>：按日程从数学和代码现场推公式与结构，卡住当场打断提问。</li>
+<li><strong>周内 6 到 8 小时自己写项目</strong>：围绕主题写出可运行原型、消融实验或上线 Demo；涉及后训练或扩散实验按需租单卡云 GPU 即可，物理 AI 与硬件系统在仿真中完整跑通。</li>
+<li><strong>偃师傅逐份评代码与互补组队</strong>：不转包外聘讲师；班内尽量凑齐硬件、软件、算法与产品四类背景，个人或组队交付能现场演示的 Final Project 与可复现代码仓。</li>
+</ul>
+
+| 模块与学时 | 核心技术主线与工程产出 |
+|---|---|
+| M1 · 深度学习（12h） | AI 发展史、MLP、手写反向传播（Autograd）、CNN 与公网部署、损失地形与优化正则、VAE 潜空间插值、扩散模型 U-Net 与 CFG 对照 |
+| M2 · 基座模型（10h） | 多头注意力、手写 Transformer、ViT / CLIP / DiT、Scaling Laws 与 GPU 带宽墙 / KV Cache 剖析、Physical AI（ACT / Diffusion Policy / VLA）、对抗样本与安全护栏 |
+| M3 · 强化学习（10h） | MDP 与 DQN、Actor-Critic 与 PPO 实战、SFT / LoRA / RLHF / DPO 后训练消融、Test-Time Scaling 与轻量 GRPO、Model-Based RL 与 MuJoCo 仿真 Sim2Real |
+| M4 · Agent 与前沿（8h） | Agent 控制循环与混合检索 RAG、生产级 Agent Harness 与自动化 Evals、跨软硬件 MCP 协议与物理三层护栏、3DGS 空间智能、世界动作模型与可解释性 |
+| 结营路演专场（另约） | Final Project & Pitch Presentation：按黑客松评委与早期投资人标准现场 Demo 与 5 Whys 追问，沉淀可复现仓库，结营后可继续组队打比赛或聊产品合作 |
+
+#### 常见问题
+
+**这个专项项目适合谁来**？适合会写 Python、亲手做过软件、算法或硬件小项目（GitHub 仓库、原型或比赛作品都算），每周能稳定留出 6–8 小时写代码的同学；不看学校背景、不考笔试。
+
+**没有机器人硬件或高端显卡能跟完吗**？可以。需要大显存时按需租单卡云 GPU，Physical AI 与 Agent 硬件系统都在仿真环境里完整跑通，手头有自研硬件也能直接接入。
+
+**和免费公开视频有什么区别**？公开视频主打开源机器人装机复现，适合自由自学；专项项目由偃师傅实时带教，重心在把 AI 底层原理写透、练出快速开发与系统设计能力，并逐份评代码、打磨结营作品。
+
+**怎么发微信给偃师傅**（贴作品链接，不用做 PPT）：参考四类互补方向（HW 硬件/嵌入式、SW 软件/全栈、AI 算法/研究、PM 产品/独立开发），直接扫码发送：
+
+“你好偃师傅，我刚看完「人工智能第一性原理专项计划」（2027 首期周四晚小班）的项目介绍，想约 15 分钟聊一下合不合适。我的背景是【简述方向与经历】，之前亲手做过【附 GitHub / 视频 / 项目链接】。已了解首期费用（¥20,000 / 人，完整学习套件可凭项目代金券抵扣 ¥1,000），想确认基础匹配度、当前余位与开营排期。”
 
 ## 四、偃师傅插件（测试功能）
 
@@ -2807,6 +2656,431 @@ Linux、macOS 与 Windows 使用同一个 Python 入口，环境激活按 EP3 �
 
 停止流程沿用 EP13 与 EP15-4，运行参数关闭退出后的自动回位。保存原模型、处理器、新数据、划分表、相机配置、训练日志和测试记录。能否适应其他位置、光照或下一次搬迁，要由对应测试回答。
 
+### EP17 · 具身智能架构与VLA
+
+<!-- EP17 内容依据：V2 中文正片 EP17（2026-12-06 结项）与站仓 05-snack-bar/embodied-agent-system-0-1-2.zh.md（content_version 9），2026-12-09。 -->
+
+**主要内容**
+
+模块 3 里我们已经用 ACT 让 SO-101 学会把一种零食放进盒子。从这一集开始进入模块 4 零食分拣，我们要把这台机械臂升级成一套零食分拣工厂（Alice Sorting Factory v2.0.0）。它能听懂自然语言、看清绿垫上摆着什么，把三种零食分别放进对应的货盒，遇到异常还能自己停稳或安全放回。这一集先不上电也不录数据，先把实机效果、实时异步的三层架构，以及为什么用 1 个语言条件 VLA 取代多套单任务 ACT 讲清楚。
+
+**注意事项**
+
+- 注意区分两套双系统说法：这里讲的是应用级三层架构（外部 VLM 做 System 2 大脑、独立 VLA 做 System 1 小脑、确定性安全逻辑与舵机伺服做 System 0 脊髓），与单个 VLA 内部拆成视觉语言骨干加动作头的粒度不同。就算小脑换成本身带双模块的 π₀.₅ 或 GR00T，跑多包连续分拣和毫秒级急停仍需要外层编排和 System 0 护栏。
+- 开放世界识物和拒抓陌生异物留在 System 2 大脑。开启实时语音时，语音模型只做薄前端负责听、说、打断和急停，不能代替后端 VLM 看图，也不能直接调用机械臂工具。
+- 运动中出现物理卡阻或碰撞时，System 0 立刻进入 COLLISION_HARD_LOCK 锁死全部关节。系统不会自动松爪或回位，必须由人介入检查。
+- 非碰撞异常按所在区域处置：在绿垫上方且无人手时原位松爪抬升；在料仓上方时保持闭爪高抬，带回绿垫中心放稳后再回 Rest。
+
+#### 零食分拣终局与三层架构速查
+
+这一部分采用单人桌面闭环分拣。操作者把零食摆在绿垫上，机械臂负责归盒：夏威夷果仁酥进左盒，南瓜仁酥进中盒，小麻花进右盒。整套流程不需要第二个人配合，一个人就能录完数据并反复测试。同一套底层控制向下驱动实体 SO-101，向上可以在零 3D 的朴素调试模式和带实时循环 HUD 的 3D 工厂模式之间切换。
+
+〔配图：factory-frontend-preview.zh.webp〕
+
+图 1　实体 SO-101 机械臂与分拣工厂交互界面。俯视相机 TOP 和腕部相机 WRIST 送入算法，第三视角相机只用于观察和录视频。
+
+人说一句把绿垫上的小麻花和南瓜仁酥归位，为什么不让一个大模型直接输出 6 个电机角度？因为三件事的节拍差了两个数量级。清点库存和排顺序大约每秒更新 1 次就够。盯住软袋形变并修正 6 个关节，需要每秒 30 次的视觉闭环。手臂快撞盒或者人拍下急停时，系统必须在几十毫秒内锁住姿态。早期同步串行版把看图思考和动作执行排在一条线上，单次云端思考花掉 11 到 27 秒。VLA 抓取的 20 秒里大脑还看不见桌面，人手伸进来也叫不停。升级到 v2.0.0 后拆成异步并行的三层，分工见图 2。
+
+〔配图：architecture.zh.svg〕
+
+图 2　实时异步三层架构总图。蓝色虚线是异步持续感知与状态回传，实线是同步任务派发和 30 Hz 控制，红色双线是绕过大模型的硬实时急停与在途抢占。
+
+| 层级 | 典型节拍 | 通用职责 | SO-101 分拣工厂实装 |
+|---|---|---|---|
+| System 2 大脑 | 5 Hz 哨兵 + 0.5–1.5 Hz VLM | 语义理解、维护世界状态、在途监督 | WorldStateEngine、本地 4B 或云端 VLM 路由、6 工具 ReAct |
+| System 1 小脑 | 25–50 Hz | 连续抓取、放物与局部接触 | 单一语言条件 VLA（30 Hz 零限幅，三模型热切） |
+| System 0 脊髓 | 100–1000 Hz / 小于 1 ms | 底层伺服与高速物理安全保护 | 舵机片上 PID、独占串口、碰撞硬锁、分区回垫放物与 Esc 持位急停 |
+
+在 2026 年 12 月 5 日的真机测试中，本机 RTX 5070 Ti 上微调后的本地 4B 模型与 SmolVLA 同卡运行。双摄盘点中位耗时 808.9 ms，在途监督中位耗时 674.2 ms。料仓上方在途拦截的硬件抢占延迟为 0.04 ms，整段带回绿垫放稳耗时 8.553 s，回 Rest 最大关节误差 1.836°。
+
+以后上机调试遇到问题时，先按下面这张表定位该查哪一层。
+
+| 现场场景 | 归属层级 | 对应处置 |
+|---|---|---|
+| 绿垫摆几种零食或混进陌生包装，人说只收小麻花 | System 2 大脑 | 双摄盘点并拒抓陌生包装，只向小脑派发小麻花的英文分拣指令 |
+| 刚抓完一包，手臂停在绿垫上方挡住顶摄，需要重盘桌面 | 编排层 Harness | 先查关节姿态确认挡镜，调用 return_arm_to_rest 让出视野再盘点 |
+| 包装靠边第一次抓滑，或抓取总偏 2 cm | System 1 小脑 | 交给 VLA 闭环重新对准，或回查数据与模型，不让大脑直接微调关节 |
+| 运动中手腕卡阻滞后超阈值，或操作者按下 Esc 急停 | System 0 脊髓 | 触发碰撞硬锁或小于 1 ms 持位急停，原地锁死关节，不自动松爪或回位 |
+| 夹爪抓着果仁酥移到左仓上方时被安全监督叫停 | System 0 脊髓 | 不在仓上直接丢落，执行闭爪带回绿垫放稳后再回 Rest |
+
+#### 单一语言条件 VLA 与三条实现路线
+
+从 ACT 换成单一语言条件 VLA，先把边界说公道。绿垫每次只放 1 包零食时，俯视画面本身就能分辨包装颜色和形状，纯视觉单权重 ACT 也能分清该进哪只盒。真正拉开差距的是多包桌面调度。绿垫同时放着小麻花和南瓜仁酥，操作者只想先收其中一种时，不读文字的 ACT 听不懂指定，容易抓错或在两包之间摇摆。语言条件 VLA 只要 1 套常驻权重，配 3 句互异英文指令就能按口令点选目标，借助预训练视觉语言骨干应对光照变化也更稳。
+
+〔配图：system1-routes.zh.svg〕
+
+图 3　System 1 执行层三条路线对比。把小脑收口到统一接口后面后，底层换哪款 VLA 或接离线仿真器，上层大脑和安全护栏都不用改动代码。
+
+我们在同一份 120 条清洗数据（96 条训练加 24 条分层开发集）上训练并离线评测了三款主流开源 VLA，结构化真机盲测横评留到后续节目展开：
+
+- **SmolVLA V2（1.024 GiB）**：通过全部三项离线门禁的主力模型。反事实换词幅值达到 17.002°，并已在真实 SO-101 上以 27.1 到 28.3 Hz 跑通连续分拣闭环。
+- **π₀.₅ V2 全参微调（2.83B）**：关节轨迹误差最低（h15 五轴平均 3.705°）且零越界。但全参视觉锚定偏强，同帧换词幅值压到了 2.156°。
+- **GR00T N1.7 V2（3B）**：全部 10 个检查点都通过语言门禁，起步离位最平顺。不过单轴 wrist_roll 误差超过了静置基线。
+
+用约 96 条示范微调 0.45B 到 3B 的 VLA 时，模型会很快绑死在这台 SO-101 的标定、双摄机位和三条固定指令上。它还会出现灾难性遗忘，不再像通用模型那样认识训练集之外的物品。2026 年 12 月 5 日的真机测试里，绿垫放进一包未见过的蓝色软包装，就是靠 System 2 大脑一眼识别并拒绝派发抓取。所以这一部分按顺序推进：下一集 EP18 先把双摄桌台架好、录下 120 条三种零食分拣示范，再去清洗、训练和部署小脑，最后接上编排层、安全监督和 3D 语音交互外壳。
+
+### EP18 · 零食分拣任务与数据采集
+
+<!-- EP18 操作与命令依据：V2 中文正片 EP18（2026-12-09 v2 成片）、站仓 03-first-act/vla-task-and-data.zh.md（content_version 34）、src/lib/ep17-batch-commands.ts、src/lib/lerobot-platform-commands.ts 与开源仓 VLA/collection/README.md，2026-12-09。 -->
+
+**主要内容**
+
+这一集设计第一个桌面 VLA 分拣任务并录完真机示范。我们先看满桌多包杂乱分拣为什么容易失控，再把任务拆成绿垫单包配远端三盒的起步方案，顺手给夹爪贴海绵并套防滑指套增大摩擦力。接着定好三条互异英文指令和每品 40 条（共 120 条）采集预算，配齐环境、串口、双摄 6% 安全红框与 Rest 姿态后录完数据并断电离线回看。需要核对硬件标定或排查抖动时，再在空桌上跑一次纯开环的 `lerobot-replay` 真机诊断回放。
+
+**注意事项**
+
+- 不要把三种零食写成同一句笼统指令，否则指令不含目标盒信息，模型会忽略文字触发语言坍缩。
+- 桌面不贴定位胶带。顶摄画面里绿垫和三只白盒距离四边留出至少 6% 安全边距，关掉直射反光台灯避免白盒过曝。
+- 录制默认关闭 `--display_data=false`，防止 Rerun 实时渲染拖慢主线程导致 30 Hz 掉帧。
+- 同一摆位不要一会儿正拧、一会儿反拧。常规微调保持在 -48° 到 +60°，超过 55° 的大角度统一向顶视逆时针方向翻到 +120° 以内，避开正拧 +85° 和反拧 -85° 的动作多峰冲突。
+- 黑客松里每种指令 5 条左右的案例属于固定构图轻量微调。本集三盒软袋多点位分拣按每品约 40 条（共 120 条）起步，每种录完前 32 条后彻底重摆桌面录最后 8 条，并记下 `dev_start`。
+- `lerobot-replay` 不接主臂、不读相机也不跑模型，只按硬盘动作纯开环驱动从臂。日常抽查 120 条数据用离线 `lerobot-dataset-viz`，绝不在摆满零食和白盒的桌上跑 REPLAY。
+
+#### 第一步：任务简化、防滑改爪与三条英文指令指南
+
+刚开始设计 VLA 任务时，很容易想到把很多包零食随机摊满桌面，让机械臂按任意顺序逐包分拣。这个任务在机器人操控里属于 L4 到 L5 级的困难问题（参考工业随机料箱抓取分级，留到模块 9 专门拆解）。我们第一轮拿 9 包混堆桌面做实验时，SmolVLA 试了 5 次全部失败，单任务 ACT 试了 2 次也没成功。核心原因在于顺序无所谓会把一对一映射变成一对多。同一张画面里同时出现多包同款或异款零食，小样本下模型不知道该先抓哪一包，只能犹豫摇摆甚至学到无关捷径。
+
+<table style="width:100%;table-layout:fixed;font-size:10pt;text-align:center;"><thead><tr><th>反例：9 包混堆自由分拣（5 试 0 中）</th><th>本集起步方案：绿垫单包 ＋ 远端三白盒</th></tr></thead><tbody><tr><td>〔配图：ref-crowded9-failed-top.jpg〕</td><td>〔配图：shot1-sort-mahua-top.jpg〕</td></tr></tbody></table>
+
+图 1　先做主动简化：每次只在绿垫上孤立放 1 包零食，远端固定左、中、右三只白盒，保证同一张画面配同一句指令时目标唯一。
+
+硬件上顺手做一处低成本增摩改造：先在从臂夹爪内侧粘一层海绵，再在外面套上硅胶防滑指套（见图 2）。软塑料零食袋表面光滑，改装后摩擦力更足，不容易抓滑。
+
+〔配图：gripper-antislip-mod.jpg〕
+
+图 2　SO-101 从臂夹爪防滑改造实拍。机械端只要抓得稳就行，闭爪后停顿约 0.45 秒压实再抬臂。
+
+底层 VLA 推荐统一用三句互不相同的短英文指令，包含句末句号。SmolVLM2 和 PaliGemma 预训练时以英文语料为主，短英文只占 10 到 11 个词元，同等意思的中文会被切得更碎。如果感兴趣，股东也可以单独测一套中文指令对比并在群里分享。训练与后续部署必须一字不差地沿用下面三句，三种零食各录 40 条（前 32 条训练，重摆桌面后录 8 条开发），分别存进独立子目录：
+
+| 货盒与零食（捏点） | 锁定英文指令（含句末句号） | 数据集 ID 与本地目录 |
+|---|---|---|
+| 左盒 · 夏威夷果仁酥（棕袋，居中捏实） | Put the brown macadamia snack into the left box. | local/sort_guoren；datasets/vla/snack_sorting/sort_guoren |
+| 中盒 · 南瓜仁酥（绿袋，居中捏实） | Put the pumpkin seed crisp into the middle box. | local/sort_nangua；datasets/vla/snack_sorting/sort_nangua |
+| 右盒 · 小麻花（黄袋，捏透明袋边避开黄封口） | Put the yellow twist snack into the right box. | local/sort_mahua；datasets/vla/snack_sorting/sort_mahua |
+
+每一条合格示范都按同一套四步边界走完：
+
+1. **起点**：空夹爪收在折回收拢的 Rest 姿态，机械臂和人手不挡住绿垫与三只白盒。开录提示出现后迅速离开 Rest，把开场发呆压在 8 帧以内。
+2. **抓取并抬起**：在绿垫上抓稳零食，闭爪停顿约 0.45 秒压实。接着稳妥抬高越过盒壁，不蹭翻盒子。
+3. **投入对应白盒**：零食完整落进左、中或右盒，张开夹爪彻底脱离包装。
+4. **空爪回 Rest**：空夹爪回到 Rest 停稳 0.5 到 1 秒，再按右方向键结束本条。
+
+录这 120 条时盯住三条现场手法。第一，在绿垫按左上、右上、中心、左下、右下五个点位均匀轮换，每次轻转约 ±30°，不要总摆在正中央同一个姿势。第二，每 40 条里自然混入 6 到 8 条轻偏 2 到 3 cm 再靠腕摄微调对正的纠偏示范。第三，严格执行单值逆时针翻腕，避免小样本下同一种摆位正拧和反拧各占一半导致夹爪悬空发抖。
+
+如果股东想自己设计第一个桌面 VLA 任务，遵循单目标无遮挡、落点固定、单步闭环且不同语言指令对应不同物体或落点的原则即可。下面几个方向最容易跑通：
+
+| 新手推荐任务 | 桌台与物体设置 | 示例英文指令 | 练习重点 |
+|---|---|---|---|
+| 颜色积木分盒 | 抓取区放 1 块红或蓝积木，固定左右两只盒 | Put the red block into the left box. / Put the blue block into the right box. | 颜色辨物、语言路由与刚体抓放 |
+| 桌面小物归位 | 放 1 件形状差异明显的日常小物（海绵、瓶盖），设 2 到 3 个托盘区 | Place the sponge on the right tray. / Place the bottle cap on the left tray. | 多形状辨物与不同夹爪开合度 |
+| 指定区域推物 | 桌面放 1 个滑块或小盒，划定左中右目标区 | Push the cube to the left zone. / Push the cube to the right zone. | 非抓取推动，绕开软袋打滑难点 |
+
+#### 第二步：环境激活、串口核对与双摄工位准备指南
+
+本集命令都在第一季开源代码仓 `Lets-Build-Robots-S1-SO101` 根目录执行，仓库网址见本资料开头的链接表。Linux 用 Bash，macOS 用 zsh，Windows 必须使用 PowerShell 7.3 或更新版本，相机 JSON 参数才不会被终端转义坏。
+
+如果本机还没有在仓库根目录建过 `.venv`，先安装 `uv` 并运行对应系统的首次建环境命令。本机已经建好 `.venv` 的股东跳过下面三框，直接做环境核验。
+
+**Linux · Ubuntu 24.04 · Bash**
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements/linux-py312.txt
+source .venv/bin/activate
+```
+
+**macOS · zsh**
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements/course.txt
+source .venv/bin/activate
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe -r requirements/course.txt
+.\.venv\Scripts\Activate.ps1
+```
+
+进入仓库根目录并激活 `.venv` 后，先核对 Python 解释器路径、LeRobot 版本号与四条 CLI 命令是否就位：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+source .venv/bin/activate
+python -c "import sys; from importlib.metadata import version; print(sys.executable); print(version('lerobot')); assert version('lerobot') == '0.6.1'" && command -v lerobot-record lerobot-dataset-viz lerobot-replay lerobot-edit-dataset
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -c "import sys; from importlib.metadata import version; print(sys.executable); print(version('lerobot')); assert version('lerobot') == '0.6.1'"; if ($LASTEXITCODE -ne 0) { throw "Use LeRobot 0.6.1" }; Get-Command lerobot-record,lerobot-dataset-viz,lerobot-replay,lerobot-edit-dataset -ErrorAction Stop
+```
+
+判据：终端打印的解释器位于本仓 `.venv` 内，版本号为 0.6.1，且 `lerobot-record`、`lerobot-dataset-viz`、`lerobot-replay`、`lerobot-edit-dataset` 全部解析出路径。
+
+接着分别识别两块控制板的 USB 串口。每次只接一块板子按提示拔插，分清哪一块是 Leader 主臂、哪一块是 Follower 从臂。Linux 优先记录 `/dev/serial/by-id/` 路径，防止重插后串口号互换。macOS 在插拔前后各列一次设备对照。
+
+**Linux · Ubuntu 24.04 · Bash**
+
+```bash
+lerobot-find-port
+```
+
+**macOS · zsh**
+
+```bash
+python -m serial.tools.list_ports usb -v
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+lerobot-find-port
+```
+
+把两臂放稳，将下面命令里的占位符替换成本机实际串口与已有校准文件 ID，运行只读寄存器自检。校准目录默认沿用 `calibration/leader` 与 `calibration/follower`：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python Teleop/so101_teleop_log.py registers \
+  --leader-port "<LEADER_PORT>" \
+  --follower-port "<FOLLOWER_PORT>" \
+  --leader-calibration "calibration/leader/<LEADER_ID>.json" \
+  --follower-calibration "calibration/follower/<FOLLOWER_ID>.json"
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe Teleop/so101_teleop_log.py registers --leader-port "<LEADER_PORT>" --follower-port "<FOLLOWER_PORT>" --leader-calibration "calibration/leader/<LEADER_ID>.json" --follower-calibration "calibration/follower/<FOLLOWER_ID>.json"
+```
+
+判据：终端输出 `RESULT: READY`。若提示串口对调或校准不一致，先排查修复再往下走，不要直接覆盖原有校准文件。
+
+接下来配置 top（0°）与 wrist（180°）两路相机。先运行官方扫描命令（三个系统相同），打开 outputs/ep17-camera-scan 中的静帧确认设备号、640 × 480 分辨率与 30 FPS。如果 Linux 上两台同型号相机共用同一 by-id，改用各自的 `/dev/v4l/by-path/` 路径写入 `cameras.json`：
+
+```bash
+lerobot-find-cameras opencv --output-dir outputs/ep17-camera-scan
+```
+
+写好 `cameras.json` 后运行静帧与实时画面预览，确认满 30 FPS 且两路画面没有接反。**核对完一定关掉预览窗口**，把两路相机释放给后面的录制程序：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python Cameras/so101_camera_check.py preview --cameras cameras.json --snapshot outputs/vla-camera-views.jpg
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe Cameras/so101_camera_check.py preview --cameras cameras.json --snapshot outputs/vla-camera-views.jpg
+```
+
+对照图 3 微调相机支架。顶视画面务必让整张绿垫和三只白盒落在距离四周边缘至少 6%（上下 30 像素、左右 40 像素）的红框内。因为后续训练 GR00T N1.7 时会把画面缩放到 256 × 256 再中心裁成 230 × 230，贴边摆放会把盒壁切掉。腕视画面看清两侧指尖与防滑贴，折回时指尖正下方留出 2 到 3 cm 空隙。支架动过之后重新保存 `cameras.json`。
+
+<table style="width:100%;table-layout:fixed;font-size:10pt;text-align:center;"><thead><tr><th>顶视相机 top（0°）与 6% 安全红框</th><th>腕部相机 wrist（180°）与指尖空隙</th></tr></thead><tbody><tr><td>〔配图：top-annotated-zh.svg〕</td><td>〔配图：wrist-annotated-zh.svg〕</td></tr></tbody></table>
+
+图 3　双摄机位参考。画框角落的不相关杂物保持不动，关掉直射反光灯防止白盒过曝。
+
+最后用手把双臂摆回折回收拢、靠自身结构支撑的官方 Rest 姿态，不要和校准时各关节行程中点的 Middle 姿态弄混。低速空手遥操作走一遍绿垫五点抓位和三只白盒的投放高点，确认全程不撞限位、单条能在 8 到 14 秒内顺畅回到 Rest，且目标录制目录尚未存在，就可以正式开录。
+
+#### 第三步：lerobot-record 正式采集与中途续录指南
+
+正式采集建议分节奏推进，不要一次盲录几十条才检查。下面先用小麻花演示完整命令。如果股东希望快速生成适配本机串口和目录的命令，可以把这一节连同本机端口交给第六章配置的 AI 助手或偃师傅插件，说明正在做 EP18 即可对照执行。
+
+| 采集阶段 | resume 参数 | num_episodes 参数 | 目的 |
+|---|---|---|---|
+| 首品先试录 5 条 | false | 5 | 离线检查 30 FPS、曝光、安全边距和翻腕方向 |
+| 同目录续录补满 | true | 还差条数（如 35） | 补至 32 条后彻底重摆桌面录最后 8 条，记下 dev_start |
+| 换录下一种零食 | false | 40（或先 5 后 35） | 替换下表 3 个字段，存进各自独立目录 |
+
+先替换所有尖括号占位符。三种零食共用同一套 `cameras.json` 和校准目录，开启角度单位（`use_degrees=true`），单条上限 30 秒、复位 15 秒、帧率 30 FPS、关闭实时 Rerun 显示：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+lerobot-record \
+  --robot.type=so101_follower \
+  --robot.port="<FOLLOWER_PORT>" \
+  --robot.id="<FOLLOWER_ID>" \
+  --robot.calibration_dir="calibration/follower" \
+  --robot.use_degrees=true \
+  --robot.cameras="$(cat 'cameras.json')" \
+  --teleop.type=so101_leader \
+  --teleop.port="<LEADER_PORT>" \
+  --teleop.id="<LEADER_ID>" \
+  --teleop.calibration_dir="calibration/leader" \
+  --teleop.use_degrees=true \
+  --dataset.repo_id="local/sort_mahua" \
+  --dataset.root="datasets/vla/snack_sorting/sort_mahua" \
+  --dataset.single_task="Put the yellow twist snack into the right box." \
+  --dataset.fps=30 \
+  --dataset.num_episodes=5 \
+  --dataset.episode_time_s=30 \
+  --dataset.reset_time_s=15 \
+  --dataset.no_stamp=true \
+  --dataset.push_to_hub=false \
+  --display_data=false \
+  --resume=false
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+if ($PSVersionTable.PSVersion -lt [version]'7.3') { throw 'Use PowerShell 7.3 or later.' }; $PSNativeCommandArgumentPassing = 'Standard'; $cameras = (Get-Content -LiteralPath 'cameras.json' -ErrorAction Stop) -join ' '; lerobot-record --robot.type=so101_follower --robot.port="<FOLLOWER_PORT>" --robot.id="<FOLLOWER_ID>" --robot.calibration_dir="calibration/follower" --robot.use_degrees=true --robot.cameras="$cameras" --teleop.type=so101_leader --teleop.port="<LEADER_PORT>" --teleop.id="<LEADER_ID>" --teleop.calibration_dir="calibration/leader" --teleop.use_degrees=true --dataset.repo_id="local/sort_mahua" --dataset.root="datasets/vla/snack_sorting/sort_mahua" --dataset.single_task="Put the yellow twist snack into the right box." --dataset.fps=30 --dataset.num_episodes=5 --dataset.episode_time_s=30 --dataset.reset_time_s=15 --dataset.no_stamp=true --dataset.push_to_hub=false --display_data=false --resume=false
+```
+
+Linux 与 macOS 的反斜杠后直接换行不加空格，Windows 整段作为 1 次提交执行。Linux 已按课程环境验证，macOS 与 Windows 命令依据课程仓脚本整理，尚未在对应真机实测。
+
+换录另外两种零食时，只替换上面命令里的这 3 个字段，其余参数保持不变：
+
+| 零食与数据集 ID | 本地目录（dataset.root） | 英文指令（dataset.single_task） |
+|---|---|---|
+| 南瓜仁酥 · local/sort_nangua | datasets/vla/snack_sorting/sort_nangua | Put the pumpkin seed crisp into the middle box. |
+| 夏威夷果仁酥 · local/sort_guoren | datasets/vla/snack_sorting/sort_guoren | Put the brown macadamia snack into the left box. |
+
+中途需要休息或以后评测完定向补录 5 到 15 条时，先把当前这一条录回 Rest，看到终端显示 `Reset the environment` 再按 `q` 或 `Esc` 正常退出。单条结束仍按右方向键，放弃重录按左方向键，按键机制沿用 EP12。下次恢复前先查目录已存条数，把同一条命令里的 `--resume=false` 改为 `--resume=true`，再把 `--dataset.num_episodes` 改成这次要追加的条数就能接着往原目录录。每种零食录到还剩最后 8 条时，趁复位间隙彻底重摆桌面继续录，记下终端首次打印的 `Recording episode N` 作为 `dev_start`。下一集清洗会按这个编号整条切出独立开发集；若在开发段中途暂停，续录时沿用原来记下的 `dev_start`。
+
+#### 第四步：离线回看与条数核对指南
+
+录完一批数据后，先支稳双臂并断电，再在电脑上用 `lerobot-dataset-viz` 离线抽看已保存的回合。开启离线环境变量可以避免尝试联网拉取元数据，编号 `--episode-index` 从 0 开始（满 40 条对应 0 到 39）：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+(export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1;
+lerobot-dataset-viz \
+  --repo-id "local/sort_mahua" \
+  --root "datasets/vla/snack_sorting/sort_mahua" \
+  --episode-index 0 \
+  --num-workers 0
+)
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+& { $oldHub = $env:HF_HUB_OFFLINE; $oldData = $env:HF_DATASETS_OFFLINE; try { $env:HF_HUB_OFFLINE = "1"; $env:HF_DATASETS_OFFLINE = "1"; lerobot-dataset-viz --repo-id "local/sort_mahua" --root "datasets/vla/snack_sorting/sort_mahua" --episode-index 0 --num-workers 0 } finally { $env:HF_HUB_OFFLINE = $oldHub; $env:HF_DATASETS_OFFLINE = $oldData } }
+```
+
+随时核对当前零食目录已经存了多少条，三个系统使用同一条命令（按需替换为 `sort_nangua` 或 `sort_guoren`）：
+
+```bash
+lerobot-edit-dataset --repo_id "local/sort_mahua" --root "datasets/vla/snack_sorting/sort_mahua" --operation.type info
+```
+
+回看时重点核对 4 项：开头离开 Rest 有没有长时间发呆、抓取后包装落盒稳不稳、过程中有没有蹭翻盒壁、结束时夹爪是否空手回到 Rest。录制过程中偶尔抓滑或失误不用当场手动删文件，把不合格编号记下来，留到下一集统一清洗剔除就行。
+
+如果想对照按这套流程录完并清洗好的目录结构与画面，我们在 Hugging Face 上公开了 V2 数据集（Apache-2.0）：训练集 yanshi-robotics/so101-snack-sorting-v2-train（96 条）、π₀.₅ 专用分位修补训练集 yanshi-robotics/so101-snack-sorting-v2-train-pi05 和独立开发集 yanshi-robotics/so101-snack-sorting-v2-dev（24 条）。
+
+#### 第五步：lerobot-replay 空夹爪真机诊断回放指南（可选）
+
+`lerobot-replay` 的底层逻辑很直接：不接 Leader 主臂、不读相机、不跑任何模型，只按 30 FPS 把硬盘里录好的动作关节目标原样发给 Follower 从臂，纯开环重演一遍轨迹。它在工程里有三项作用。第一，开训前确认关节顺序、转动方向、`use_degrees=true` 单位和标定零点都对得上。第二，部署失常时用来做控制变量排查：连开环回放都抖或跑偏就先查供电、标定和串口，开环丝滑但模型跑歪再查视觉与数据。第三，实测 30 FPS 下发时串口有没有卡顿，或在同款机械臂之间检验轨迹复现性。
+
+也要守住它的边界：REPLAY 不看画面也不听指令，无法判断模型有没有看懂桌面，也绝不能在摆满零食和白盒的桌上运行。如果上一步离线回看确认画面和动作都正常，可以直接跳过本步，支稳双臂断电，把 120 条原始数据带进下一集离线清洗。需要跑一次真机回放排查时，按下面 4 步在独立诊断目录完成。
+
+先核对独立诊断目录 datasets/raw/handover-v2/rest-diagnostic 尚未存在，与三种零食目录完全隔离：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python -c "from pathlib import Path; import sys; p=Path('datasets/raw/handover-v2/rest-diagnostic'); print(p.resolve()); sys.exit('Choose a new diagnostic destination' if p.exists() else 0)"
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe -c "from pathlib import Path; import sys; p=Path('datasets/raw/handover-v2/rest-diagnostic'); print(p.resolve()); sys.exit('Choose a new diagnostic destination' if p.exists() else 0)"
+```
+
+清空桌面，用主臂示范 1 条空夹爪从 Rest 出发再回到 Rest 的平滑轨迹：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+lerobot-record \
+  --robot.type=so101_follower \
+  --robot.port="<FOLLOWER_PORT>" \
+  --robot.id="<FOLLOWER_ID>" \
+  --robot.calibration_dir="calibration/follower" \
+  --robot.use_degrees=true \
+  --robot.cameras="$(cat 'cameras.json')" \
+  --teleop.type=so101_leader \
+  --teleop.port="<LEADER_PORT>" \
+  --teleop.id="<LEADER_ID>" \
+  --teleop.calibration_dir="calibration/leader" \
+  --teleop.use_degrees=true \
+  --dataset.repo_id="local/handover-v2-rest-diagnostic" \
+  --dataset.root="datasets/raw/handover-v2/rest-diagnostic" \
+  --dataset.single_task="空夹爪从 Rest 出发再回到 Rest。" \
+  --dataset.fps=30 \
+  --dataset.num_episodes=1 \
+  --dataset.episode_time_s=60 \
+  --dataset.reset_time_s=60 \
+  --dataset.no_stamp=true \
+  --dataset.push_to_hub=false \
+  --display_data=false \
+  --resume=false
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+if ($PSVersionTable.PSVersion -lt [version]'7.3') { throw 'Use PowerShell 7.3 or later.' }; $PSNativeCommandArgumentPassing = 'Standard'; $cameras = (Get-Content -LiteralPath 'cameras.json' -ErrorAction Stop) -join ' '; lerobot-record --robot.type=so101_follower --robot.port="<FOLLOWER_PORT>" --robot.id="<FOLLOWER_ID>" --robot.calibration_dir="calibration/follower" --robot.use_degrees=true --robot.cameras="$cameras" --teleop.type=so101_leader --teleop.port="<LEADER_PORT>" --teleop.id="<LEADER_ID>" --teleop.calibration_dir="calibration/leader" --teleop.use_degrees=true --dataset.repo_id="local/handover-v2-rest-diagnostic" --dataset.root="datasets/raw/handover-v2/rest-diagnostic" --dataset.single_task="空夹爪从 Rest 出发再回到 Rest。" --dataset.fps=30 --dataset.num_episodes=1 --dataset.episode_time_s=60 --dataset.reset_time_s=60 --dataset.no_stamp=true --dataset.push_to_hub=false --display_data=false --resume=false
+```
+
+接着用 `lerobot-dataset-viz` 离线打开刚录好的第 0 条诊断数据，确认夹爪全程为空、动作平稳、起止都在 Rest：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+(export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1;
+lerobot-dataset-viz \
+  --repo-id "local/handover-v2-rest-diagnostic" \
+  --root "datasets/raw/handover-v2/rest-diagnostic" \
+  --episode-index 0 \
+  --num-workers 0
+)
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+& { $oldHub = $env:HF_HUB_OFFLINE; $oldData = $env:HF_DATASETS_OFFLINE; try { $env:HF_HUB_OFFLINE = "1"; $env:HF_DATASETS_OFFLINE = "1"; lerobot-dataset-viz --repo-id "local/handover-v2-rest-diagnostic" --root "datasets/raw/handover-v2/rest-diagnostic" --episode-index 0 --num-workers 0 } finally { $env:HF_HUB_OFFLINE = $oldHub; $env:HF_DATASETS_OFFLINE = $oldData } }
+```
+
+确认诊断轨迹无误后，只连接 Follower 从臂，再次确认桌面已清空且手边断电开关顺手，运行下面命令执行纯开环回放：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+lerobot-replay \
+  --robot.type=so101_follower \
+  --robot.port="<FOLLOWER_PORT>" \
+  --robot.id="<FOLLOWER_ID>" \
+  --robot.calibration_dir="calibration/follower" \
+  --robot.use_degrees=true \
+  --dataset.repo_id="local/handover-v2-rest-diagnostic" \
+  --dataset.root="datasets/raw/handover-v2/rest-diagnostic" \
+  --dataset.episode=0 \
+  --play_sounds=false
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+lerobot-replay --robot.type=so101_follower --robot.port="<FOLLOWER_PORT>" --robot.id="<FOLLOWER_ID>" --robot.calibration_dir="calibration/follower" --robot.use_degrees=true --dataset.repo_id="local/handover-v2-rest-diagnostic" --dataset.root="datasets/raw/handover-v2/rest-diagnostic" --dataset.episode=0 --play_sounds=false
+```
+
+判据：Follower 沿原轨迹平稳完成动作并回到 Rest，无明显抖动或撞限位。回放结束后支稳机械臂并断电，120 条三种零食原始数据保留不动，进入下一集清洗与整理。
+
 ## Preview. VLA 模块预习资料
 
 **抢先预习说明（模块 4：零食分拣 · VLA与智能体）**
@@ -3051,9 +3325,9 @@ lerobot-rollout \
 <figcaption>图 8-5　零食分拣工厂全栈架构：前端双模零断臂切换，纯 Python 契约包单一事实源，本地 16 GB 显存零冲突运行。</figcaption>
 </figure>
 
-- **极简 4 工具 Harness 与 VLM 编排红线**：`core-harness/` 纯 Python 契约包以单一事实源约束后端与 `vla-runtime`，只向 System 2 VLM 暴露 4 个单职责工具（视觉盘点、单品分拣、安全回 Rest、急停）；视觉推理与多步 ReAct 编排始终由后端 VLM 承担，实时语音通道严禁绕过 VLM 直接操臂。
-- **System 0 物理安全兜底**：急停经 `<1 ms` `SIGUSR1` 信号立即原地锁稳力矩，配合 8.4 节三段式防扫撞安全撤退，避免急停砸臂或跨盒横扫。
-- **0 GB 显存四档语音与双模前端**：四档语音让出完整本地显存给 VLA 小脑；同时提供零 WebGL **2D 工程调试台**（`make run-debug`）与 **3D 数字人 Alice 工厂舞台**（`make run-gui`，0 ms 不断臂原地切换）。
+- **异步 System-2 与 6 工具 ReAct 闭环（`v2.0.0`）**：`core-harness/` 纯 Python 契约包以单一事实源约束后端与 `vla-runtime`，System 2 由常驻 `WorldStateEngine` + `5 Hz` CPU 哨兵 + `0.5–1.0 Hz` 在途双摄 VLM 监督驱动（原生支持本地微调 Ollama 小 VLM 与云端 Fast API 四档路由），向大脑暴露 6 个单职责工具（`get_world_state`、`get_arm_pose_status`、`inspect_sorting_station`、`execute_vla_pick_and_place`、`pause_arm_hold`、`return_arm_to_rest`）；视觉推理与多步 ReAct 编排始终由后端 VLM 承担，实时语音通道严禁绕过 VLM 直接操臂。
+- **System 0 物理安全兜底**：急停经 `<1 ms` `SIGUSR1` 信号立即原地锁稳力矩；检测物理碰撞/卡阻时强制进入 `COLLISION_HARD_LOCK` 严禁自动松爪或回位；非碰撞异常按工作空间分区执行安全释放（绿垫上方无人手原位开爪 `open_and_lift`，料仓/过渡区上方闭爪抬升带回绿垫 `carry_to_mat_and_release`），配合 8.4 节三段式防扫撞安全撤退，避免急停砸臂或跨盒横扫。
+- **0 GB 显存四档语音、实时循环 HUD 与双模前端**：四档语音让出完整本地显存给 VLA 小脑；同时提供零 WebGL **朴素模式（Naive Mode）**（`make run-naive`）与 **3D 工厂模式（3D Factory Mode）**（`make run-3d-factory` / 默认 `make run`，0 ms 不断臂原地切换，左下角实时循环 HUD 展示 S2/S1/S0 运行态与实测 Hz）。
 
 快速体验与安全自检（里程碑 2 五组工厂压测保留为**待实测回填**）：
 
@@ -3061,5 +3335,5 @@ lerobot-rollout \
 git clone https://github.com/Yanshi-Robotics/alice-sorting-factory.git
 cd alice-sorting-factory
 make test
-make run-debug
+make run-naive
 ```

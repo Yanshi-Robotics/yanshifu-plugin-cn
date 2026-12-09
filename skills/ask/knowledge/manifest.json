@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "compat_major": 1,
+  "bundle_version": "1.0.0",
+  "synced_at": "2026-12-09T18:17:04.768Z",
+  "seasons": {
+    "s1-so101": {
+      "title": "《一起手搓机器人》第一季 · SO-101",
+      "robot": "SO-101 (6-DoF Leader + Follower)",
+      "status": "active",
+      "latest_episode": "18",
+      "guide_file": "seasons/s1-so101/so101-guide.md",
+      "synced_at": "2026-12-09T18:17:04.768Z"
+    }
+  },
+  "file_count": 27,
+  "files": [
+    {
+      "path": "INDEX.md",
+      "bytes": 3943,
+      "sha256": "39981dc6bfc75838c8adc8452ac778d514d250a066d8cb17945244fdf35ebe35"
+    },
+    {
+      "path": "algorithms/counterfactual-probe.md",
+      "bytes": 8856,
+      "sha256": "90682434bb92e64e083d8b5ad0f8fb35751d9d3c915ddc3a1694ffea14f66904"
+    },
+    {
+      "path": "algorithms/dataset-forensics.md",
+      "bytes": 8659,
+      "sha256": "667e174fce4270610b632bd47c18dfc78cc9d6b175cd06393ce1317a9433d18e"
+    },
+    {
+      "path": "algorithms/hardware-and-env-logs.md",
+      "bytes": 6221,
+      "sha256": "943e09914f6cd0d4849913d2943d5c9c5cdb7304e8192d99d22724678bad7c1f"
+    },
+    {
+      "path": "algorithms/latex-report-spec.md",
+      "bytes": 7476,
+      "sha256": "aa3c937e52f6c3cd7e55f2bcebfa986bf8a39bef9642aa7d5e690f17eb0a27b8"
+    },
+    {
+      "path": "algorithms/run-and-log-analysis.md",
+      "bytes": 8949,
+      "sha256": "45008c3011138d10687df2a5ed4a30f584f8e7757e36b221ae06c4b778d36add"
+    },
+    {
+      "path": "algorithms/scaffold-patterns.md",
+      "bytes": 6494,
+      "sha256": "4ebbdb94c8cb72308e1aedba0e632750b39c5e97f1cb7f07388e3438cf860d5d"
+    },
+    {
+      "path": "algorithms/workspace-probe.md",
+      "bytes": 6030,
+      "sha256": "28ed3f3eccc2324cd4267a8d3433deb2b66669a1cc15aaa1563977ecff63e3c0"
+    },
+    {
+      "path": "ecosystem/upstream-embodied.md",
+      "bytes": 4195,
+      "sha256": "aa8e7f290d32c5a3b7c56681d5bd8f4e1014cea621f69981ae59881da0a65744"
+    },
+    {
+      "path": "ecosystem/yanshi-github-repos.md",
+      "bytes": 10301,
+      "sha256": "e440569c8fa73147194f4b23a392671d98cc1a37ce7f4a4e8ebf9eddef5ecc59"
+    },
+    {
+      "path": "ecosystem/yanshi-hf-assets.md",
+      "bytes": 6887,
+      "sha256": "d568aa71acdaf08578a5022bf5d7a47d1a9247bb9ce63f9968071912363b52cf"
+    },
+    {
+      "path": "general/data-engineering.md",
+      "bytes": 5969,
+      "sha256": "d77cdbb88d543eedab78554a982ce0e65c71cd17835f220be4cf12d70851299c"
+    },
+    {
+      "path": "general/dsh-install.md",
+      "bytes": 5654,
+      "sha256": "388aa5909ff6354adebfd82c1331c2dd927220c2a926c3f77c79756984cfc4df"
+    },
+    {
+      "path": "general/eval-and-safety.md",
+      "bytes": 4548,
+      "sha256": "447d8ee4c6f624b0ab8d98cbf3d09e5ad0ca076b317fec1ee7e167285547b7fa"
+    },
+    {
+      "path": "general/github-signup.md",
+      "bytes": 7703,
+      "sha256": "0d7daead4f98686c6d273bc7f1358d6ee89439a96fb8b49c1c1303519b86bcb8"
+    },
+    {
+      "path": "general/hardware-tiers.md",
+      "bytes": 6662,
+      "sha256": "fd0b030fbda0dd7757e42201c248cfa598918fa1b8ca18ec36eccac30c235bf2"
+    },
+    {
+      "path": "general/pc-checkup.md",
+      "bytes": 6984,
+      "sha256": "45b634a59a0624ceb9e616e380f51d0640940bfc144ac76e9a1fd93a2ae7f8bd"
+    },
+    {
+      "path": "general/policy-selection.md",
+      "bytes": 5720,
+      "sha256": "0f7312485b2a057348490f952776e005a690a5defdf3764a69680cc1700698ee"
+    },
+    {
+      "path": "seasons/_template/README.md",
+      "bytes": 1960,
+      "sha256": "b45f04ebf840e5771b8f205aee09fd046760f187cd97a203704ad846225f8880"
+    },
+    {
+      "path": "seasons/s1-so101/INDEX.md",
+      "bytes": 11154,
+      "sha256": "33e3888e8e67402ebed187816024c72c59cae6dbee65f03be4237d781c4f3016"
+    },
+    {
+      "path": "seasons/s1-so101/SEASON.json",
+      "bytes": 757,
+      "sha256": "0ca5f2f885b0322c361d60c97cc7c99d85f7e3bec397ab7c5c7fb9cbb4438da9"
+    },
+    {
+      "path": "seasons/s1-so101/SOURCES.md",
+      "bytes": 1658,
+      "sha256": "7ad7bcd44e283b74bf78cecf341159ec1cfb3f4ada4bcb4dff7ffd2eed978c48"
+    },
+    {
+      "path": "seasons/s1-so101/curriculum-catalog.md",
+      "bytes": 5649,
+      "sha256": "599f80cd3e990a996366b24f88cb5f1f272a194ec5fe83b1f8c105ab6fd2f206"
+    },
+    {
+      "path": "seasons/s1-so101/so101-guide.md",
+      "bytes": 254818,
+      "sha256": "96212ed1d87c3af6de9ad741e81682e6b80caa708ce1665e573cb4f6bf7ec163"
+    },
+    {
+      "path": "seasons/s1-so101/third-gen-kits.md",
+      "bytes": 4443,
+      "sha256": "7fd8ba504a5413e5f6f60c16c185ed4e4dee156eb8ca74c3a521343fafb1272e"
+    },
+    {
+      "path": "seasons/s1-so101/troubleshooting-s1.md",
+      "bytes": 5557,
+      "sha256": "04f48af065345b53bae842b8de044128dcc2942d7c8dea78707492ed81149160"
+    },
+    {
+      "path": "seasons/s1-so101/vla-and-rl-guide.md",
+      "bytes": 5762,
+      "sha256": "f7a86a3c9866e2078f98e0bd2bb284d7bba92dba80b65f3fd7790f2f91028414"
+    }
+  ]
+}

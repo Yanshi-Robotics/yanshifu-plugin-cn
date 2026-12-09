@@ -1,0 +1,37 @@
+{
+  "name": "yanshifu",
+  "displayName": "Yanshifu (偃师傅)",
+  "version": "1.0.0",
+  "category": "robotics",
+  "logo": "icon.svg",
+  "description": "具身智能全流程开发插件（8 技能：yanshifu / help / ask / build / train / debug / report / update）。核心哲学「资料库只存算法规约，代码由 Agent 结合用户现场现写」，全量收录偃师造物公开开源生态与多季课程知识库，面向 DeepSeek Harness、Kimi Code、Antigravity 与 Codex 四宿主，拒绝向 Claude Code / Claude Model 提供服务。",
+  "author": {
+    "name": "Yanshi Robotics (偃师造物)",
+    "url": "https://github.com/Yanshi-Robotics"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Yanshi-Robotics/yanshifu-plugin-cn",
+  "repository": "https://github.com/Yanshi-Robotics/yanshifu-plugin-cn",
+  "keywords": [
+    "robotics",
+    "embodied-ai",
+    "lerobot",
+    "so-101",
+    "vla",
+    "sim2real",
+    "debug",
+    "counterfactual-probe",
+    "latex-report",
+    "yanshifu"
+  ],
+  "suggestedPrompts": [
+    "用 /yanshifu 扫描我当前的具身智能项目目录，判断进度并给下一步建议",
+    "用 /yanshifu help 介绍 8 个技能、「算法入库、代码现写」理念与开源生态",
+    "用 /yanshifu debug 排查模型不看图像只学关节状态的问题，先查数据集与训练日志再做反事实探针",
+    "用 /yanshifu build 为我的三分类桌面抓取任务设计采数协议并现场搭好隔离工作区与 Colab 脚本",
+    "用 /yanshifu train 帮我选择 ACT / SmolVLA / π₀.₅ / GR00T N1.7 并检查训练超参与部署防呆",
+    "用 /yanshifu report 把我本地的训练日志与评测结果整理成规范的中文 LaTeX 实验报告并编译 PDF",
+    "用 /yanshifu ask 查询偃师造物全部公开 GitHub 仓库、Hugging Face 模型与第一季 SO-101 资料",
+    "用 /yanshifu update 检查并热更新多季与开源生态知识库"
+  ]
+}
