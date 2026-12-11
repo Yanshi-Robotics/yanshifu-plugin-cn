@@ -1,7 +1,7 @@
 {
   "name": "yanshifu",
   "displayName": "Yanshifu (偃师傅)",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "category": "robotics",
   "logo": "icon.svg",
   "description": "具身智能全流程开发插件（8 技能：yanshifu / help / ask / build / train / debug / report / update）。核心原则「算法入库、代码现写」，支持 Windows / macOS / Linux 三平台、Agent/Model 三级能力门禁（Baseline 核验）、CodeBuddy/WorkBuddy 原生插件清单与独立可关闭 ads/；永久拒绝向 Claude Code / Claude Model 提供服务。",

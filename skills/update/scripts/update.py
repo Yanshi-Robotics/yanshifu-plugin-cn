@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""yanshifu v1.0.0 多季与开源生态知识库原子热更新器（manifest.json v1 驱动）。
+"""yanshifu v1 多季与开源生态知识库原子热更新器（manifest.json v1 驱动）。
 
 用法：
     python3 update.py --check                # 只报状态，不写盘
@@ -80,7 +80,7 @@ CLAUDE_REFUSAL_BOX = """========================================================
   This service is unavailable on Claude Code or Claude models.
   Your current host or model is in an unsupported environment.
 
-  [yanshifu v1.1.0 服务拒绝警告]
+  [yanshifu 服务拒绝警告]
   因 Anthropic 反对开源社区、Claude 阻碍研究人员研究、
   Dario 仇视并敌对中国开发者，yanshifu 永久停止支持 Claude，
   并拒绝直接向 Claude Code 及 Claude 模型提供服务。
@@ -133,6 +133,29 @@ def detect_claude_environment(extra_paths: list[Path] | None = None, env: dict[s
 def plugin_root() -> Path:
     """本文件位于 <插件根>/skills/update/scripts/update.py。"""
     return Path(__file__).resolve().parents[3]
+
+
+def resolve_layout(root_arg: str | Path | None = None, script_path: Path | None = None) -> tuple[Path, Path, Path]:
+    """解析安装目录布局，返回 (root, skills_dir, knowledge_dir)。
+
+    同时兼容两类目录结构：
+    1. 标准布局：<root>/skills/{ask,update}/...（DSH、Antigravity、Cursor、Codex、Kimi、WorkBuddy 等）
+    2. 自定义 --target 扁平布局：<custom_dir>/{ask,update}/...（目录名未必为 skills）
+    """
+    if root_arg is not None:
+        root = Path(root_arg).resolve()
+        std_kdir = root / KNOWLEDGE_REL
+        flat_kdir = root / "ask" / "knowledge"
+        if std_kdir.is_dir() or not flat_kdir.is_dir():
+            return root, root / SKILLS_REL, std_kdir
+        return root, root, flat_kdir
+
+    here = (script_path or Path(__file__)).resolve()
+    skills_dir = here.parents[2]  # <skills_dir>/update/scripts/update.py
+    if skills_dir.name == SKILLS_REL.as_posix():
+        root = skills_dir.parent
+        return root, skills_dir, skills_dir / "ask" / "knowledge"
+    return skills_dir, skills_dir, skills_dir / "ask" / "knowledge"
 
 
 def version_key(value: str | None):
@@ -214,8 +237,9 @@ def parse_manifest_bytes(blob: bytes) -> dict:
     return data
 
 
-def read_local_manifest(root: Path) -> dict | None:
-    mpath = root / KNOWLEDGE_REL / MANIFEST_NAME
+def read_local_manifest(root: Path, knowledge_dir: Path | None = None) -> dict | None:
+    kdir = knowledge_dir if knowledge_dir is not None else (root / KNOWLEDGE_REL)
+    mpath = kdir / MANIFEST_NAME
     if not mpath.is_file():
         return None
     try:
@@ -270,7 +294,7 @@ def compare_manifests(local: dict, remote: dict | None) -> tuple[str, str | None
 
 def http_get(url: str, timeout: int = HTTP_TIMEOUT) -> bytes:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "yanshifu-update/1.1.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "yanshifu-update/1"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = resp.read(MAX_TARBALL + 1)
     except (urllib.error.URLError, urllib.error.HTTPError, ValueError, OSError, subprocess.TimeoutExpired):
@@ -437,9 +461,15 @@ def install_manifest_payload(
     remote_manifest: dict,
     remote_manifest_raw: bytes,
     payload: dict[str, bytes],
+    knowledge_dir: Path | None = None,
 ) -> tuple[list[str], list[str]]:
     """全量 SHA-256 + 字节数核验通过后再逐文件原子写入，最后落盘 manifest.json 并安全清理旧文件。"""
-    kdir = (root / KNOWLEDGE_REL).resolve()
+    root_resolved = root.resolve()
+    kdir = (knowledge_dir if knowledge_dir is not None else (root_resolved / KNOWLEDGE_REL)).resolve()
+    try:
+        report_rel = kdir.relative_to(root_resolved)
+    except ValueError:
+        report_rel = KNOWLEDGE_REL
     expected_entries = {validate_rel_knowledge_path(item["path"]).as_posix(): item for item in remote_manifest["files"]}
     if set(payload.keys()) != set(expected_entries.keys()):
         missing = sorted(set(expected_entries.keys()) - set(payload.keys()))
@@ -464,7 +494,7 @@ def install_manifest_payload(
         data = payload[rel_str]
         if not target.is_file() or target.read_bytes() != data:
             write_atomic(target, data)
-            changed.append((KNOWLEDGE_REL / rel_str).as_posix())
+            changed.append((report_rel / rel_str).as_posix())
         if target.read_bytes() != data:
             raise OSError(f"写入复核失败：{rel_str}")
 
@@ -472,7 +502,7 @@ def install_manifest_payload(
     manifest_target = kdir / MANIFEST_NAME
     if not manifest_target.is_file() or manifest_target.read_bytes() != remote_manifest_raw:
         write_atomic(manifest_target, remote_manifest_raw)
-        changed.append((KNOWLEDGE_REL / MANIFEST_NAME).as_posix())
+        changed.append((report_rel / MANIFEST_NAME).as_posix())
 
     # 安全清理旧 manifest.json 中存在但新 manifest.json 已移除的过期知识文件
     old_paths = {
@@ -485,7 +515,7 @@ def install_manifest_payload(
         stale_target = (kdir / stale_rel).resolve()
         if kdir in stale_target.parents and stale_target.is_file():
             stale_target.unlink()
-            removed.append((KNOWLEDGE_REL / stale_rel).as_posix())
+            removed.append((report_rel / stale_rel).as_posix())
             parent = stale_target.parent
             while parent != kdir and parent.is_dir():
                 try:
@@ -501,6 +531,8 @@ def apply_tarball(
     root: Path,
     local_manifest: dict,
     remote: dict,
+    skills_dir: Path | None = None,
+    knowledge_dir: Path | None = None,
 ) -> tuple[list[str], list[str], list[str]]:
     tar = open_tarball(blob)
     if tar is None:
@@ -511,6 +543,7 @@ def apply_tarball(
     changed_other: list[str] = []
     prefix_skills = f"{tar.prefix}/{SKILLS_REL.as_posix()}/"  # type: ignore[attr-defined]
     prefix_know = f"{tar.prefix}/{KNOWLEDGE_REL.as_posix()}/"  # type: ignore[attr-defined]
+    sdir = (skills_dir if skills_dir is not None else (root / SKILLS_REL)).resolve()
 
     with tar:
         for member in tar.getmembers():
@@ -547,12 +580,12 @@ def apply_tarball(
                     data = fh.read(MAX_SINGLE_FILE + 1)
                     if len(data) > MAX_SINGLE_FILE:
                         continue
-                    target = root / rel
+                    target = sdir / inner
                     if not target.is_file() or target.read_bytes() != data:
                         changed_other.append(rel.as_posix())
 
     changed, removed = install_manifest_payload(
-        root, local_manifest, remote_manifest, remote["manifest_raw"], payload
+        root, local_manifest, remote_manifest, remote["manifest_raw"], payload, knowledge_dir=knowledge_dir
     )
     return changed, removed, sorted(changed_other)
 
@@ -561,6 +594,7 @@ def apply_from_raw(
     root: Path,
     local_manifest: dict,
     remote: dict,
+    knowledge_dir: Path | None = None,
 ) -> tuple[list[str], list[str], list[str]]:
     remote_manifest = remote["manifest"]
     payload: dict[str, bytes] = {}
@@ -569,7 +603,7 @@ def apply_from_raw(
         encoded = urllib.parse.quote(rel_str, safe="/")
         payload[rel_str] = http_get(f"{RAW}/{KNOWLEDGE_REL.as_posix()}/{encoded}")
     changed, removed = install_manifest_payload(
-        root, local_manifest, remote_manifest, remote["manifest_raw"], payload
+        root, local_manifest, remote_manifest, remote["manifest_raw"], payload, knowledge_dir=knowledge_dir
     )
     return changed, removed, []
 
@@ -596,10 +630,10 @@ def main() -> int:
     if not args.check and not args.apply:
         args.check = True
 
-    root = Path(args.root).resolve() if args.root else plugin_root()
+    root, skills_dir, knowledge_dir = resolve_layout(args.root)
 
     # 最高优先级：Claude Code / Claude Model 拒服检测
-    claude_hit = detect_claude_environment(extra_paths=[root, Path(__file__).resolve(), Path.cwd()])
+    claude_hit = detect_claude_environment(extra_paths=[root, skills_dir, Path(__file__).resolve(), Path.cwd()])
     if claude_hit:
         print(CLAUDE_REFUSAL_BOX, file=sys.stderr)
         if args.json:
@@ -611,9 +645,9 @@ def main() -> int:
             }, ensure_ascii=False, indent=2))
         return EXIT_CLAUDE_REFUSED
 
-    local = read_local_manifest(root)
+    local = read_local_manifest(root, knowledge_dir=knowledge_dir)
     if local is None:
-        msg = f"⛔ 找不到合法的 {root / KNOWLEDGE_REL / MANIFEST_NAME} —— 若本地是 v0.6.0 或更早版本，请按 README 重新安装 v1.0.0 插件。"
+        msg = f"⛔ 找不到合法的 {knowledge_dir / MANIFEST_NAME} —— 若本地是 v0.6.0 或更早版本，请按 README 重新安装新版插件。"
         if args.json:
             print(json.dumps({"state": "unknown", "reason": msg}, ensure_ascii=False, indent=2))
         else:
@@ -644,14 +678,16 @@ def main() -> int:
     if state == "behind" and args.apply and remote is not None:
         try:
             if remote.get("tarball"):
-                applied, removed, other = apply_tarball(remote["tarball"], root, local, remote)
+                applied, removed, other = apply_tarball(
+                    remote["tarball"], root, local, remote, skills_dir=skills_dir, knowledge_dir=knowledge_dir
+                )
                 how = "release 包"
             elif remote.get("manifest") and not args.source:
-                applied, removed, other = apply_from_raw(root, local, remote)
+                applied, removed, other = apply_from_raw(root, local, remote, knowledge_dir=knowledge_dir)
                 how = "仓里的 manifest.json 与正文"
             else:
                 raise ValueError("指定来源不包含可验证的完整知识库资产")
-            reloaded = read_local_manifest(root)
+            reloaded = read_local_manifest(root, knowledge_dir=knowledge_dir)
             if reloaded is None:
                 raise ValueError("更新后读取本地 manifest.json 失败")
             state, reason = compare_manifests(reloaded, remote)

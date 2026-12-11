@@ -2,6 +2,22 @@
 
 本文件记录 `yanshifu-plugin-cn` 的公开版本变更，遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.1.1] - 2026-12-11
+
+`v1.1.1` 为第一季 **EP19** 同步小版本（后续每期剧集更新统一采用 Patch 小版本 `1.1.x` 递增，老用户直接运行 `/yanshifu update` 即可增量同步知识库）。
+
+### 知识库同步（第一季同步至 EP19）
+
+- **新增 `EP19 · 数据清洗与整理` 完整离线指南**：同步 `seasons/s1-so101/so101-guide.md` 及行号索引，收录机械臂断电纯 CPU 的 4+2 清洗与整理流程，包含 `audit_dataset.py`（`--protocol snack-sorting-v1` / `--protocol generic`）与 `make_contact_sheet.py` 坏条筛查、`trim_idle_frames.py`（`--keep-lead 5 --keep-tail 10` 无损净剪 `4,338` 帧、开场发呆中位数压到 `5` 帧）、分布图定向补录与保留 `1–3 cm` 自然纠偏、`relabel_dual_tasks.py` 与 `handover_v3.py` 整条切分 `96` 条训练与 `24` 条开发集、`recompute_global_quantiles.py` 重算 π₀.₅ 真全局分位数（越界率从 `36.39%` / `34.81%` 压回 `2.001%`），以及公开 V2 样本 `ep=5 frame=152` 的 6 轴尺子与 0–255 提示词拆解。
+- **同步第一季索引、速查与通用指南**：更新 `seasons/s1-so101/SEASON.json`（`latest_episode: "19"`）、`curriculum-catalog.md`（模块 04 变为 EP17–EP19 已更新 + 9 项预习）、`vla-and-rl-guide.md`、`algorithms/workspace-probe.md` 与 `ecosystem/yanshi-github-repos.md`；同步 2026-12-11 更新版 `general/pc-checkup.md`（新增 `yanshifu` 插件快速体检入口）与 `general/dsh-install.md`，并刷新 `manifest.json` 全部 27 份知识文件的 SHA-256。
+
+### 热更新器改进与测试
+
+- **支持自定义 `--target` 扁平目录布局热更新**：`skills/update/scripts/update.py` 新增 `resolve_layout()`，同时兼容标准 `<root>/skills/{ask,update}/` 布局与 `install.py --target <自定义目录>` 扁平布局，并在比对技能差异时按实际技能目录定位文件。
+- **技能与脚本去补丁版本号硬编码**：移除 8 份 `SKILL.md`、`tier-and-baseline.md` 与 `update.py` 中写死的补丁版本号和静态集号，使后续每次 `1.1.x` 剧集更新运行 `/yanshifu update` 时不再产生无关技能差异提醒；同步补充两项离线回归测试。
+
+---
+
 ## [1.1.0] - 2026-12-11
 
 `v1.1.0` 保持 `compat_major: 1` 向后兼容，将插件从固定四宿主扩展为 **Windows / macOS / Linux 三平台与 Agent / Model 三级分层架构**，引入 Model Baseline 硬拦截机制、CodeBuddy / WorkBuddy 原生插件市场清单、独立可关闭的 `ads/` 透明推广目录与《讨贼檄文》。

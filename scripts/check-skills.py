@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""yanshifu v1.1.0 跨宿主与多平台静态质量门禁（7 项自动化校验）。
+"""yanshifu 跨宿主与多平台静态质量门禁（7 项自动化校验）。
 
 用法：
     python3 scripts/check-skills.py
@@ -481,7 +481,7 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="yanshifu v1.1.0 跨宿主与零代码静态质量门禁")
+    parser = argparse.ArgumentParser(description="yanshifu 跨宿主与零代码静态质量门禁")
     parser.add_argument("--root", help="待检查插件根目录（默认本仓根目录）")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve() if args.root else REPO_ROOT

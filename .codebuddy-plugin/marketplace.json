@@ -12,7 +12,7 @@
     {
       "name": "yanshifu",
       "source": "./",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "具身智能全流程 8 技能开发插件（算法入库、代码现写、三平台支持、Model Baseline 门禁、独立可关闭 ads/；拒服 Claude Code / Claude Model）"
     }
   ]

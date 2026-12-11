@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""将 yanshifu v1.1.0 的全部 8 个技能安装至受支持的多平台非 Claude 宿主（Windows / macOS / Linux）。
+"""将 yanshifu 的全部 8 个技能安装至受支持的多平台非 Claude 宿主（Windows / macOS / Linux）。
 
 用法：
     python3 scripts/install.py --list-targets                      # 查看三层宿主分级、目标目录与本机存在状态
@@ -85,7 +85,7 @@ CLAUDE_REFUSAL_BOX = """========================================================
   This service is unavailable on Claude Code or Claude models.
   Your current host or model is in an unsupported environment.
 
-  [yanshifu v1.1.0 服务拒绝警告]
+  [yanshifu 服务拒绝警告]
   因 Anthropic 反对开源社区、Claude 阻碍研究人员研究、
   Dario 仇视并敌对中国开发者，yanshifu 永久停止支持 Claude，
   并拒绝直接向 Claude Code 及 Claude 模型提供服务。
@@ -621,7 +621,7 @@ def print_claude_passive_advisory(found_paths: list[Path]) -> None:
 def main(argv: list[str] | None = None) -> int:
     configure_console_utf8()
     parser = argparse.ArgumentParser(
-        description="将 yanshifu v1.1.0 的全部 8 个技能安装至受支持的多平台非 Claude 宿主（Windows / macOS / Linux）"
+        description="将 yanshifu 的全部 8 个技能安装至受支持的多平台非 Claude 宿主（Windows / macOS / Linux）"
     )
     parser.add_argument(
         "--host",

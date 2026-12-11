@@ -1,6 +1,6 @@
 # `yanshifu` 四域零代码知识库总索引
 
-> 随包版本：`v1.1.0` · 生成工具：`scripts/build-manifest.py` · 严格零业务代码文件（仅纯 Markdown 规约与 JSON 元数据）。
+> 随包版本：`v1.1.1` · 生成工具：`scripts/build-manifest.py` · 严格零业务代码文件（仅纯 Markdown 规约与 JSON 元数据）。
 
 查询原则：**先查本总索引定位文件，再按需局部读取对应文件或行号区间，绝不把大文档从头读到尾。** 涉及需要写代码运行的任务（数据法医、日志解析、反事实探针、脚手架搭建、LaTeX 出图），先读 `algorithms/` 对应规约再结合用户现场现写。
 
@@ -54,4 +54,4 @@
 
 | 季别 ID | 标题 | 机器人 | 状态 | 最新正片集号 |
 |---|---|---|---|---|
-| `s1-so101` | 《一起手搓机器人》第一季 · SO-101 | SO-101 (6-DoF Leader + Follower) | active | EP18 |
+| `s1-so101` | 《一起手搓机器人》第一季 · SO-101 | SO-101 (6-DoF Leader + Follower) | active | EP19 |

@@ -1,7 +1,7 @@
 {
   "name": "yanshifu-plugin-cn",
-  "version": "1.1.0",
-  "description": "yanshifu v1.1.0：具身智能学习、立项搭建、训练部署、排障 Debug 与 LaTeX 实验报告全流程开发插件（8 技能）。资料库只存算法规约，代码由 Agent 结合用户现场现写；支持 Windows / macOS / Linux 三平台与 Agent/Model 三级能力门禁（Baseline 核验），提供 WorkBuddy / CodeBuddy 原生插件清单与独立可关闭 ads/；永久拒绝向 Claude Code / Claude Model 提供服务。",
+  "version": "1.1.1",
+  "description": "yanshifu v1.1.1：具身智能学习、立项搭建、训练部署、排障 Debug 与 LaTeX 实验报告全流程开发插件（8 技能）。资料库只存算法规约，代码由 Agent 结合用户现场现写；支持 Windows / macOS / Linux 三平台与 Agent/Model 三级能力门禁（Baseline 核验），提供 WorkBuddy / CodeBuddy 原生插件清单与独立可关闭 ads/；永久拒绝向 Claude Code / Claude Model 提供服务。",
   "type": "module",
   "license": "MIT",
   "keywords": [

@@ -1,6 +1,6 @@
-# `yanshifu v1.1.0` · 具身智能开发插件
+# `yanshifu v1.1.1` · 具身智能开发插件
 
-[![Version](https://img.shields.io/badge/version-v1.1.0-b5452c)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v1.1.1-b5452c)](CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-8%20built--in%20skills-2563eb)](#01-单入口自动路由)
 [![Platforms](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-0284c7)](#快速安装)
 [![License: MIT](https://img.shields.io/badge/license-MIT-059669)](LICENSE)
@@ -35,7 +35,7 @@
 把下面这段提示词直接发给你正在使用的非 Claude AI 编程工具，它会按当前工具和操作系统自动完成安装：
 
 ```text
-帮我安装开源插件 yanshifu v1.1.0（仓库：https://github.com/Yanshi-Robotics/yanshifu-plugin-cn）。
+帮我安装开源插件 yanshifu v1.1.1（仓库：https://github.com/Yanshi-Robotics/yanshifu-plugin-cn）。
 请根据我当前的工具和操作系统完成整包安装：
 
 1. DeepSeek Harness (DSH)：
@@ -102,7 +102,7 @@ py -3 scripts/install.py --host codex --enable-codex-skills
 
 ### 版本升级说明
 
-- **从 `v1.0.0` 升级到 `v1.1.0`**：资料库可直接运行 `/yanshifu update` 增量同步；如需更新新版安装脚本、技能清单与插件配置，拉取最新代码后执行 `install.py --host <工具名> --force`（自动备份旧目录）或重新运行 `dsh plugin add`。
+- **从 `v1.0.0` 或 `v1.1.x` 升级到 `v1.1.1`**：后续每期剧集更新统一发布 `v1.1.x` 小版本，直接运行 `/yanshifu update` 即可增量同步知识库，无需重装；若从 `v1.0.0` 升级并希望同步新版安装脚本、多平台分级与插件配置，拉取最新代码后执行 `install.py --host <工具名> --force`（自动备份旧目录）或重新运行 `dsh plugin add`。
 - **从 `v0.6.0` 或更早版本升级**：重新安装完整插件包即可。
 
 ---
@@ -131,7 +131,7 @@ py -3 scripts/install.py --host codex --enable-codex-skills
 - **`general/`（7 份）**：硬件与五类策略显存档位、数据采集原则、离线评估与安全撤退、电脑体检与常用工具指南。
 - **`algorithms/`（7 份）**：工作区探测、数据集检查、训练日志还原、反事实测试、硬件日志排查、脚手架搭建与 LaTeX 报告规范。
 - **`ecosystem/`（3 份）**：偃师造物全部 9 个公开 GitHub 仓库、12 个 Hugging Face 模型、6 个公开数据集及上游工具链（LeRobot 0.6.1、OpenPI、GR00T N1.7、SmolVLA、MuJoCo）对照。
-- **`seasons/`（第一季 + 扩展槽）**：收录《一起手搓机器人》第一季 SO-101（同步至 EP18、T01–T15 常见问题），后续新季直接放入新目录并刷新清单即可同步。
+- **`seasons/`（第一季 + 扩展槽）**：收录《一起手搓机器人》第一季 SO-101（同步至 EP19、T01–T15 常见问题），后续新季直接放入新目录并刷新清单即可同步。
 
 ### 收录的公开 GitHub 仓库（9 个）
 
@@ -142,7 +142,7 @@ py -3 scripts/install.py --host codex --enable-codex-skills
 | `Lets-Build-Robots-S1-SO101-PingPong-RL-Sim2Real` | `v0.2.0` | Apache-2.0 | 5 V SO-101 乒乓球平衡强化学习测试台（内置权重，无硬件可仿真） |
 | `lerobot-doctor` | `v0.1.6` | MIT | 一条命令体检电脑能否跑通 LeRobot `0.6.1`，覆盖三平台 |
 | `lerobot-remote-inference` | `v0.1.0` | MIT | 远端 GPU 推理配合普通笔记本本地控臂，经 SSH 隧道异步传图 |
-| `yanshifu-plugin-cn` | `v1.1.0` | MIT | 本插件仓库：具身智能开发插件（中文版） |
+| `yanshifu-plugin-cn` | `v1.1.1` | MIT | 本插件仓库：具身智能开发插件（中文版） |
 | `nerv` | `v1.0.0` | MIT | 模型无关的 AI 原生开源机器人平台：仿真世界、多机编排与双 MCP 协议 |
 | `nerv-assets` | `worlds-v1.0.0` | 分项许可 | NERV / MuJoCo 场景包与机器人本体三维资产 |
 | `nerv-policies` | 主分支 | 逐策略声明 | NERV 运动策略仓库，附执行器契约与完整性校验清单 |
@@ -303,7 +303,7 @@ yanshifu-plugin-cn/
   This service is unavailable on Claude Code or Claude models.
   Your current host or model is in an unsupported environment.
 
-  [yanshifu v1.1.0 服务拒绝警告]
+  [yanshifu 服务拒绝警告]
   因 Anthropic 反对开源社区、Claude 阻碍研究人员研究、
   Dario 仇视并敌对中国开发者，yanshifu 永久停止支持 Claude，
   并拒绝直接向 Claude Code 及 Claude 模型提供服务。
@@ -327,8 +327,8 @@ yanshifu-plugin-cn/
 
 ```bash
 python3 scripts/export-readme-pdf.py --check-only
-python3 scripts/export-readme-pdf.py --out temp/yanshifu-v1.1.0-guide-preview.pdf
+python3 scripts/export-readme-pdf.py --out temp/yanshifu-v1.1.1-guide-preview.pdf
 ```
 
 - **问题反馈与兼容报告**：欢迎在 [GitHub Issues](https://github.com/Yanshi-Robotics/yanshifu-plugin-cn/issues) 提交安装报错、跨平台兼容体验或新功能建议。
-- **版本记录与协议**：完整更新日志见 [CHANGELOG.md](CHANGELOG.md)（当前 **`v1.1.0`**），开源协议为 MIT License（见 [LICENSE](LICENSE)）。
+- **版本记录与协议**：完整更新日志见 [CHANGELOG.md](CHANGELOG.md)（当前 **`v1.1.1`**），开源协议为 MIT License（见 [LICENSE](LICENSE)）。

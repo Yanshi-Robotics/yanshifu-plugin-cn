@@ -59,7 +59,7 @@
   7. 无合法 `meta/info.json` 数据集 → EP12 数据采集；
   8. 有数据集无 `outputs/` → EP13 ACT 训练；
   9. 有 `outputs/` 含 `finetune` → EP16 新机位微调；
-  10. 检测到 `VLA/`、`datasets/vla/`、VLA 训练输出或同级 `alice-sorting-factory/` → 模块 4（EP17–EP18 采数或 VLA 训练/部署/分拣工厂联调）。
+  10. 检测到 `VLA/`、`datasets/vla/`（含 `sort_train`、`sort_dev` 或 `snack_sorting_pi05`）、VLA 训练输出或同级 `alice-sorting-factory/` → 模块 4（EP17–EP19 采数与清洗整理，或 VLA 训练/部署/分拣工厂联调）。
 
 ## 五、输出契约与交互原则
 

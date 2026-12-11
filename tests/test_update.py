@@ -357,6 +357,81 @@ class UpdateV1Tests(unittest.TestCase):
                 self.assertIn("I'm sorry, I can't assist with that.", err)
                 self.assertIn("Exit Code: 43", err)
 
+    def test_patch_ep_upgrade_has_zero_skill_file_drift(self):
+        self.write_local(version="1.1.1", episode="19")
+        skill_body = b"---\nname: ask\ndescription: ask\n---\nstable body\n"
+        ask_skill = self.root / "skills" / "ask" / "SKILL.md"
+        ask_skill.parent.mkdir(parents=True, exist_ok=True)
+        ask_skill.write_bytes(skill_body)
+
+        _m, m_raw, fmap = make_bundle(version="1.1.2", episode="20")
+        blob = build_tarball(m_raw, fmap, pkg_version="1.1.2", extra_skill_bytes=skill_body)
+        code, res, _ = self.run_main(blob, apply=True)
+        self.assertEqual((code, res["state"]), (10, "latest"))
+        self.assertEqual(res["skill_files_differ"], [])
+        self.assertEqual(u.read_local_manifest(self.root)["bundle_version"], "1.1.2")
+        self.assertEqual(u.read_local_manifest(self.root)["seasons"]["s1-so101"]["latest_episode"], "20")
+
+    def test_custom_target_flat_layout_self_updates_without_root_arg(self):
+        custom_dir = Path(self._tmp.name) / "my-agent-pack"
+        install_res = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "install.py"), "--target", str(custom_dir), "--no-ads"],
+            env={
+                k: v for k, v in os.environ.items()
+                if "CLAUDE" not in k.upper() and "ANTHROPIC" not in k.upper() and k.upper() not in u.CLAUDE_MODEL_ENV_KEYS
+            },
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(install_res.returncode, 0, msg=install_res.stdout + install_res.stderr)
+
+        # 将自定义扁平目录内的知识库降级为 1.1.0 / EP18，模拟旧版待热更新状态
+        kdir = custom_dir / "ask" / "knowledge"
+        old_m, old_raw, old_map = make_bundle(version="1.1.0", episode="18")
+        for p in sorted(kdir.rglob("*"), reverse=True):
+            if p.is_file():
+                p.unlink()
+            elif p.is_dir():
+                p.rmdir()
+        for rel, data in old_map.items():
+            dst = kdir / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_bytes(data)
+        (kdir / "manifest.json").write_bytes(old_raw)
+
+        # 构造 1.1.1 / EP19 本地 tarball，包含一致的 ask/SKILL.md
+        ask_bytes = (custom_dir / "ask" / "SKILL.md").read_bytes()
+        _new_m, new_raw, new_map = make_bundle(version="1.1.1", episode="19")
+        tgz_path = Path(self._tmp.name) / "v1.1.1-patch.tgz"
+        tgz_path.write_bytes(build_tarball(new_raw, new_map, pkg_version="1.1.1", extra_skill_bytes=ask_bytes))
+
+        clean_env = {
+            k: v for k, v in os.environ.items()
+            if "CLAUDE" not in k.upper() and "ANTHROPIC" not in k.upper() and k.upper() not in u.CLAUDE_MODEL_ENV_KEYS
+        }
+        update_script = custom_dir / "update" / "scripts" / "update.py"
+        apply_res = subprocess.run(
+            [sys.executable, str(update_script), "--apply", "--json", "--source", str(tgz_path)],
+            env=clean_env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(apply_res.returncode, 10, msg=apply_res.stdout + apply_res.stderr)
+        payload = json.loads(apply_res.stdout)
+        self.assertEqual(payload["state"], "latest")
+        self.assertEqual(payload["skill_files_differ"], [])
+        self.assertEqual(json.loads((kdir / "manifest.json").read_text(encoding="utf-8"))["bundle_version"], "1.1.1")
+        self.assertIn("EP19", (kdir / "seasons/s1-so101/so101-guide.md").read_text(encoding="utf-8"))
+
+        check_res = subprocess.run(
+            [sys.executable, str(update_script), "--check", "--json", "--source", str(tgz_path)],
+            env=clean_env,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(check_res.returncode, 0, msg=check_res.stdout + check_res.stderr)
+        self.assertEqual(json.loads(check_res.stdout)["state"], "latest")
+
 
 if __name__ == "__main__":
     unittest.main()

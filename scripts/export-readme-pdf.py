@@ -366,9 +366,10 @@ def read_package_version(root: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
+    default_ver = read_package_version(REPO_ROOT)
     parser = argparse.ArgumentParser(description="将 README.md 导出为 A4 PDF 并执行版面防缩页检查")
     parser.add_argument("--input", default=str(REPO_ROOT / "README.md"), help="输入 Markdown 文件（默认 README.md）")
-    parser.add_argument("--out", default=str(REPO_ROOT / "temp" / "yanshifu-v1.0.0-guide-preview.pdf"), help="输出 PDF 路径")
+    parser.add_argument("--out", default=str(REPO_ROOT / "temp" / f"yanshifu-v{default_ver}-guide-preview.pdf"), help="输出 PDF 路径")
     parser.add_argument("--check-only", action="store_true", help="仅做 HTML 转换与 layout_hazards 检查，不调用 Chrome")
     parser.add_argument("--compress-tool", default=os.environ.get("PDF_COMPRESS_DIR", ""), help="可选：外部 PDF-Compress 工具目录")
     args = parser.parse_args(argv)

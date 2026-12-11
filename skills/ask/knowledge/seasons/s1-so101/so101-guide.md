@@ -1,4 +1,4 @@
-偃师傅的 SO-101 落地指南 · 偃师造物 · 2026-11 · 随每集更新
+偃师傅的 SO-101 落地指南 · 偃师造物 · 2026-12 · 随每集更新
 
 <!-- 数字与命令的来源，不进 PDF：
   - 2026-11-30 迁入 S1-SO101/03-落地指南/、第三代店铺升级、10 模块目录重构与模块 4 VLA 预习资料增补：
@@ -10,13 +10,13 @@
   - 版权声明依据 https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html 的第五十二至五十四、五十六至五十七、第六十条；现有内容水印记载为默认关闭、尚未上线，不写成用户页面已植入。
   - 个人课程参数保存的字段与机制核对站仓 so101-port-settings.ts / so101-port-settings.client.ts；不扩大到划词笔记服务。
   - 同步配件 STL：GitHub 公开仓 Yanshi-Robotics/Lets-Build-Robots-S1-SO101 的 Yanshifu-DIY-STL-Files 目录，共 3 个 STL。
-  - 插件仓 Yanshi-Robotics/yanshifu-plugin-cn（v0.6.0）：支持 yanshifu / ask / update 三个技能。
+  - 插件仓 Yanshi-Robotics/yanshifu-plugin-cn（v1.0.0）：8 技能全流程具身开发插件（yanshifu / help / ask / build / train / debug / report / update），支持 DSH / Antigravity / Kimi Code / OpenAI Codex 四宿主。
   - EP1–EP16 附录正文遵守只增不改约定，正文文字与图源保持原样（2026-12-01 经批准仅将 EP15-2 图 1 外框容器转为 A4 竖版以实现全书零横页统一）。
 -->
 
 # 偃师傅的 SO-101 落地指南
 
-视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、第三代套件与 BOM、电脑配置、正片操作指南（更新至 EP16）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训。正片数字以节目正文为准，自行采购参考价受店铺与时间波动会有出入。每一个 EP 后都会同步更新。
+视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、物料准备与采购 BOM、电脑配置与体检、正片操作指南（更新至 EP19）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训，每一个 EP 后都会同步更新。
 
 ## 一、重要基线与链接
 
@@ -26,7 +26,7 @@
 
 | 基线 | 节目采用的设置 |
 |---|---|
-| 软件 | LeRobot 0.6.1，课程程序安装在仓库根目录的独立虚拟环境中 |
+| 软件 | LeRobot 0.6.1，配套程序安装在仓库根目录的独立虚拟环境中 |
 | Python | Python 3.12；安装与运行使用同一个虚拟环境 |
 | 参考系统 | Ubuntu 24.04；Windows 与 macOS 使用对应命令，支持范围见电脑配置与各期指南 |
 | 机械臂与硬件文件 | SO-101，Leader 主臂与 Follower 从臂；官方硬件文件按 SO-ARM100 仓库提交 7629d2a 查找 |
@@ -39,13 +39,13 @@
 
 | 名称 | 网址 | 拿它做什么 |
 |---|---|---|
-| LeRobot 官方仓库 | https://github.com/huggingface/lerobot | 采集、训练和运行策略的软件，由 Hugging Face 维护。课程锁定 0.6.1 版，正文的命令和参数都按这个版本写 |
+| LeRobot 官方仓库 | https://github.com/huggingface/lerobot | 采集、训练和运行策略的软件，由 Hugging Face 维护。节目锁定 0.6.1 版，正文的命令和参数都按这个版本写 |
 | LeRobot 文档的 SO-101 页 | https://huggingface.co/docs/lerobot/so101 | 官方的组装、配置和遥操作教程 |
-| SO-101 硬件官方仓库 | https://github.com/TheRobotStudio/SO-ARM100 | STL 打印文件和官方物料表。课程按提交 7629d2a 那一版写，仓库后来更新了也照这一版找文件 |
+| SO-101 硬件官方仓库 | https://github.com/TheRobotStudio/SO-ARM100 | STL 打印文件和官方物料表。节目按提交 7629d2a 那一版写，仓库后来更新了也照这一版找文件 |
 | 偃师造物开源代码仓 | https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101 | 第一季统一开源主仓：按模块存放程序、VLA 采集/审计/安全撤退脚本以及 4 份 Colab 训练 Notebook 模板 |
 | 零食分拣工厂独立仓 | https://github.com/Yanshi-Robotics/alice-sorting-factory | 模块 4 延伸应用仓：双模前端（2D 调试台 / 3D Alice 舞台）、System 2 Agent Harness、4 档语音与本地 vla-runtime |
 | 公开 VLA 策略权重 | https://huggingface.co/yanshi-robotics/so101-smolvla-snack-sorting-v1 | 第一季首个公开的零食分拣 SmolVLA 推理权重（v1.0.0-best-step-015000，纯推理复现开箱即用） |
-| 偃师傅插件仓库 | https://github.com/Yanshi-Robotics/yanshifu-plugin-cn | 给 AI 助手加三项技能：看项目进度、查资料、更新资料。装法和说明在仓库的 README 里，见第四节 |
+| 偃师傅插件仓库 | https://github.com/Yanshi-Robotics/yanshifu-plugin-cn | 具身智能全流程开发插件（v1.0.0，8 技能闭环：指引、检索、搭建、训练核查、只读排障、LaTeX 报告、热更新），支持 DSH / Antigravity / Kimi Code / Codex，见第六章 |
 
 商城不放在这张表里。哪一样去哪买，看第 3.4 节 BOM 表的备注。
 
@@ -69,9 +69,9 @@
 
 最低和标准配置的出路：在本机跑 3B 级 VLA（π₀.₅、GR00T N1.7）之前的节目照常做，训练 ACT 与各类 VLA 的命令都可以放到租来的云端机器（如 Google Colab A100/H100/G4 或 AutoDL）上跑，命令口径一致；到本机部署 π₀.₅ 或 GR00T N1.7 真机推理时，需要一台带 16 GB 显卡的台式机或游戏本做本地推理。
 
-系统上的几处差别：课程命令按 Ubuntu 24.04 写，它自带 Python 3.12。Windows 11 能用，但 pip 默认装到的 PyTorch 不带 CUDA，装完要从 PyTorch 官方索引再装一次；装摄像头那一期节目的查看页三个系统都能跑，macOS 与 Windows 上摄像头认的是序号而不是设备路径；EP8 的笛卡尔控制在 Windows 上装不了——它的求解器任何版本都没有 Windows 安装文件，EP9 的手柄控制用的也是这个程序，所以这两期在 Windows 上用 WSL 2 或云主机，或者一起跳过，后面没有内容依赖它们。macOS 上做 EP9 要多装一个 `lerobot[gamepad]`。WSL 2 的串口要额外转发，不建议当主路径。Apple Silicon 的 Mac 走 MPS 加速，要 macOS 14 起；Intel 的 Mac 没有 GPU 加速。硬盘里课程环境占 6.6 GB，模型权重和数据集另算。
+系统上的几处差别：节目命令按 Ubuntu 24.04 写，它自带 Python 3.12。Windows 11 能用，但 pip 默认装到的 PyTorch 不带 CUDA，装完要从 PyTorch 官方索引再装一次；装摄像头那一期节目的查看页三个系统都能跑，macOS 与 Windows 上摄像头认的是序号而不是设备路径；EP8 的笛卡尔控制在 Windows 上装不了——它的求解器任何版本都没有 Windows 安装文件，EP9 的手柄控制用的也是这个程序，所以这两期在 Windows 上用 WSL 2 或云主机，或者一起跳过，后面没有内容依赖它们。macOS 上做 EP9 要多装一个 `lerobot[gamepad]`。WSL 2 的串口要额外转发，不建议当主路径。Apple Silicon 的 Mac 走 MPS 加速，要 macOS 14 起；Intel 的 Mac 没有 GPU 加速。硬盘里基础环境占 6.6 GB，模型权重和数据集另算。
 
-显卡参考型号：8 GB 是台式机 RTX 3060 Ti、4060、5060，笔记本 RTX 3070 Laptop、4060 Laptop、5060 Laptop；16 GB 是台式机 RTX 4080、5070 Ti、5080，笔记本 RTX 4090 Laptop、5080 Laptop。课程环境的 PyTorch 只支持 GTX 16 系、RTX 20 系及更新的显卡，GTX 10 系及更老的卡装不上。四档都要有桌面和浏览器，EP9 另需一只 Xbox 键位的 USB 或蓝牙手柄。
+显卡参考型号：8 GB 是台式机 RTX 3060 Ti、4060、5060，笔记本 RTX 3070 Laptop、4060 Laptop、5060 Laptop；16 GB 是台式机 RTX 4080、5070 Ti、5080，笔记本 RTX 4090 Laptop、5080 Laptop。配套环境的 PyTorch 只支持 GTX 16 系、RTX 20 系及更新的显卡，GTX 10 系及更老的卡装不上。四档都要有桌面和浏览器，EP9 另需一只 Xbox 键位的 USB 或蓝牙手柄。
 
 ### 五个模型各要什么硬件
 
@@ -89,7 +89,7 @@
 
 ## 三、做好准备：打印与购买机械臂所需的一切内容
 
-**抖音橱窗与开源说明**：打开抖音“偃师傅造机器人”主页点击橱窗进入。店铺现聚焦**项目与软件增值服务**，第一季仅提供在售**完整学习套件**（¥3280），随箱附赠 **¥1,000 项目代金券**（满 ¥1,000 的偃师造物项目、集训营或工作坊均可抵扣，单个限用 1 张、不叠加、长期有效；专项小班见第三章“项目介绍”）。硬件方案保持开源，同时寻找合适的硬件合作商家；全部自行采购链接与开源 3D 打印文件收在后文第 3.1 节。套件为开源 DIY 散件包，需自行组装、接线与校准，不含电脑、显示器、手柄与云端算力；中国境内发货，标价与库存以商品页实时为准。
+**抖音橱窗与开源说明**：打开抖音“偃师傅造机器人”主页点击橱窗进入。第一季提供**完整学习套件**（¥3280），随箱附赠 **¥1,000 项目代金券**（满 ¥1,000 项目可用，单个项目限用 1 张、不叠加、长期有效）。硬件方案保持开源，同时寻找合适的硬件合作商家；全部自行采购链接与开源 3D 打印文件收在后文第 3.1 节。
 
 〔配图：整臂装配实拍.jpg〕
 
@@ -105,7 +105,7 @@ SO-101 主从双臂整机装配参考（Leader 主臂 ＋ Follower 6 自由度�
 | 随箱免费五大赠品 | 同步配件套装（腕部支架、俯视转接件、控制板平台及 M2.5/M3 备用五金）、白色 TPU 柔性夹爪 1 套、夹爪防滑垫 ×2、白色迷你分拣筐 ×3、适配 #0/#1 十字螺丝刀 ×1 |
 | 软件与知识底座（永久） | 第一季互动学习中心（3D 拆解、端口参数联动与 ACT 实验台，含该季后续更新）与四维知识底座（787 条机器人知识笔记、190 篇中英双语论文精读、128 张前沿研究看板、11 类 39 项工具与知识库） |
 | 装配容错补件保障 | 收货后 12 个月内享 3 次非电子件装配损坏免费包邮补发（覆盖结构件、同步件、五金、TPU 夹爪与防滑垫，不占用开箱缺错坏补发） |
-| 项目代金券权益 | 随箱附赠 **¥1,000 项目代金券**，满 ¥1,000 的偃师造物项目、集训营与工作坊均可抵扣 ¥1,000（单个限用 1 张、不叠加、长期有效）；报名第三章首期专项计划立减 ¥1,000 |
+| 项目代金券权益 | 随箱附赠 **¥1,000 项目代金券**，满 ¥1,000 的偃师造物项目均可抵扣 ¥1,000（单个项目限用 1 张、不叠加、长期有效），开放项目见第三章“专项提升项目介绍” |
 
 #### 专属软件增值、售后保障与排障
 
@@ -124,16 +124,15 @@ SO-101 主从双臂整机装配参考（Leader 主臂 ＋ Follower 6 自由度�
 | 开箱缺件、错件或运输损坏 | 平台售后时效内拍照核对，免费补发且免寄回，不计入 3 次补件次数 |
 | 装配中装坏非电子件 | 收货后 12 个月内享 3 次免费包邮补发（结构件、同步件、五金、TPU 夹爪与防滑垫） |
 | 电子件故障 | 舵机、驱动板、电源与摄像头按厂家保修政策协助转交处理 |
-| 人工服务边界 | 不含人工答疑、代装、接线校准代做、远程代操作或代写代码 |
 
-**数字权益、版权与项目代金券边界**：下单后按订单页随单指引绑定账号启用。本套件含第一季（SO-101）全部互动资料及后续更新（后续其他机器人系列需另购），以及四维知识底座一次买断；个人参数保存不等同于划词笔记服务，每日 AI 新闻、划词笔记与评论不在范围内。原创图文与交互内容仅限本人学习，严禁打包传播、上传网盘资料群、转售或共享账号（开源代码与 STL 按各自许可）。随赠的 **¥1,000 项目代金券**满 ¥1,000 的偃师造物项目、集训营与工作坊均可抵扣，单个限用 1 张、不叠加，跨季多张可分用于不同项目、长期有效。
+下单后按订单页随单指引绑定账号，即可启用第一季互动学习中心与四维知识底座（版权、权益范围与代金券详细条款见末章「免责声明与使用条款」）。
 
 **五步自助排障通道**：
 
 <ol class="ed-steps-list">
-<li><strong>环境体检</strong>：先跑开源体检工具 <code>lerobot-doctor</code>，快速排除 Python、CUDA 与依赖缺口。</li>
+<li><strong>环境体检</strong>：按第四章使用 <code>yanshifu</code> 插件快速体检或运行 <code>lerobot-doctor</code>，快速排除 Python、CUDA 与依赖缺口。</li>
 <li><strong>硬件自检</strong>：按本指南依次完成串口识别、双摄帧率与 12 路舵机总线通信自检。</li>
-<li><strong>插件定位</strong>：将终端报错与完整日志交给第七章的开源辅助插件 <code>yanshifu</code> 辅助定位根因。</li>
+<li><strong>插件定位</strong>：将终端报错与完整日志交给第六章的开源辅助插件 <code>yanshifu</code>（v1.0.0）辅助定位根因。</li>
 <li><strong>排障核对</strong>：对照各期指南与排障表，按「现象 → 原因 → 处置」复核接线与参数。</li>
 <li><strong>订单售后</strong>：确认为开箱缺错坏、补件范围内损坏或电子件故障，通过平台订单页申请处理。</li>
 </ol>
@@ -172,138 +171,271 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 
 ## 三·附、项目介绍
 
-**偃师造物三类实作体系**：对外统一分为 **项目**（Program，数月级长期深度实作）、**集训营**（Bootcamp，2 周至 2 个月阶段实战）与 **工作坊**（Workshop，1 至 2 天高密度体验）。购买完整学习套件随赠的 **¥1,000 项目代金券** 满 ¥1,000 均可抵扣（单个限用 1 张、不叠加、长期有效），报名下方首期专项计划立减 ¥1,000，实付 **¥19,000**。
-
 ### 人工智能第一性原理专项计划
 
-<p class="ed-proj-sub">First-Principles Specialization in Artificial Intelligence · 2027 首期闭门小班 · 偃师傅（Jeff Liu）亲自实时主讲</p>
+<p class="ed-proj-sub">First-Principles Specialization in AI · 2027 首期闭门 Camp · 偃师傅（Jeff Liu）亲自带领</p>
 
-<p class="ed-proj-lead">通过 5 个月高强度工程训练，把 AI 的第一性原理与底层概念真正弄透；同时练出工程实践、持续自学（Learn to Learn）与快速开发能力，自己能把一个想法从头做成可现场演示的产品。</p>
+<p class="ed-proj-lead">5 个月、20 周高强度工程实作，带你看清 AI 的底层原理，并把「价值洞察、极速验证、实证表达」这套产品思维揉进每周项目，让你能独立把一个想法做成可现场演示的完整产品。</p>
 
-    〔配图：m1-deep-learning.jpg〕
+〔配图：m1-deep-learning.jpg〕
 
-      <p class="ed-proj-mod-meta">12 学时 · 01–06</p>
+<p class="ed-proj-mod-name">M1 深度学习</p>
+<p class="ed-proj-mod-meta">6 周 · 第 01–06 周</p>
 
-    〔配图：m2-foundation-models.jpg〕
+〔配图：m2-foundation-models.jpg〕
 
-      <p class="ed-proj-mod-meta">10 学时 · 07–11</p>
+<p class="ed-proj-mod-name">M2 基座模型</p>
+<p class="ed-proj-mod-meta">5 周 · 第 07–11 周</p>
 
-    〔配图：m3-reinforcement-learning.jpg〕
+〔配图：m3-reinforcement-learning.jpg〕
 
-      <p class="ed-proj-mod-meta">10 学时 · 12–16</p>
+<p class="ed-proj-mod-name">M3 强化学习</p>
+<p class="ed-proj-mod-meta">5 周 · 第 12–16 周</p>
 
-    〔配图：m4-agent.jpg〕
+〔配图：m4-agent.jpg〕
 
-      <p class="ed-proj-mod-meta">8 学时 · 17–20</p>
+<p class="ed-proj-mod-name">M4 Agent</p>
+<p class="ed-proj-mod-meta">4 周 · 第 17–20 周</p>
 
 | 首期核心规格 | 安排说明 |
 |---|---|
-| 开营与实时节奏 | 2027 年 1 月开营，共 40 学时（20 次），每周四 20:00–22:00 腾讯会议实时讲授（遇法定假期顺延） |
-| 班容与结营专场 | 4–6 人闭门小班（满 4 人发车、6 人封顶，实时席位请扫码确认）；第 20 次后另约 Final Project & Pitch 专场 |
-| 首期费用与抵扣 | ¥20,000 / 人（含 40 学时实时带教、偃师傅本人逐份评代码与结营路演）；完整学习套件买家凭券立减 ¥1,000，实付 ¥19,000 |
+| 开营与实时节奏 | 2027 年 1 月开营，共 20 周（约 5 个月），每周四 20:00–22:00 腾讯会议实时分享与讨论（遇法定假期顺延） |
+| 营员规模与结营 | 4–6 人闭门 Camp（满 4 人发车、6 人封顶，实时席位请私信确认）；第 20 周后另约 Final Project & Pitch 专场 |
+| 首期费用 | ¥20,000 / 人（含 20 周实时分享、偃师傅本人逐份代码评议与结营路演；完整学习套件随赠的 ¥1,000 项目代金券可直接抵扣） |
+| 承办与开票 | 本次活动由斑迪科技承办，支持对公付款与个人支付，可签订正式协议并开具正规增值税发票 |
 
-    〔配图：cohort-bus.jpg〕
+〔配图：cohort-bus.jpg〕
 
-    <h5>怎么报名（先聊 15 分钟，双向确认）</h5>
-    <p><strong>01 带作品来聊</strong>：扫码加微信，发一个你做过的 GitHub、视频或项目介绍（不看学校背景、不考笔试）。</p>
-    <p><strong>02 聊 15–20 分钟</strong>：文字或语音确认基础匹配度、周内投入时间与当前余位，合拍再上车。</p>
-    <p><strong>03 出示订单抵扣</strong>：核验完整学习套件订单，直接抵扣 ¥1,000（单个项目限用 1 张）。</p>
+<h5>怎么报名（有兴趣私信偃师傅聊聊）</h5>
+<p><strong>01 私信偃师傅聊聊</strong>：在抖音“偃师傅造机器人”主页私信，发一段你的背景方向与这 5 个月想攻克的目标（参考后文开场白）。</p>
+<p><strong>02 聊聊目标与匹配度</strong>：简单聊 10–15 分钟，确认你的高中数学基础、每周 6–8 小时投入节奏与项目是否适合。</p>
+<p><strong>03 确认席位与排期</strong>：满 4 人发车、6 人封顶；确认适合后核对开营排期。</p>
 
-      〔配图：founder-wechat-qr.jpg〕
+<p class="ed-proj-kicker">01 · 20-WEEK SCHEDULE</p>
 
-<p class="ed-proj-legal">说明：偃师造物全部学习项目均为非学历工程实作，采用腾讯会议真人实时带教，不设录播网校；不颁发文凭，也不作院校录取、就业、竞赛获奖或商业收益承诺。具体签约主体、增值税发票与付款方式在微信确认基础匹配度和开营档期时核对。</p>
+### 项目日程（20 周核心主线）
 
-### 小班怎么带、模块安排与常见问题
+4 大模块共 20 周，每周四晚 2 小时实时拆透底层原理与代码实现，按「深度学习 → 基座模型 → 强化学习 → Agent」层层推进。
 
-<ul class="ed-proj-bullets">
-<li><strong>周四晚 2 小时实时讲原理</strong>：按日程从数学和代码现场推公式与结构，卡住当场打断提问。</li>
-<li><strong>周内 6 到 8 小时自己写项目</strong>：围绕主题写出可运行原型、消融实验或上线 Demo；涉及后训练或扩散实验按需租单卡云 GPU 即可，物理 AI 与硬件系统在仿真中完整跑通。</li>
-<li><strong>偃师傅逐份评代码与互补组队</strong>：不转包外聘讲师；班内尽量凑齐硬件、软件、算法与产品四类背景，个人或组队交付能现场演示的 Final Project 与可复现代码仓。</li>
-</ul>
+<table>
+<thead><tr><th>周次</th><th>主题</th><th>核心技术主线</th></tr></thead>
+<tbody>
+<tr class="ed-sched-grp"><td colspan="3">M1 · 深度学习（DEEP LEARNING）<span class="ed-grp-wk">6 周 · 第 01–06 周</span></td></tr>
+<tr><td>01</td><td>AI 发展史与神经网络</td><td>AI 范式演进与边界、机器学习本质、MLP 与前向传播</td></tr>
+<tr><td>02</td><td>反向传播</td><td>链式法则、计算图、微型 Autograd 与数值梯度校验</td></tr>
+<tr><td>03</td><td>CNN 与统计直觉</td><td>卷积归纳偏置、最大似然估计（MLE）、中心极限定理</td></tr>
+<tr><td>04</td><td>优化与正则</td><td>损失地形、AdamW、初始化与归一化、ResNet 与双下降</td></tr>
+<tr><td>05</td><td>生成式模型</td><td>熵与 KL 散度、生成家族全景、Embedding、Autoencoder / VAE</td></tr>
+<tr><td>06</td><td>扩散模型</td><td>前向加噪与反向去噪、分数匹配、U-Net、CFG 与 Flow Matching</td></tr>
+<tr class="ed-sched-grp"><td colspan="3">M2 · 基座模型（FOUNDATION MODELS）<span class="ed-grp-wk">5 周 · 第 07–11 周</span></td></tr>
+<tr><td>07</td><td>序列建模与注意力</td><td>Token Embedding、RNN 串行瓶颈、多头注意力与因果掩码</td></tr>
+<tr><td>08</td><td>万能的 Transformer</td><td>RoPE / RMSNorm / GQA / MoE、ViT、CLIP 与 DiT 视频生成</td></tr>
+<tr><td>09</td><td>Scaling Laws 与推理算力</td><td>扩展律、BPE、Roofline 带宽墙、KV Cache 与量化直觉</td></tr>
+<tr><td>10</td><td>Physical AI</td><td>具身模仿学习协变量偏移、ACT、Diffusion Policy 与 VLA</td></tr>
+<tr><td>11</td><td>AI 安全与边界</td><td>对抗样本、LLM 提示注入与越狱、统计机器学习内在边界</td></tr>
+<tr class="ed-sched-grp"><td colspan="3">M3 · 强化学习（REINFORCEMENT LEARNING）<span class="ed-grp-wk">5 周 · 第 12–16 周</span></td></tr>
+<tr><td>12</td><td>强化学习与 DQN</td><td>MDP、Bellman 方程、TD、Q-Learning、DQN 与 Double DQN</td></tr>
+<tr><td>13</td><td>PPO 深度强化学习</td><td>策略梯度、Actor-Critic、优势估计（GAE）、PPO 与 SAC</td></tr>
+<tr><td>14</td><td>后训练与偏好对齐</td><td>Base 到 Instruct、SFT / LoRA、RLHF、DPO 闭式推导与蒸馏</td></tr>
+<tr><td>15</td><td>Test-Time Scaling</td><td>推理时扩展律、过程验证（PRM）、RLVR、GRPO 与长思维链</td></tr>
+<tr><td>16</td><td>Model-Based RL</td><td>可微动力学世界模型、MuJoCo 仿真、域随机化与 Sim2Real</td></tr>
+<tr class="ed-sched-grp"><td colspan="3">M4 · Agent 与前沿（AI AGENTS &amp; FUTURE）<span class="ed-grp-wk">4 周 · 第 17–20 周</span></td></tr>
+<tr><td>17</td><td>Agent Framework</td><td>ReAct / Plan-and-Execute 控制循环、RAG 机理与上下文工程</td></tr>
+<tr><td>18</td><td>Agent Harness</td><td>确定性状态机、工具权限沙箱、自动化 Evals 与轨迹观测</td></tr>
+<tr><td>19</td><td>Agent 软硬系统设计</td><td>MCP 协议、传感器与机器人执行器接入、物理空间三层护栏</td></tr>
+<tr><td>20</td><td>前沿议题与 AI Future</td><td>3DGS 空间智能、世界动作模型（WAM）、可解释性与 AGI 瓶颈</td></tr>
+</tbody>
+</table>
 
-| 模块与学时 | 核心技术主线与工程产出 |
-|---|---|
-| M1 · 深度学习（12h） | AI 发展史、MLP、手写反向传播（Autograd）、CNN 与公网部署、损失地形与优化正则、VAE 潜空间插值、扩散模型 U-Net 与 CFG 对照 |
-| M2 · 基座模型（10h） | 多头注意力、手写 Transformer、ViT / CLIP / DiT、Scaling Laws 与 GPU 带宽墙 / KV Cache 剖析、Physical AI（ACT / Diffusion Policy / VLA）、对抗样本与安全护栏 |
-| M3 · 强化学习（10h） | MDP 与 DQN、Actor-Critic 与 PPO 实战、SFT / LoRA / RLHF / DPO 后训练消融、Test-Time Scaling 与轻量 GRPO、Model-Based RL 与 MuJoCo 仿真 Sim2Real |
-| M4 · Agent 与前沿（8h） | Agent 控制循环与混合检索 RAG、生产级 Agent Harness 与自动化 Evals、跨软硬件 MCP 协议与物理三层护栏、3DGS 空间智能、世界动作模型与可解释性 |
-| 结营路演专场（另约） | Final Project & Pitch Presentation：按黑客松评委与早期投资人标准现场 Demo 与 5 Whys 追问，沉淀可复现仓库，结营后可继续组队打比赛或聊产品合作 |
+<span class="ed-pitch-badge">FINAL PITCH</span>
+<h5>结营大项目与路演</h5>
 
-#### 常见问题
+<p>第 20 周后另约专场：独立或跨背景组队现场演示可运行的 AI / 物理 AI / 软硬件产品原型，按黑客松评委与早期投资人标准直面 5 Whys 深度追问，并沉淀可复现代码仓。</p>
 
-**这个专项项目适合谁来**？适合会写 Python、亲手做过软件、算法或硬件小项目（GitHub 仓库、原型或比赛作品都算），每周能稳定留出 6–8 小时写代码的同学；不看学校背景、不考笔试。
+<p class="ed-manual-note"><strong>更详细内容参见项目手册</strong>：本页精简展示 20 周核心技术主线；完整每周工程实践细节、环境说明与常见问题，请参见独立《人工智能第一性原理专项计划 · 项目手册》（私信偃师傅即可获取）。</p>
 
-**没有机器人硬件或高端显卡能跟完吗**？可以。需要大显存时按需租单卡云 GPU，Physical AI 与 Agent 硬件系统都在仿真环境里完整跑通，手头有自研硬件也能直接接入。
+<p class="ed-proj-kicker">02 · PRODUCT THINKING &amp; YANSHI OWL CLUB</p>
 
-**和免费公开视频有什么区别**？公开视频主打开源机器人装机复现，适合自由自学；专项项目由偃师傅实时带教，重心在把 AI 底层原理写透、练出快速开发与系统设计能力，并逐份评代码、打磨结营作品。
+### 产品思维闭环与猫头鹰俱乐部
 
-**怎么发微信给偃师傅**（贴作品链接，不用做 PPT）：参考四类互补方向（HW 硬件/嵌入式、SW 软件/全栈、AI 算法/研究、PM 产品/独立开发），直接扫码发送：
+只懂公式和代码还做不出真正能用的产品。20 周里，我们会把产品实战飞轮揉进每周动手实作与结营作品，结营后汇入跨期小圈子继续同行。
 
-“你好偃师傅，我刚看完「人工智能第一性原理专项计划」（2027 首期周四晚小班）的项目介绍，想约 15 分钟聊一下合不合适。我的背景是【简述方向与经历】，之前亲手做过【附 GitHub / 视频 / 项目链接】。已了解首期费用（¥20,000 / 人，完整学习套件可凭项目代金券抵扣 ¥1,000），想确认基础匹配度、当前余位与开营排期。”
+<strong>LOGIC MAP · 第一性原理 × AI 时代产品实战闭环</strong>
+<span>从底层原理到真实产品的能力架构</span>
 
-## 四、偃师傅插件（测试功能）
+<svg viewBox="0 0 470 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI 第一性原理与产品思维三维闭环逻辑图">
+<rect x="2" y="4" width="110" height="158" rx="3" fill="#191c1d"/>
+<text x="11" y="21" font-family="HarmonyOS Sans SC, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">AI 第一性原理</text>
+<text x="11" y="34" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#c7c0b5">20 周硬核底座</text>
+<rect x="10" y="43" width="94" height="24" rx="2" fill="#25292b" stroke="#3c4245" stroke-width="0.7"/>
+<text x="16" y="58.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#f4f1ea">M1 深度学习 · 6周</text>
+<rect x="10" y="72" width="94" height="24" rx="2" fill="#25292b" stroke="#3c4245" stroke-width="0.7"/>
+<text x="16" y="87.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#f4f1ea">M2 基座模型 · 5周</text>
+<rect x="10" y="101" width="94" height="24" rx="2" fill="#25292b" stroke="#3c4245" stroke-width="0.7"/>
+<text x="16" y="116.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#f4f1ea">M3 强化学习 · 5周</text>
+<rect x="10" y="130" width="94" height="24" rx="2" fill="#25292b" stroke="#3c4245" stroke-width="0.7"/>
+<text x="16" y="145.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#f4f1ea">M4 Agent · 4周</text>
+<line x1="113" y1="83" x2="128" y2="83" stroke="#191c1d" stroke-width="1.3"/>
+<polygon points="128,79.5 134,83 128,86.5" fill="#191c1d"/>
+<rect x="135" y="4" width="218" height="158" rx="3" fill="#fbf9f5" stroke="#191c1d" stroke-width="1"/>
+<rect x="135" y="4" width="218" height="3" fill="#b5452c"/>
+<text x="143" y="21" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#b5452c">产品思维三维闭环</text>
+<text x="345" y="21" text-anchor="end" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#6b706d">揉进 20 周项目</text>
+<rect x="143" y="29" width="94" height="50" rx="2.5" fill="#ffffff" stroke="#cfc7b9" stroke-width="0.8"/>
+<text x="150" y="44" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.8" font-weight="700" fill="#191c1d">01 价值洞察</text>
+<text x="150" y="58.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#b5452c">供需错配 × 拐点</text>
+<text x="150" y="72" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#595e5b">调研 · 真需求</text>
+<line x1="238" y1="54" x2="246" y2="54" stroke="#191c1d" stroke-width="1.2"/>
+<polygon points="246,51 251,54 246,57" fill="#191c1d"/>
+<rect x="252" y="29" width="94" height="50" rx="2.5" fill="#ffffff" stroke="#cfc7b9" stroke-width="0.8"/>
+<text x="259" y="44" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.8" font-weight="700" fill="#191c1d">02 极速验证</text>
+<text x="259" y="58.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#b5452c">假设压缩 × 迭代</text>
+<text x="259" y="72" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#595e5b">原型 · 分层 · 评测</text>
+<rect x="198" y="86" width="92" height="17" rx="2" fill="#191c1d"/>
+<text x="244" y="98" text-anchor="middle" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">AI 时代迭代飞轮</text>
+<path d="M 304 79 L 304 132 L 298 132" fill="none" stroke="#191c1d" stroke-width="1.1"/>
+<polygon points="299,129 293,132 299,135" fill="#191c1d"/>
+<rect x="195" y="109" width="97" height="46" rx="2.5" fill="#ffffff" stroke="#b5452c" stroke-width="0.9"/>
+<text x="202" y="123" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.8" font-weight="700" fill="#191c1d">03 实证表达</text>
+<text x="202" y="136.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#b5452c">认知压缩 × Demo</text>
+<text x="202" y="149.5" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#595e5b">路演 · 黑客松问答</text>
+<path d="M 194 132 L 168 132 L 168 85" fill="none" stroke="#b5452c" stroke-width="1.1" stroke-dasharray="3 2"/>
+<polygon points="165,86 168,80 171,86" fill="#b5452c"/>
+<text x="141" y="109" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#b5452c">反馈</text>
+<text x="141" y="121" font-family="LXGW WenKai, sans-serif" font-size="9.5" fill="#b5452c">回流</text>
+<line x1="354" y1="83" x2="368" y2="83" stroke="#b5452c" stroke-width="1.3"/>
+<polygon points="368,79.5 374,83 368,86.5" fill="#b5452c"/>
+<rect x="375" y="4" width="93" height="158" rx="3" fill="#ffffff" stroke="#ddd6ca" stroke-width="0.9"/>
+<rect x="375" y="4" width="93" height="3" fill="#b5452c"/>
+<text x="383" y="21" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#b5452c">下游自然结果</text>
+<rect x="383" y="30" width="77" height="26" rx="2" fill="#fbf9f5" stroke="#ddd6ca" stroke-width="0.7"/>
+<rect x="383" y="30" width="2.5" height="26" fill="#b5452c"/>
+<text x="392" y="46.5" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#191c1d">参加黑客松</text>
+<rect x="383" y="62" width="77" height="26" rx="2" fill="#fbf9f5" stroke="#ddd6ca" stroke-width="0.7"/>
+<rect x="383" y="62" width="2.5" height="26" fill="#b5452c"/>
+<text x="392" y="78.5" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#191c1d">比赛与路演</text>
+<rect x="383" y="94" width="77" height="26" rx="2" fill="#fbf9f5" stroke="#ddd6ca" stroke-width="0.7"/>
+<rect x="383" y="94" width="2.5" height="26" fill="#b5452c"/>
+<text x="392" y="110.5" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#191c1d">做独立产品</text>
+<rect x="383" y="126" width="77" height="26" rx="2" fill="#fbf9f5" stroke="#ddd6ca" stroke-width="0.7"/>
+<rect x="383" y="126" width="2.5" height="26" fill="#b5452c"/>
+<text x="392" y="142.5" font-family="HarmonyOS Sans SC, sans-serif" font-size="9.6" font-weight="700" fill="#191c1d">创业起步</text>
+</svg>
 
-<!-- 2026-10-17 核对：
-  插件资料与技能：https://github.com/Yanshi-Robotics/yanshifu-plugin-cn
-  DSH 安装/启用界面：https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/client/ui-plugin-manager/README.zh.md
+<h5>01 价值洞察</h5>
+<p class="ed-pt-formula">供需错配 × 技术拐点</p>
+<p class="ed-pt-body">翻论文与竞品做一手调研，用延迟、成本与准确率找准切口。</p>
+
+<h5>02 极速验证</h5>
+<p class="ed-pt-formula">假设压缩 × AI 迭代</p>
+<p class="ed-pt-body">借 AI 工具几天做出软硬原型，划清模型推理与确定性护栏边界。</p>
+
+<h5>03 实证表达</h5>
+<p class="ed-pt-formula">认知压缩 × 真实 Demo</p>
+<p class="ed-pt-body">做出外行懂价值、内行看深度的现场原型，练熟黑客松路演与追问。</p>
+
+<h4>周四夜一起造物的人，结营后继续同行</h4>
+<p>比起大而泛的线上群，我们更看重真刀真枪一起写过代码的同行者。每期 4–6 位跨背景成员结营后汇入猫头鹰俱乐部，持续共享业界学界一手动态、岗位与沙龙机会，随时组队打黑客松或落地新产品。</p>
+
+<h5>偃师傅亲自带领 · 逐份评代码</h5>
+<p>不转包外聘，4–6 人每份作业与架构取舍逐一过审，卡点当场拆透。</p>
+
+<h5>跨背景 4–6 人互补组队</h5>
+<p>汇聚 HW 硬件、SW 软件、AI 研究、PM 产品与 DS 设计五类长板，自然补位。</p>
+
+<h5>零真机/高配显卡也能全程跑通</h5>
+<p>算力实验按需租用单卡云 GPU，物理 AI 与硬件系统在仿真完整验证，有真机可直接接入。</p>
+
+<h5>偃师生态联动与作品署名展示</h5>
+<p>扎实且愿意公开的结营作品，有机会在偃师造物官网与「偃师傅造机器人」渠道署名展示。</p>
+
+<p><strong>有兴趣私信偃师傅聊聊</strong>（开场白参考，可索取完整《项目手册》）：</p>
+<p>“你好偃师傅，我刚看完「人工智能第一性原理专项计划」的简介，想领取完整《项目手册》并聊聊是否适合。我的背景偏【HW 硬件 / SW 软件 / AI 研究 / PM 产品 / DS 设计】，这 5 个月最想攻克【写清你的核心目标】，想了解当前余位与开营排期。”</p>
+
+## 四、偃师傅插件（v1.0.0）
+
+<!-- 2026-12-11 核对已发布标签 yanshifu-plugin-cn v1.0.0 (87810b8)：
+  插件仓库：https://github.com/Yanshi-Robotics/yanshifu-plugin-cn
+  发布包固定入口：https://github.com/Yanshi-Robotics/yanshifu-plugin-cn/releases/latest/download/yanshifu-plugin-cn.tgz
+  核心架构：8 技能（yanshifu / help / ask / build / train / debug / report / update）、四域零代码知识库（general / algorithms / ecosystem / seasons）、算法入库代码现写、DSH / Antigravity / Kimi Code / OpenAI Codex 四宿主原生适配、manifest.json v1 SHA-256 原子热更新。
   本节与 DeepSeek-Harness安装指南.md 在出版时合为第六章；不重复维护 DSH 正文。
 -->
 
-### 安装并启用偃师傅插件
+### 偃师傅插件 v1.0.0：从 3 技能升级为全流程 8 技能
 
-偃师傅插件为 DSH 提供第一季 SO-101 的资料查询和项目协作技能，目前仍是测试功能，名称、入口和行为可能随版本调整。先完成本章前面的 DSH 设置，再打开插件管理页，点击“添加插件”，输入下面的仓库地址：
+偃师傅插件已正式发布 **`v1.0.0`**，从早期仅做第一季资料查询的 3 技能测试包，升级为覆盖立项搭建、训练核查、只读排障、LaTeX 实验报告与多季知识库的全流程具身智能开发插件。
 
-https://github.com/Yanshi-Robotics/yanshifu-plugin-cn
+插件遵循「算法入库、代码现写」原则：知识库里不塞写死关节维数或相机键名的固定业务脚本，而是把数学定义、判定阈值、框架源码雷区（如 LeRobot 0.6.1 的增强参数覆盖、tqdm 步数舍入、跨机路径残留）与开源档案沉淀成四域纯 Markdown 规约（`general` 通用方法论与硬件档位、`algorithms` 算法规约、`ecosystem` 偃师造物公开 9 个 GitHub 仓 / 12 个 HF 模型 / 6 个数据集、`seasons` 第一季 EP1–EP18 体系）。当你发起任务时，AI 助手先只读查看你手头真实的目录、日志和硬件规格，再按规约现场写出贴合当前项目的最小代码。
 
-如果仓库安装失败，可以尝试发布页提供的压缩包地址；网络仍无法访问时，先检查连接，不要把下载失败当作安装完成：
+### 四宿主安装与从旧版升级
 
+`yanshifu v1.0.0` 原生支持 DeepSeek Harness (DSH)、Antigravity、Kimi Code、OpenAI Codex 四种宿主：
+
+| 宿主 | 推荐安装方式 | 常用调用方式 | 生效方式 |
+|---|---|---|---|
+| **DeepSeek Harness (DSH)** | `dsh plugin add`（或下方 Release 包） | `/yanshifu` · `/yanshifu debug` · `/debug` | 即时生效 |
+| **Antigravity** | `install.py --host antigravity`（原生插件） | `/yanshifu` · `/yanshifu report` · 自然语言 | 新会话生效 |
+| **Kimi Code** | `install.py --host kimi`（共读用 `--host agents`） | `/skill:yanshifu` · `/skill:debug` · `/skill:report` | 新会话生效 |
+| **OpenAI Codex** | `install.py --host codex --enable-codex-skills` | `$yanshifu` · `$debug` · `$report` | 开启 skills 重启 |
+
+DSH 一键安装提示词（直接发给已配好的 DSH 助手即可自动完成安装与核对）：
+
+```text
+帮我安装开源插件 yanshifu v1.0.0（仓库：github:Yanshi-Robotics/yanshifu-plugin-cn）。
+如果连不上 GitHub，改用官方 Release 压缩包：
 https://github.com/Yanshi-Robotics/yanshifu-plugin-cn/releases/latest/download/yanshifu-plugin-cn.tgz
 
-安装完成后点击“立即启用”。若安装时直接关闭了对话框，需要回到插件列表手动启用。随后检查技能列表中是否出现 `yanshifu`、`ask`、`update`，再输入 `/yanshifu` 发起一次查询；只有安装成功但未启用，技能仍不能使用。
-
-如果安装时出现报错，可以把下面这段连同报错交给 DSH：
-
-```text
-请参照 Yanshi-Robotics/yanshifu-plugin-cn 的 README，
-检查当前 DSH 中 yanshifu 插件的安装和启用状态。
-使用当前应用对应的配置，不要照搬旧教程中指定 web 配置的命令。
-确认 yanshifu、ask、update 三个技能可以找到，
-再说明下一步如何调用。不要操作相机、串口或电机。
+装完请确认 yanshifu、help、ask、build、train、debug、report、update 全部 8 个技能齐全，
+并运行一次 /yanshifu help 验证可用。不要操作相机、串口或电机。
 ```
 
-### 用三个技能获取信息
+Antigravity、Kimi Code 与 Codex 终端安装命令（支持 `--dry-run` 预演与 `--force` 自动备份旧目录）：
 
-| 技能 | 适合什么时候用 | 示例 |
-|---|---|---|
-| `/yanshifu` | 结合工作区文件与已有日志，梳理课程进度和下一步 | “我准备开始 EP11，请先看配置和日志，列出还缺什么。” |
-| `/ask` | 查询插件收录的指南、硬件配置和操作要求 | “Leader 和 Follower 的电机后缀如何区分？请给出对应资料位置。” |
-| `/update` | 检查并按插件流程更新收录资料 | “检查当前资料版本与收录范围，说明是否有可用更新。” |
+```bash
+git clone https://github.com/Yanshi-Robotics/yanshifu-plugin-cn.git
+cd yanshifu-plugin-cn
+python3 scripts/install.py --list-targets
+python3 scripts/install.py --host antigravity
+python3 scripts/install.py --host kimi
+python3 scripts/install.py --host codex --enable-codex-skills
+```
 
-也可以使用 `/yanshifu ask` 和 `/yanshifu update`。
+**从 `v0.6.0` 或更早版本升级**：旧版 3 技能包采用固定 6 文件热更新契约，不能通过旧版 `/yanshifu update` 直接升到 `v1.0.0`。升级时直接重装完整插件：DSH 重新运行上方 `dsh plugin add`，脚本安装用户拉取最新仓库后执行 `python3 scripts/install.py --host <原宿主> --force`（原目录会自动备份），装完核对版本号为 `1.0.0` 且 8 个技能齐全即可。
 
-课程中还有疑问，可以用 `/ask` 或 `/yanshifu ask` 查询本季资料；需要结合当前项目排错时，使用 `/yanshifu` 并附上命令和完整日志。描述时写清要查的对象，例如电机后缀、BOM、打印参数、相机配置或某一期的操作，并要求它给出资料位置，方便回到原文核对。
+### 八大技能全景速查与单入口路由
 
-插件中的资料版本可能与手中的 PDF 不同。发现缺少某一期时，先查插件版本和收录范围；`/update` 也不会自动替换本 PDF 或升级课程代码。无法连接更新来源时，继续使用已安装资料，并保留当前版本信息。
+平时只需记住 **`/yanshifu`** 一个总入口，直接用自然语言说明需求，插件会自动探测工作区并路由到对应专职子技能；想一步直达时也可以显式调用 `/yanshifu <子技能>`：
 
-### 结合日志继续开发
+| 技能 | 定位 | 核心能力与典型用途 | 触发示例 |
+|---|---|---|---|
+| `/yanshifu` | 总控入口与自动路由 | 只读探测当前具身项目目录、配置与日志，梳理下一步并自动分流至 7 个子技能 | “我准备做 EP18 采集，先看目录与日志还缺什么” |
+| `/yanshifu help` | 全功能指引 | 一屏展示 8 技能分工、算法入库理念与四类用户起步路径 | `/yanshifu help` |
+| `/yanshifu ask` | 四域知识库检索 | 查通用方法论、硬件档位、算法规约、偃师开源生态与第一季 EP1–EP18 资料 | `/yanshifu ask 16GB 显存能训哪些 VLA` |
+| `/yanshifu build` | 立项设计与脚手架 | 评估可行性与三层架构、设计抗因果混淆采数矩阵、现写隔离工作区或 Colab 脚本 | `/yanshifu build 搭三分类分拣工作区` |
+| `/yanshifu train` | 训练避坑与安全部署 | 策略与算力选型、数据清洗与 π₀.₅ 分位修补、超参核查、离线选点与安全撤退 | `/yanshifu train 检查我的训练命令有没有坑` |
+| `/yanshifu debug` | 全栈只读排障 | 5 步证据优先漏斗：电脑硬件体检与串口日志诊断、数据集法医、训练日志精确步数解析、离线反事实探针 | `/yanshifu debug 模型不看图只背关节角` |
+| `/yanshifu report` | LaTeX 实验报告 | 读取真实训练日志与指标，现画矢量图与三线表，本地编译 PDF 或输出 Overleaf 包 | `/yanshifu report 整理本次消融实验 PDF` |
+| `/yanshifu update` | 知识库原子热更新 | 按 `manifest.json` v1 全量 SHA-256 核验并原子更新四域知识库 | `/yanshifu update` |
 
-插件提供课程背景，具体问题仍要结合当前项目判断。遇到安装、采集或训练报错时，给出命令和完整输出；遇到抓空、滑落或偏移时，补充物体、盒子、相机和机械臂的实际布置。不要只发送“运行失败”或“抓不住”。
+### 典型协作流与提问模板
+
+一个完整的实验或毕业设计可以顺着五步串起来：先用 `/yanshifu build` 定好任务边界与采数矩阵；采完数后用 `/yanshifu debug` 做数据集法医检查；通过后用 `/yanshifu train` 核查增强配置与训练命令；真机抓偏、报错或需要电脑快速体检时回到 `/yanshifu debug` 查日志与跑离线反事实探针；最后用 `/yanshifu report` 把真实数据与图表整理成规范的 LaTeX PDF 实验报告。
+
+遇到采集、训练或真机执行问题时，把命令、完整报错和现场布置一起发给插件，定位最准：
 
 ```text
-/yanshifu
-当前期数：〔填写 EP〕
+/yanshifu debug
+当前进度：〔填写 EP 期数或自定义任务名〕
 本次目标：〔填写准备完成的操作〕
-执行命令与完整报错：〔粘贴输出，先去掉密钥〕
-相关文件或日志：〔填写工作区内的实际位置〕
-现场观察：〔填写已经看到的现象，没有观察到的不要猜测〕
+执行命令与完整报错：〔粘贴终端输出，先去掉密钥〕
+相关文件或日志：〔填写工作区内的实际路径，如 ~/lerobot-doctor/report-latest.json〕
+现场观察：〔填写已经看到的现象，未观察到的不要猜测〕
 
-请先结合课程资料和这些文件查找原因，列出建议改动及检查方法。
-需要修改文件或安装依赖时，先说明内容。
-涉及真实硬件的命令只写给我，由我检查并执行。
-完成后分开列出：已修改内容、已执行的软件检查、仍需现场验证的项目。
+请按对应规约先做只读取证，给出根因判断、最小修改建议与复检步骤。
+涉及相机、串口、电机、校准或上电运动的命令只写给我，由我核对后亲手执行。
 ```
 
-插件不会代替我们操作真实硬件。开启相机、占用串口、写电机配置、校准、上电和运动，都由操作者执行。插件主要服务第一季 SO-101；超出资料范围时，应先查对应项目的正式文档，避免沿用不匹配的配置。
+关于插件安全操作责任与宿主/模型服务边界，见末章「免责声明与使用条款」。
 
 ## 五、节目目录说明
 
@@ -319,7 +451,7 @@ https://github.com/Yanshi-Robotics/yanshifu-plugin-cn/releases/latest/download/y
 
 在抖音、Bilibili 搜索“偃师傅造机器人”，观看“一起手搓机器人 第一季”节目。配套资料在抖音资料群中获取，相关商品在抖音主页的橱窗中查看。
 
-每期程序在[第一季开源代码仓](https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101)，获取方法见[GitHub与国内镜像源](#github)。本指南随节目同步更新，以资料群中的最新版本为准。课程中的其他疑问，可以使用[偃师傅插件](#agent)查询资料或结合项目日志排查。
+每期程序在[第一季开源代码仓](https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101)，获取方法见[GitHub与国内镜像源](#github)。本指南随节目同步更新，以资料群中的最新版本为准。实操中的其他疑问，可以使用[偃师傅插件](#agent)查询资料或结合项目日志排查。
 
 ## Appendix. EP Review
 
@@ -3081,6 +3213,257 @@ lerobot-replay --robot.type=so101_follower --robot.port="<FOLLOWER_PORT>" --robo
 
 判据：Follower 沿原轨迹平稳完成动作并回到 Rest，无明显抖动或撞限位。回放结束后支稳机械臂并断电，120 条三种零食原始数据保留不动，进入下一集清洗与整理。
 
+### EP19 · 数据清洗与整理
+
+<!-- EP19 操作与命令依据：站仓 03-first-act/vla-data-cleaning.zh.md（content_version 4）、src/lib/ep17-batch-commands.ts、开源仓 VLA/collection/{audit_dataset.py,make_contact_sheet.py,trim_idle_frames.py,handover_v3.py,recompute_global_quantiles.py,relabel_dual_tasks.py} 与公开 V2 训练集 so101-snack-sorting-v2-train-pi05（ep=5 frame=152），2026-12-11。 -->
+
+**主要内容**
+
+这一集全程把机械臂断电，只在电脑 CPU 上离线处理 EP18 录好的 120 条零食分拣原始示范，不连机械臂也不开显卡。我们按两大步推进：第一步先把三支零食各自洗干净（查硬伤删坏条、无损剪裁头尾发呆帧、看分布图定向补录空白区、主动保留 1 到 3 厘米自然纠偏）；第二步再把数据整条切分成 96 条训练集与 24 条开发集，为 π₀.₅ 单独重算真全局分位数，最后直接摊开一条真实 V2 样本核对 6 轴独立尺子与 0 到 255 文本提示词。做完产出两套隔离目录，直接交给 EP20 开训。
+
+**注意事项**
+
+- 原始录件只看不改，绝不在原目录直接覆盖；删改后的新数据、拼图和导出目录全部写进新路径。
+- 分清必须删的坏条（漏录空条、抓滑没进盒、放错盒子、人手入画、正反拧腕超过 155° 红线）与不用删的正常工位提醒（白盒少量灯光反光、同向大角度翻腕）。
+- 开场静止帧不要全砍成 0 帧，开头保留约 5 帧（0.17 秒）起步前导、结尾保留约 10 帧（0.33 秒）停稳。
+- 抓偏 1 到 3 厘米后机械臂自己微调对正并顺利入盒的自然纠偏回合千万别误删，它们能帮模型在真机上救偏。
+- 切分训练集和开发集必须按整条回合切，绝不按帧随机打散，防止 30 FPS 相邻帧泄漏导致离线假高分。
+- 训 π₀.₅ 必须单独派生真全局分位目录，不要覆盖原生 `sort_train`，否则 SmolVLA、GR00T 与 π₀.₅ 的数据口径会混在一起。
+
+<figure class="vla-figure">
+〔配图：ep19-cleaning-framework-overview.zh.svg〕
+<figcaption>图 1　EP19 数据清洗与整理总览：先 4 步把单条轨迹洗干净，再 2 步切分并适配三款 VLA 模型。</figcaption>
+</figure>
+
+#### 第一步（1.1）：检查硬伤与删掉坏条指南
+
+本集命令都在第一季开源代码仓 `Lets-Build-Robots-S1-SO101` 根目录执行，仓库网址见本资料开头的链接表。筛坏条分两遍：先跑纯 CPU 体检脚本 `audit_dataset.py` 抓掉帧、缺字段、漏录空条和正反拧腕，再跑 `make_contact_sheet.py` 把每条示范的开头、抓取和结尾拼成缩略图，肉眼 5 秒揪出抓滑、放错盒和人手入画。其他机械臂或桌面任务可加 `--protocol generic` 复用。下面以小麻花目录为例（南瓜仁酥和果仁酥替换为 `sort_nangua` / `sort_guoren`）：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting/sort_mahua --protocol snack-sorting-v1
+.venv/bin/python VLA/collection/make_contact_sheet.py --root datasets/vla/snack_sorting/sort_mahua --out-dir outputs/review_mahua
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting/sort_mahua --protocol snack-sorting-v1
+.\.venv\Scripts\python.exe VLA/collection/make_contact_sheet.py --root datasets/vla/snack_sorting/sort_mahua --out-dir outputs/review_mahua
+```
+
+下面是一次 20 条小麻花的结尾拼图：除了原本漏录的 `ep0`，拼图一眼揪出了原本漏看的 `ep13`（第 3 到 5 秒抓滑推偏，第 8 秒人手伸进画面补救）。
+
+<figure class="vla-figure">
+〔配图：review-sort-mahua-bad-catch.jpg〕
+<figcaption>图 2　终态复核拼图：红框直接定位漏录空条 ep0 与抓滑、人手入画的坏条 ep13。</figcaption>
+</figure>
+
+发现坏条后，用 `lerobot-edit-dataset` 把坏条整条剔除并写入新目录（原目录只读留档）。下面这条命令把 `ep0` 和 `ep13` 删掉并导出到 `sort_mahua_clean`：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+lerobot-edit-dataset \
+  --repo_id=local/sort_mahua \
+  --root=datasets/vla/snack_sorting/sort_mahua \
+  --new_repo_id=local/sort_mahua \
+  --new_root=datasets/vla/snack_sorting/sort_mahua_clean \
+  --operation.type=delete_episodes \
+  --operation.episode_indices="[0,13]" \
+  --push_to_hub=false
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+lerobot-edit-dataset --repo_id=local/sort_mahua --root=datasets/vla/snack_sorting/sort_mahua --new_repo_id=local/sort_mahua --new_root=datasets/vla/snack_sorting/sort_mahua_clean --operation.type=delete_episodes --operation.episode_indices="[0,13]" --push_to_hub=false
+```
+
+删完坏条、回 EP18 用 `--resume=true` 续录补齐后，再跑一遍拼图复核。看到新补的 12 条全部稳稳落进对应白盒、绿垫清空且腕摄抓取居中，这一支才算过关：
+
+<figure class="vla-figure">
+〔配图：review-sort-mahua-clean-verify.jpg〕
+<figcaption>图 3　删坏条并续录 12 条后的二次复核拼图：12 进 12，落盒干净、腕摄对中清晰。</figcaption>
+</figure>
+
+如果股东习惯用第六章配置好的本地 AI 助手或偃师傅插件代跑只读体检和拼图，可以直接说明数据集目录、要求只读运行 `audit_dataset.py` 与 `make_contact_sheet.py`、先汇报坏条编号等确认后再备份剔除。
+
+#### 第一步（1.2）：无损剪裁头尾发呆帧指南
+
+按完开始录制后，我们通常还要摆零食、握主臂，机械臂隔两三秒才动；回 Rest 待机位后也常多停一两秒才结束。如果每条开头都在 Rest 位置不动待上三四十帧，训练集里会堆满“停在 Rest 就继续不动”的样本，真机一启动就容易原地发呆卡死。在 SO-101 示范缩放研究（`arXiv:2610.37170v1`）里，保留开场发呆帧会让 SmolVLA 有 47% 的回合起步卡死。
+
+静止帧也不能一刀全砍成 0 帧，最好开头留约 **5 帧**（约 0.17 秒）起步前导、收尾留约 **10 帧**（约 0.33 秒）停稳：
+
+- 真机开机时机械臂从静止 Rest 出发，留 5 帧能让模型认得真实起点。
+- VLA 一次预测几十帧动作块，开头只留 5 帧，第 6 帧就开始往前伸，不会学成原地不动；结尾留 10 帧让模型学会回位停稳。
+
+运行仓库里的 `trim_idle_frames.py` 一键剪掉头尾发呆帧。它只切 Parquet 数据行并平移视频时间戳，不重新编码原视频，随后在保留帧上重算均值、标准差和分位数。在我们 120 条实录上跑完，三支开场发呆中位数从 34 到 43 帧全部降到 5 帧，共净剪掉 4,338 帧发呆画面，统计漂移为 0：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/trim_idle_frames.py \
+  --src-root datasets/vla/snack_sorting/sort_mahua_clean \
+  --dst-root outputs/sort_mahua_trimmed \
+  --units deg --keep-lead 5 --keep-tail 10
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/trim_idle_frames.py --src-root datasets/vla/snack_sorting/sort_mahua_clean --dst-root outputs/sort_mahua_trimmed --units deg --keep-lead 5 --keep-tail 10
+```
+
+判据：终端输出目标目录已写出、每条保留帧数正常且无重编码报错；对 `sort_nangua` 与 `sort_guoren` 重复同一条命令写入各自独立新目录。
+
+#### 第一步（1.3–1.4）：看分布图定向补录与保留自然纠偏指南
+
+录满 40 条不代表覆盖均匀。把每条示范的零食位置与朝向投回顶摄绿垫，一眼就能揪出盲区。我们当初正是看初版图发现小麻花在中右偏上有一块空白，只回 EP18 续录定向补了 7 条（图 4 中的绿点），三类立刻收齐到 41、39、40 条，不用整批重录：
+
+<figure class="vla-figure">
+〔配图：dataset-spatial-coverage.zh.png〕
+<figcaption>图 4　120 条实录顶摄空间与朝向覆盖图：绿点为小麻花按图定向补录的 7 条样本。</figcaption>
+</figure>
+
+同时对照抓取瞬间的手腕旋转角度分布与发呆帧裁切前后对照图（图 5）：确认没有正反手混拧，且大角度翻腕（大于 +55°）占比从 12% 补到 18%，三支开场发呆中位数全部压到 5 帧。
+
+<figure class="vla-figure">
+〔配图：dataset-pose-cleaning.zh.png〕
+<figcaption>图 5　左：抓取瞬间手腕旋转角分布；右：无损裁切前后开场发呆帧数对比。</figcaption>
+</figure>
+
+筛数据时还有一条容易误伤的原则：**不要把不够丝滑的自然纠偏回合当坏条删掉**。真机运行时夹爪偏 1 到 3 厘米很常见，如果训练集里全是一把抓中的完美示范，真机一偏模型就会懵。界限对照下表：
+
+| 情况 | 怎么处理 | 原因 |
+|---|---|---|
+| 抓偏 1 到 3 厘米，机械臂自己微调对正并顺利入盒 | **主动保留** | 教模型在真机上自己把偏差拉回来 |
+| 抓滑掉出、放错盒子、人手伸进画面、手腕正反拧反 | **整条删除** | 会把错误动作或人手干扰学进模型 |
+
+#### 第二步（2.1）：核对英文指令与整条切分训练开发集指南
+
+三支数据各自洗干净后，进入数据整理。合并前先确认三种零食绑了三句互异的英文指令（见 EP18 锁定表），合并后的总任务数必须恰好是 3。如果手头有早期中文标签录件，可先跑下面命令无损派生英文副本（按需替换 `--branch` 为 `sort_mahua` / `sort_nangua` / `sort_guoren`）：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/relabel_dual_tasks.py --root datasets/vla/snack_sorting/sort_mahua --branch sort_mahua --mode en_explicit --out-root outputs/sort_mahua_en
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/relabel_dual_tasks.py --root datasets/vla/snack_sorting/sort_mahua --branch sort_mahua --mode en_explicit --out-root outputs/sort_mahua_en
+```
+
+接着把 120 条数据分成两份：`sort_train`（96 条 / 28,434 帧）和 `sort_dev`（24 条 / 7,464 帧）。三个容易混淆的概念与切分规矩如下：
+
+- **训练集**（`train`，96 条）：给模型反复学习、更新权重的练习题。
+- **开发集**（`dev`，24 条，也叫验证集 `val`）：训练时绝不给模型看的模拟考卷，用来在 EP20 离线算误差、测语言指令是否生效并挑最好检查点。
+- **为什么不离线再拆测试集**（`test`）：第一，机器人真正的终考在真机桌面上，离线关节误差测不出真实摩擦和抓滑，所以 EP21 直接用实体 SO-101 跑 36 回合实测当终极 `test`；第二，每类只有 40 条，再抠 8 条当离线测试会让训练集缩到 24 条，空间覆盖变薄。
+- **必须整条切分，严禁按帧随机切**：30 FPS 下相邻两帧只隔 33 毫秒，画面和关节角几乎重合。按帧随机洗牌会让相邻帧同时掉进 `train` 和 `dev`，模型死背就能拿假高分。必须把 EP18 尾段清盒重摆后的最后 8 条（`dev_start` 起）整条留作 `dev`。
+
+<figure class="vla-figure">
+〔配图：ep19-episode-split-diagram.zh.svg〕
+<figcaption>图 6　整条切分防相邻帧泄漏，以及训练集、开发集与真机测试集的分工。</figcaption>
+</figure>
+
+下面用 `handover_v3.py` 完成声明、登记切分边界、打印原生切分合并命令与终验。先在三支合并前运行一次设备与单位声明（替换尖括号内本机端口与校准 ID）：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/handover_v3.py declare-settings \
+  --protocol snack-sorting-v1 --cameras-file "cameras.json" \
+  --follower-port "<FOLLOWER_PORT>" --follower-id "<FOLLOWER_ID>" --follower-calibration "calibration/follower" \
+  --leader-port "<LEADER_PORT>" --leader-id "<LEADER_ID>" --leader-calibration "calibration/leader" \
+  --use-degrees
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py declare-settings --protocol snack-sorting-v1 --cameras-file "cameras.json" --follower-port "<FOLLOWER_PORT>" --follower-id "<FOLLOWER_ID>" --follower-calibration "calibration/follower" --leader-port "<LEADER_PORT>" --leader-id "<LEADER_ID>" --leader-calibration "calibration/leader" --use-degrees
+```
+
+接着依次为三支零食登记 `dev_start` 编号（有需排除的坏条时追加 `--exclude 0 13`；若以后定向补录新条，加 `--dev-end N` 防止新条混进开发集），然后打印原生 `lerobot-edit-dataset` 命令并逐条跑完，最后运行 `verify` 核验：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_mahua --source declared --root "datasets/vla/snack_sorting/sort_mahua" --repo-id "local/sort_mahua" --dev-start 32
+.venv/bin/python VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_nangua --source declared --root "datasets/vla/snack_sorting/sort_nangua" --repo-id "local/sort_nangua" --dev-start 32
+.venv/bin/python VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_guoren --source declared --root "datasets/vla/snack_sorting/sort_guoren" --repo-id "local/sort_guoren" --dev-start 32
+.venv/bin/python VLA/collection/handover_v3.py plan --protocol snack-sorting-v1 --shell bash
+# 按 plan 打印出的原生 lerobot-edit-dataset 切分与合并命令依次跑完后，执行核验：
+.venv/bin/python VLA/collection/handover_v3.py verify --protocol snack-sorting-v1
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_mahua --source declared --root "datasets/vla/snack_sorting/sort_mahua" --repo-id "local/sort_mahua" --dev-start 32
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_nangua --source declared --root "datasets/vla/snack_sorting/sort_nangua" --repo-id "local/sort_nangua" --dev-start 32
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py select --protocol snack-sorting-v1 --snack sort_guoren --source declared --root "datasets/vla/snack_sorting/sort_guoren" --repo-id "local/sort_guoren" --dev-start 32
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py plan --protocol snack-sorting-v1 --shell powershell
+# 按 plan 打印出的原生 lerobot-edit-dataset 切分与合并命令依次跑完后，执行核验：
+.\.venv\Scripts\python.exe VLA/collection/handover_v3.py verify --protocol snack-sorting-v1
+```
+
+判据：输出目录出现 `datasets/vla/snack_sorting/sort_train`（96 条）与 `datasets/vla/snack_sorting/sort_dev`（24 条），`verify` 核对每类条数和原始编号全部通过。
+
+#### 第二步（2.2）：为 π₀.₅ 单独重算真全局分位数指南
+
+合并导出后，SmolVLA 和 GR00T N1.7 可以直接读 `datasets/vla/snack_sorting/sort_train` 开训。如果要训 π₀.₅，必须多做一步，单独派生分位数修补目录 `datasets/vla/snack_sorting_pi05/sort_train`。
+
+原因出在 π₀.₅（`arXiv:2504.16054`）的关节编码方式。STS3215 舵机转满一圈（360°）对应 0 到 4095 编码器刻度，录数据时 LeRobot 按中点换成度数存进 `observation.state`（夹爪存 0 到 100%）。π₀.₅ 不直接吃原始角度，而是先拿 1% 到 99% 分位数（`q01` 到 `q99`）当尺子把任务真实行程压进 -1 到 +1，再把 -1 到 +1 切成 **0 到 255 共 256 个整数格**，直接拼成文字喂给 PaliGemma 语言模型；模型输出连续动作时，再用同一套 `q01` 和 `q99` 反算回真实度数发给从臂。
+
+<figure class="vla-figure">
+〔配图：ep19-pi05-io-dimensions.zh.svg〕
+<figcaption>图 7　从舵机一圈到 π₀.₅ 离散提示词的四步转变，以及原生按条平均短尺子造成的越界对照。</figcaption>
+</figure>
+
+问题出在 LeRobot 0.6.1 合并分集统计的算法：它对分位数是把每条示范自己的 1% 和 99% 分位数做加权平均。我们的左、中、右三只盒子在桌面拉得很开，按条平均直接把底座转角 `shoulder_pan` 的真实范围 `[-53.2°, +30.9°]` 挤窄成 `[-19.8°, +8.4°]`，导致 **36.39%** 的状态帧和 **34.81%** 的动作帧掉出区间，离散化溢出成非法标记。
+
+用仓库里的 `recompute_global_quantiles.py` 在全部 28,434 帧上重算真全局分位数并隔离导出，越界比例会立刻降回正常的 **2.001%**（上下各留 1% 的理论值）。按顺序跑下面三条命令，任意一步报错都先修好再往下走：
+
+**Linux / macOS · Bash / zsh**
+
+```bash
+.venv/bin/python VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting/sort_train --protocol snack-sorting-v1 --target-policy smolvla-and-groot
+.venv/bin/python VLA/collection/recompute_global_quantiles.py --in-root datasets/vla/snack_sorting/sort_train --out-root datasets/vla/snack_sorting_pi05/sort_train
+.venv/bin/python VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting_pi05/sort_train --protocol snack-sorting-v1 --target-policy pi05
+```
+
+**Windows 11 · PowerShell 7.3 或更新版本**
+
+```powershell
+.\.venv\Scripts\python.exe VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting/sort_train --protocol snack-sorting-v1 --target-policy smolvla-and-groot
+.\.venv\Scripts\python.exe VLA/collection/recompute_global_quantiles.py --in-root datasets/vla/snack_sorting/sort_train --out-root datasets/vla/snack_sorting_pi05/sort_train
+.\.venv\Scripts\python.exe VLA/collection/audit_dataset.py --root datasets/vla/snack_sorting_pi05/sort_train --protocol snack-sorting-v1 --target-policy pi05
+```
+
+想对照清洗好的公开目录结构与统计文件，可直接查看托管在 Hugging Face（Apache-2.0）上的三份 V2 公开数据集：[`so101-snack-sorting-v2-train`](https://huggingface.co/datasets/yanshi-robotics/so101-snack-sorting-v2-train)、[`so101-snack-sorting-v2-train-pi05`](https://huggingface.co/datasets/yanshi-robotics/so101-snack-sorting-v2-train-pi05) 与 [`so101-snack-sorting-v2-dev`](https://huggingface.co/datasets/yanshi-robotics/so101-snack-sorting-v2-dev)。
+
+#### 第二步（2.3）：看一条真实 π₀.₅ 训练样本
+
+光听原理不够直观，我们直接从公开 V2 训练集 `so101-snack-sorting-v2-train-pi05` 里抽出第 5 条示范（`ep=5`）的第 `152` 帧（`5.07` 秒，全局索引 `1567`，小麻花提到右盒上方准备松爪释放的瞬间），把真实双摄画面和所有数字摊开核对：
+
+<figure class="vla-figure">
+〔配图：ep19-pi05-real-sample.zh.svg〕
+<figcaption>图 8　真实 V2 训练样本（ep=5 · frame=152）：双摄实拍、6 轴独立尺子、0 到 255 提示词与目标动作。</figcaption>
+</figure>
+
+顺着图 8 的真实数字看一遍，四个关键机制就完全串起来了：
+
+- **6 个关节各自一把尺子**：归一化不按舵机 `-180°` 到 `+180°` 出厂一圈算，而是把全部 28,434 帧排序掐掉前后 1% 毛刺，为每个关节单独量出 `[q01, q99]` 尺子。比如 `shoulder_pan` 是 `[-53.23°, +30.90°]`，`shoulder_lift` 是 `[-103.69°, +45.82°]`，`gripper` 是 `[0.82%, 79.79%]`，`state` 与 `action` 各自独立成尺。
+- **同一帧怎样拼成提示词**：这一帧底座转角 `-23.87°` 放进自己的尺子里归一化得 `-0.302`，落入 256 格正好是整数 `89`。6 轴算完后直接与英文指令拼成一行提示词送进 PaliGemma（状态段为 `State: 89 191 89 45 79 47;`，完整文本见图 8 上方绿框）。右侧目标 `action` 里，夹爪从 `15.62%` 跳到 `27.46%`（归一化 `-0.347`），对应的就是松爪释放动作。
+- **跳过 2.2 会当场溢出**：若未修补继续用原生按条平均短尺子，同一帧里底座 `-23.87°` 和手腕 `+25.49°` 当场掉出下界，提示词直接崩成 `State: -1 208 66 -1 8 68`，两个 `-1` 掉出 0 到 255 合法区间。
+- **量好的尺子会跟着模型上真机**：训练完成后，这 6 轴的 `[q01, q99]` 尺子会原样存进模型权重目录（`preprocessor` 的 normalizer 权重负责把真机读数压成 0 到 255，`postprocessor` 的 unnormalizer 权重负责把预测动作反算回真实度数）。这也解释了为什么 1.3 采数时一定要把绿垫四个边角和大角度采全：数据没去过的角落尺子量不到，真机伸过去就容易越界跑偏。
+
+带着原生目录 `sort_train` / `sort_dev` 与 π₀.₅ 专用目录 `snack_sorting_pi05/sort_train`，就可以直接进入 EP20 开始 VLA 模型训练。
+
 ## Preview. VLA 模块预习资料
 
 **抢先预习说明（模块 4：零食分拣 · VLA与智能体）**
@@ -3337,3 +3720,38 @@ cd alice-sorting-factory
 make test
 make run-naive
 ```
+
+## Legal. 免责声明与使用条款
+
+本章节集中列明《偃师傅 SO-101 落地指南》及关联开源资料、硬件套件、专项提升项目与 AI 辅助插件的版权、安全、服务边界与免责条款。阅读或使用本指南及相关软硬件内容，即视为已充分知晓并同意以下约定。
+
+### 9.1 资料版权与开源许可边界
+
+1. **原创图文与交互资料**：本指南、配套互动学习中心（3D 拆解、端口参数联动与 ACT 实验台）及四维知识底座中的原创图文、排版、交互逻辑与文档版权均归偃师造物所有，仅限购买者或资料群成员本人学习使用。严禁以任何形式打包传播、上传公开网盘或资料群、二次售卖、商业复用或共享账号。
+2. **开源代码与硬件文件**：本指南引用的 GitHub 开源仓库、3D 打印 STL 文件与 Hugging Face 公开权重、数据集，均按各自仓库根目录声明的开源许可协议（如 MIT、Apache-2.0 等）使用与署名，与闭源原创图文资料的版权边界相互独立。
+
+### 9.2 硬件套件、自行采购与真机安全声明
+
+1. **DIY 散件属性与服务范围**：完整学习套件属于开源 DIY 散件包，需要购买者自行完成结构件装配、电路接线、串口配置与软件校准，不包含电脑、显示器、手柄与云端算力。套件仅含明示的补件与厂家电子件保修协助，不含人工一对一答疑、代装、接线校准代做、远程代操作或代写代码。商品在中国境内发货，标价与库存以平台商品页实时显示为准。
+2. **自行采购与第三方链接**：本指南 BOM 表中的参考价与第三方商品链接按实测记录整理，受店铺换货、下架与时间波动影响会有出入，仅供参考；使用任何第三方元器件或云算力服务时，交易与售后均由对应商家或平台承担。
+3. **电气与机械安全责任**：舵机供电电压（5 V / 4 A 电源规范，禁止混接高压电源）、串口写 ID、上电校准、遥操作与模型推理控制机械臂均涉及真实电气与机械运动。所有接线、上电、防撞空间核查与急停保护必须由操作者本人现场确认并承担安全责任；因违规供电、接线错误、超载堵转或未清空工作区造成的硬件损坏或人身财产损失，偃师造物不承担赔偿责任。
+
+### 9.3 数字权益与项目代金券使用条款
+
+1. **数字权益边界**：完整学习套件随单包含第一季（SO-101）全部互动资料及该季后续更新（后续其他机器人系列需另购），以及四维知识底座一次买断权限；个人串口参数保存属于基础便利功能，不等同于划词笔记服务，每日 AI 新闻、划词笔记与社区评论不在本套件权益范围内。
+2. **项目代金券规则**：随完整学习套件附赠的 ¥1,000 项目代金券，满 ¥1,000 的偃师造物专项项目均可抵扣 ¥1,000；单个项目限用 1 张、不可叠加使用、不折现、不找零；持有多张可分别用于不同项目，长期有效。
+
+### 9.4 专项提升项目、Camp 与猫头鹰俱乐部条款
+
+1. **活动性质与结果边界**：偃师造物开展的全部专项提升项目与闭门 Camp 均为非学历工程技术实践活动，采用腾讯会议真人实时分享与项目评议形式运转；不颁发文凭或学历证书，也不对院校录取、求职就业、竞赛获奖或商业收益作任何明示或暗示承诺。
+2. **承办签约与开票**：2027 首期专项提升活动由斑迪科技承办，支持对公付款与个人支付，可签订正式协议并开具正规增值税发票；具体对公账户、协议文本与开票抬头以双方确认开营档期时核对为准。
+3. **猫头鹰俱乐部边界**：猫头鹰俱乐部以长期技术交流、同行互助与项目共创为初衷，圈内所有信息共享、组队合作与生态展示均基于成员真实作品与自愿参与，同样不作就业、录取、竞赛获奖或商业收益承诺。
+
+### 9.5 AI 助手与 `yanshifu` 插件使用边界
+
+1. **只读辅助与人工复核**：DeepSeek Harness（DSH）等 AI 助手及 `yanshifu v1.0.0` 插件仅提供资料检索、规约对照、代码建议与日志分析辅助，不会代替操作者开启相机、占用串口、写入电机参数、执行校准或驱动机械臂运动。一切写盘、装包、训练计费与真机动作均须由操作者审核后亲手执行；插件内知识库快照版本可能与本 PDF 存在时间差，`/yanshifu update` 不会自动替换本地 PDF 或升级业务代码。
+2. **开源服务边界**：`yanshifu v1.0.0` 遵循仓库声明的宿主与模型服务边界，拒绝向 Claude Code 及 Anthropic Claude 系列模型提供服务（退出码 `43`），请改用受支持宿主。
+
+### 9.6 内容更新与排期说明
+
+本指南随《一起手搓机器人》第一季正片同步更新，正片数字与命令以对应期数正文及官方开源仓库为准。节目目录中标为「预习资料」或「计划中」的条目，其最终集号、录制顺序、总期数与发布时间均以实际更新为准，不构成固定排期承诺。

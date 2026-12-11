@@ -1,6 +1,6 @@
 {
   "name": "yanshifu",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "具身智能全流程开发插件（8 技能：yanshifu / help / ask / build / train / debug / report / update）。核心原则「算法入库、代码现写」，支持 Windows / macOS / Linux 三平台与 Agent/Model 三级能力门禁（Baseline 核验），全量收录偃师造物公开开源生态与多季知识库，内含独立可关闭 ads/ 透明推广目录；永久拒绝向 Claude Code 及 Claude 模型提供服务。",
   "author": {
     "name": "Yanshi Robotics (偃师造物)",

@@ -1,24 +1,50 @@
-偃师傅的电脑体检指南 · 偃师造物 · 工具版本 0.1.6 · 2026-10-16 核对
+偃师傅的电脑体检指南 · 偃师造物 · 工具版本 0.1.6 · 2026-12-11 更新
 
 <!-- 2026-10-16 核对官方 main：
 https://raw.githubusercontent.com/Yanshi-Robotics/lerobot-doctor/main/lerobot_doctor.py
 https://raw.githubusercontent.com/Yanshi-Robotics/lerobot-doctor/main/README.md
-TOOL_VERSION=0.1.6、LeRobot=0.6.1、Python=3.12；三系统入口、门槛、报告路径核对一致。报告截图沿用已有示例，本轮未安装或运行体检。 -->
+TOOL_VERSION=0.1.6、LeRobot=0.6.1、Python=3.12；三系统入口、门槛、报告路径核对一致。报告截图沿用已有示例，本轮未安装或运行体检。
+2026-12-11 新增方式一：使用 yanshifu v1.0.0 插件快速只读体检（基于插件内置 algorithms/hardware-and-env-logs.md 规约），保留原手动 lerobot-doctor 完整实测流程。 -->
 
 # 偃师傅的电脑体检指南
 
-对应体检工具 0.1.6，安装入口与说明于 2026 年 10 月 16 日核对；群里以最新一版为准。
+对应体检工具 `0.1.6`（`2026-12-11` 补充 `yanshifu v1.0.0` 插件快速体检入口）；群里以最新一版为准。
 
-很多股东问：我这台电脑能不能跑 LeRobot、能不能训练、要不要换显卡。偃师傅做了一个体检工具，粘一行命令，它自己装好 LeRobot 0.6.1，真的跑一遍五个模型，最后在终端里打出一张报告，告诉你能做什么、不能做什么、哪一步得上云。不用会 Python，Windows、macOS、Linux 都行。
+很多股东问：我这台电脑能不能跑 LeRobot、能不能本地训练、要不要换显卡。现在提供**两种体检方式**：装了 AI 助手可以先用 `yanshifu` 插件花 1–2 分钟快速摸底，想拿真实推理帧率与训练步速实测数据时再跑手动完整体检。
 
-## 一、链接
+| 体检方式 | 预计耗时 | 查什么 | 适合什么时候用 |
+|---|---|---|---|
+| **方式一：用 `yanshifu` 插件快速体检** | 约 1–2 分钟 | 只读核查系统、CPU、内存、磁盘、GPU / CUDA / MPS、Python 3.12 与依赖，并解读已有体检 JSON 或崩溃日志（不下载 13 GB 模型） | 已安装第六章的 AI 助手与 `yanshifu v1.0.0`，想快速定档或定位报错根因 |
+| **方式二：手动运行 `lerobot-doctor` 完整实测** | 约 5 分钟–2.5 小时 | 自动建独立环境装 LeRobot 0.6.1、下载 5 个模型实测推理速度与训练步速，弹出 3D 机械臂预览并生成 JSON 报告 | 没装 AI 助手，或想拿到真实显存与帧率跑分（跑完后的报告也可交给 `yanshifu` 解读） |
+
+## 方式一：使用 `yanshifu` 插件快速体检（推荐快捷方式）
+
+如果你已经按第六章装好 DeepSeek Harness (DSH)、Antigravity、Kimi Code 或 OpenAI Codex，并启用了 **`yanshifu v1.0.0`** 插件，不用先下 13 GB 模型权重。直接打开 AI 助手，把下面这段提示词发给它，让它按内置只读硬件诊断规约给本机快速定档：
+
+```text
+/yanshifu debug
+请按电脑硬件与环境诊断规约，只读检查我这台电脑的操作系统、CPU、内存、磁盘剩余空间、
+GPU / CUDA / MPS 状态、Python 3.12 与 LeRobot 0.6.1 依赖情况；
+如果 ~/lerobot-doctor/ 下已有 report-latest.json 或 logs/crash-*.log，也一并读取分析。
+请对照 SO-101 五个策略模型（ACT / SmolVLA / π₀ / π₀.₅ / GR00T N1.7），
+直接告诉我这台电脑适合本地推理、本地训练还是上云训练。
+仅做只读检查，不要安装软件、不要改系统配置、不要碰串口或相机。
+```
+
+插件会现场生成并执行最小只读查询命令，直接给出五模型适配档位与缺失依赖清单；如果你已经跑过下文的手动体检，它还会顺手解析 `report-latest.json` 与崩溃日志，帮你区分是「显存物理不够」还是「驱动或 Python 环境没装对」。
+
+## 方式二：手动运行 `lerobot-doctor` 完整实测
+
+想真正把五个模型在本机跑一遍看实测速度，可以用偃师傅做的开源体检工具：粘一行命令，它自己装好 LeRobot 0.6.1，真的跑一遍五个模型，最后在终端里打出一张报告，告诉你能做什么、不能做什么、哪一步得上云。不用会 Python，Windows、macOS、Linux 都行。
+
+### 一、链接
 
 | 名称 | 网址 | 拿它做什么 |
 |---|---|---|
 | 体检工具仓库 | https://github.com/Yanshi-Robotics/lerobot-doctor | 下面的命令都从这里拉；有问题在这里提 |
 | LeRobot 官方仓库 | https://github.com/huggingface/lerobot | 体检装的就是它的 0.6.1 版 |
 
-## 二、怎么跑
+### 二、怎么跑
 
 打开对应的窗口，把整行粘进去，回车。命令从仓库页面的代码块里复制，那里有复制按钮；从聊天窗口复制有时会带进看不见的字符，命令就找不到了。
 
@@ -42,14 +68,14 @@ Linux，打开终端：
 curl -LsSf https://raw.githubusercontent.com/Yanshi-Robotics/lerobot-doctor/main/doctor.sh | bash
 ```
 
-## 三、跑的时候会发生什么
+### 三、跑的时候会发生什么
 
 1. 先读电脑规格，几秒钟。磁盘不到 30 GB、内存不到 8 GB 会在这里停下，告诉你差多少。
 2. 问一句要不要继续，回车就开始：建一个独立环境装 LeRobot（约 7 GB），下载样例数据和三个预训练模型（约 13 GB）。有 NVIDIA 显卡的电脑全程 30 到 60 分钟，Apple Silicon 的 Mac 走 MPS 加速，介于两者之间，只有 CPU 的电脑 1 到 2.5 小时。主要时间都在下载，屏幕上一直有进度条。
 3. 浏览器会自动弹出一个网页，里面有一条 SO-101 三维模型。每个模型测完推理速度，就在这条臂上跑十秒钟样例任务，你能看到它在动。
 4. 五个模型从小到大逐个测：ACT、Diffusion、SmolVLA、X-VLA、WALL-OSS。每个先测推理，再真的训练几步。中途 `Ctrl-C` 可以停，跑完的部分会留着。
 
-## 四、报告怎么看
+### 四、报告怎么看
 
 最后终端里打两张带边框的报告，内容一样，先英文一张，再中文一张，看中文那张就行。下面是偃师傅自己这台电脑跑出来的中文那张，5 分钟跑完五个模型：
 
@@ -69,7 +95,7 @@ curl -LsSf https://raw.githubusercontent.com/Yanshi-Robotics/lerobot-doctor/main
 
 只有 CPU、没有 NVIDIA 显卡的电脑，推理那一列常见「接近上限」或「太慢」，训练那一列从第二个模型起多半写「只会更慢 → 上云」。这一格没有出错：工具量过第一个模型的训练速度后，更大的模型就不再白跑了。这类电脑能做的事和上云的办法，偃师傅在群里另说。
 
-## 五、常见问题答疑
+### 五、常见问题答疑
 
 下载很慢或者中断：中国大陆的网络访问 Hugging Face 慢，先设一个镜像再跑。Windows 在 PowerShell 里输入 `$env:HF_ENDPOINT="https://hf-mirror.com"`，macOS 和 Linux 输入 `export HF_ENDPOINT=https://hf-mirror.com`，然后再粘上面的命令。下载中断了直接重跑，下好的部分不会重下。
 

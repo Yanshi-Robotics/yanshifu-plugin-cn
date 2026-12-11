@@ -1,4 +1,4 @@
-"""yanshifu v1.1.0 跨宿主门禁、Claude 只读双态拒服、全 Tier 三平台安装、Baseline 门禁、ads/ 与 PDF 回归测试。"""
+"""yanshifu 跨宿主门禁、Claude 只读双态拒服、全 Tier 三平台安装、Baseline 门禁、ads/ 与 PDF 回归测试。"""
 from __future__ import annotations
 
 import importlib.util
@@ -471,10 +471,11 @@ class StaticGatesAndManifestTests(unittest.TestCase):
 
 class PdfExportTests(unittest.TestCase):
     def test_live_readme_zero_layout_hazards_and_badge_stripped(self):
+        pkg_ver = pdf_mod.read_package_version(ROOT)
         md_text = (ROOT / "README.md").read_text(encoding="utf-8")
         cleaned = pdf_mod.strip_top_badges(md_text)
         self.assertNotIn("img.shields.io", cleaned)
-        html_page = pdf_mod.build_html(md_text, version="1.1.0")
+        html_page = pdf_mod.build_html(md_text, version=pkg_ver)
         self.assertEqual(pdf_mod.layout_hazards(html_page), [])
         self.assertIn('class="claude-refusal"', html_page)
         self.assertIn('class="toc-box"', html_page)
@@ -484,6 +485,7 @@ class PdfExportTests(unittest.TestCase):
         self.assertNotIn("img.shields.io", pdf_mod.strip_top_badges(multi_badge))
 
     def test_layout_hazards_catches_list_code_mermaid_alerts_and_wide_ascii_tree(self):
+        pkg_ver = pdf_mod.read_package_version(ROOT)
         bad_md = (
             "# Title\n\n"
             "1. Step\n   ```bash\n   echo a\n   echo b\n   ```\n\n"
@@ -491,7 +493,7 @@ class PdfExportTests(unittest.TestCase):
             "```mermaid\ngraph TD; A-->B\n```\n\n"
             "```text\n├── algorithms/   # " + ("超宽中文目录树说明" * 6) + "\n```\n"
         )
-        html_page = pdf_mod.build_html(bad_md, version="1.1.0")
+        html_page = pdf_mod.build_html(bad_md, version=pkg_ver)
         hazards = pdf_mod.layout_hazards(html_page)
         self.assertGreaterEqual(len(hazards), 3, msg=hazards)
         self.assertTrue(any("Mermaid" in h for h in hazards), msg=hazards)
