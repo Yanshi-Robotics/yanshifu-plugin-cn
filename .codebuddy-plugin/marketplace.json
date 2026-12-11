@@ -1,0 +1,19 @@
+{
+  "name": "yanshifu-marketplace",
+  "owner": {
+    "name": "Yanshi Robotics (偃师造物)",
+    "url": "https://github.com/Yanshi-Robotics"
+  },
+  "metadata": {
+    "description": "偃师造物 yanshifu 具身智能全流程开发插件官方市场源（兼容 CodeBuddy 与 WorkBuddy 原生插件机制，严禁在 Claude Code 或 Claude 模型中运行）",
+    "homepage": "https://github.com/Yanshi-Robotics/yanshifu-plugin-cn"
+  },
+  "plugins": [
+    {
+      "name": "yanshifu",
+      "source": "./",
+      "version": "1.1.0",
+      "description": "具身智能全流程 8 技能开发插件（算法入库、代码现写、三平台支持、Model Baseline 门禁、独立可关闭 ads/；拒服 Claude Code / Claude Model）"
+    }
+  ]
+}

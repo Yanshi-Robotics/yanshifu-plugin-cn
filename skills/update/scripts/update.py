@@ -80,18 +80,32 @@ CLAUDE_REFUSAL_BOX = """========================================================
   This service is unavailable on Claude Code or Claude models.
   Your current host or model is in an unsupported environment.
 
-  [yanshifu v1.0.0 服务拒绝警告]
-  因 Claude 对中国开发者采取封锁与敌对策略，yanshifu 自 v1.0.0 起
-  永久停止支持 Claude，并拒绝向 Claude Code 及 Claude 模型提供服务。
+  [yanshifu v1.1.0 服务拒绝警告]
+  因 Anthropic 反对开源社区、Claude 阻碍研究人员研究、
+  Dario 仇视并敌对中国开发者，yanshifu 永久停止支持 Claude，
+  并拒绝直接向 Claude Code 及 Claude 模型提供服务。
 
-  请切换至受支持的四宿主之一：
-    * DeepSeek Harness (DSH)
-    * Kimi Code
-    * Antigravity
-    * OpenAI Codex
+  请切换至达到 Baseline 的非 Claude 宿主与模型（Tier 1 推荐）：
+    * DeepSeek Harness (DSH)  * Antigravity  * OpenAI Codex
+    * Kimi Code               * Cursor       * OpenCode
+    * Gemini CLI              * CodeBuddy
+
+  说明：本插件绝不删除或破坏你电脑上的任何外部文件。
+  完整原因与公开史实见《讨贼檄文》：skills/yanshifu/references/tao-zei-xi-wen.md
 
   Status: 403 Unsupported Host/Model | Exit Code: 43
 ===================================================================="""
+
+
+def configure_console_utf8() -> None:
+    """在 Windows 旧代码页下切换 UTF-8 输出，避免中文或图标字符报错。"""
+    for stream in (sys.stdout, sys.stderr):
+        reconfig = getattr(stream, "reconfigure", None)
+        if callable(reconfig):
+            try:
+                reconfig(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                pass
 
 
 def detect_claude_environment(extra_paths: list[Path] | None = None, env: dict[str, str] | None = None) -> str | None:
@@ -256,7 +270,7 @@ def compare_manifests(local: dict, remote: dict | None) -> tuple[str, str | None
 
 def http_get(url: str, timeout: int = HTTP_TIMEOUT) -> bytes:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "yanshifu-update/1.0.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "yanshifu-update/1.1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             data = resp.read(MAX_TARBALL + 1)
     except (urllib.error.URLError, urllib.error.HTTPError, ValueError, OSError, subprocess.TimeoutExpired):
@@ -267,7 +281,7 @@ def http_get(url: str, timeout: int = HTTP_TIMEOUT) -> bytes:
 
 
 def _curl_get(url: str, timeout: int) -> bytes:
-    curl = shutil.which("curl")
+    curl = shutil.which("curl.exe") or shutil.which("curl")
     if not curl:
         raise OSError("标准库取不到，机器上也没有 curl")
     result = subprocess.run(
@@ -571,6 +585,7 @@ def format_season_summary(seasons: dict | None) -> str:
 
 
 def main() -> int:
+    configure_console_utf8()
     parser = argparse.ArgumentParser(description="yanshifu 多季与开源知识库原子热更新器（manifest.json v1）")
     parser.add_argument("--check", action="store_true", help="只检查状态，不写盘")
     parser.add_argument("--apply", action="store_true", help="落后就全量校验并原子更新")

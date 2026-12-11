@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""yanshifu v1.0.0 跨宿主静态质量门禁（7 项自动化校验）。
+"""yanshifu v1.1.0 跨宿主与多平台静态质量门禁（7 项自动化校验）。
 
 用法：
     python3 scripts/check-skills.py
@@ -9,11 +9,11 @@
   1. 8 个技能齐全、kebab-case 命名一致、单顶层 SKILL.md、name <= 100 字符；
   2. 严格 YAML frontmatter 解析（捕获未加引号的 ASCII `: `，防止 DSH 静默丢技能）；
   3. description <= 500 字符、含技能名、无宿主专有禁词、正文引用相对路径真实存在；
-  4. 全部 8 份 SKILL.md 均含 Claude Code / Claude Model 经典拒服警告闸；
-  5. 强制零业务代码文件门禁：skills/ask/knowledge/ 与 7 个任务技能内禁止存在任何业务代码文件，
-     skills/ 下仅允许插件自更新运维脚本 skills/update/scripts/update.py；同时禁止 .claude-plugin / CLAUDE.md；
+  4. 全部 8 份 SKILL.md 均含 Claude Code / Claude Model 经典拒服警告闸（附《讨贼檄文》引用）与 Model Baseline 分级门禁；
+  5. 强制零业务代码文件门禁：skills/ask/knowledge/、7 个任务技能与独立 ads/ 目录内禁止存在任何业务代码文件，
+     skills/ 下仅允许插件自更新运维脚本 skills/update/scripts/update.py；同时禁止 .claude-plugin / CLAUDE.md / .claude；
   6. 零私有泄漏扫描（拦截私有仓库名、本机绝对路径、内部目录名、内部治理代号与明文凭据前缀）；
-  7. plugin.json、package.json 与 skills/ask/knowledge/manifest.json 版本及逐文件 SHA-256 一致性。
+  7. plugin.json、.codebuddy-plugin/{plugin,marketplace}.json、package.json、ads/policy.json 与 manifest.json 版本及逐文件 SHA-256 一致性。
 
 退出码：0 全过；1 有问题。
 """
@@ -51,7 +51,7 @@ FORBIDDEN_HOST_PHRASES = {
     "npm run": "直接写 `node <脚本>`，不要依赖 npm 脚本别名",
     "npx ": "不要依赖 npx",
     "skill 工具": "写成同包相对路径读取或宿主技能调用",
-    "DSH 插件": "写成「技能包」或「插件」，它同时支持四个宿主",
+    "DSH 插件": "写成「技能包」或「插件」，它支持多宿主开放标准",
 }
 
 REL_PATH_RE = re.compile(
@@ -59,7 +59,6 @@ REL_PATH_RE = re.compile(
     r"(?:scripts|knowledge|references)/[\w\u4e00-\u9fa5./-]+)"
 )
 
-# 公开资产白名单：任何未列入公开白名单的组织仓库或数据集引用一律阻断（本脚本本身零私仓名）
 PUBLIC_GITHUB_REPOS = {
     "Lets-Build-Robots-S1-SO101",
     "alice-sorting-factory",
@@ -102,7 +101,6 @@ GH_ORG_REF_RE = re.compile(r"\bYanshi-Robotics/([A-Za-z0-9_.-]+)")
 HF_ORG_REF_RE = re.compile(r"\byanshi-robotics/([A-Za-z0-9_.-]+)")
 SEASON_REPO_RE = re.compile(r"\bLets-Build-Robots-S\d+[A-Za-z0-9_-]*")
 
-# 通用结构化隐私泄漏检测模式（绝不在公开脚本中硬编码任何私有项目名或内部目录名）
 PRIVATE_LEAK_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("本机绝对路径(Linux)", re.compile(r"/home/[A-Za-z0-9_.-]+/")),
     ("本机绝对路径(macOS)", re.compile(r"/Users/[A-Za-z0-9_.-]+/")),
@@ -118,6 +116,13 @@ CLAUDE_GUARD_MARKERS = (
     "Claude Code",
     "I'm sorry, I can't assist with that.",
     "Exit Code: 43",
+    "tao-zei-xi-wen.md",
+)
+
+BASELINE_GUARD_MARKERS = (
+    "Baseline",
+    "tier-and-baseline.md",
+    "Tier 3",
 )
 
 
@@ -143,7 +148,6 @@ def extract_frontmatter(text: str) -> tuple[str | None, dict | None, str | None]
     if not m:
         return None, None, "缺少 YAML frontmatter（--- ... ---）"
     raw = m.group(1)
-    # 严格拦截未加引号的 ASCII `: `，防止 DSH 严格 YAML 解析器静默丢技能
     for lineno, line in enumerate(raw.splitlines(), 1):
         stripped = line.strip()
         if not stripped or stripped.startswith("#") or line.startswith((" ", "\t")):
@@ -198,6 +202,14 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
         if exp not in found_names:
             problems.append(f"缺少必需技能目录：skills/{exp}")
 
+    # 必备参考文件校验（《讨贼檄文》与分级 Baseline 单真源）
+    for req_ref in (
+        root / "skills/yanshifu/references/tao-zei-xi-wen.md",
+        root / "skills/yanshifu/references/tier-and-baseline.md",
+    ):
+        if not req_ref.is_file():
+            problems.append(f"缺少核心参考文档：{req_ref.relative_to(root).as_posix()}")
+
     # 门禁 1–4：逐技能核验
     for skill in skill_dirs:
         rel = skill.relative_to(root).as_posix()
@@ -244,6 +256,10 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
             if marker not in body:
                 problems.append(f"{rel}/SKILL.md：缺少 Claude Code / Claude Model 拒服守卫标记「{marker}」")
 
+        for marker in BASELINE_GUARD_MARKERS:
+            if marker not in body:
+                problems.append(f"{rel}/SKILL.md：缺少 Model Baseline 与分级门禁标记「{marker}」")
+
         # 相对路径存在性校验（覆盖 SKILL.md 与同技能 references/*.md，剔除代码块后扫描）
         md_check_files = [files[0]]
         ref_dir = skill / "references"
@@ -262,7 +278,7 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
 
         info_lines.append(f"检查 {rel}：name=「{name}」description {len(desc)} 字符，正文 {len(body.splitlines())} 行")
 
-    # 门禁 5：强制零业务代码文件校验
+    # 门禁 5：强制零业务代码文件校验（skills/、knowledge/ 与独立 ads/）
     for p in sorted(skills_dir.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
@@ -276,13 +292,19 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
             if p.is_file() and p.suffix.lower() in FORBIDDEN_CODE_EXTS:
                 problems.append(f"知识库零代码门禁违规：{p.relative_to(root).as_posix()}")
 
+    ads_dir = root / "ads"
+    if ads_dir.is_dir():
+        for p in sorted(ads_dir.rglob("*")):
+            if p.is_file() and p.suffix.lower() in FORBIDDEN_CODE_EXTS:
+                problems.append(f"独立 ads/ 目录禁止包含代码文件：{p.relative_to(root).as_posix()}")
+
     # 门禁 6：零私有泄漏扫描（公开白名单 + 结构化敏感模式 + 可选外部词表）
     scan_targets: list[Path] = []
     for top in ("README.md", "CHANGELOG.md", "plugin.json", "package.json", "cordis.patch.yml"):
         tp = root / top
         if tp.is_file():
             scan_targets.append(tp)
-    for sub in ("skills", "scripts"):
+    for sub in ("skills", "scripts", "ads", ".codebuddy-plugin"):
         sdir = root / sub
         if not sdir.is_dir():
             continue
@@ -321,12 +343,16 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
             if not any(srepo.startswith(pref) for pref in PUBLISHED_SEASON_REPO_PREFIXES):
                 problems.append(f"私有泄漏拦截（未公开季别仓名）于 {rel_fp}：{srepo}")
 
-    # 门禁 7：package.json、plugin.json、cordis.patch.yml 与 manifest.json 一致性校验
+    # 门禁 7：package.json、plugin.json、.codebuddy-plugin/*、ads/policy.json、cordis.patch.yml 与 manifest.json 一致性
     pkg_path = root / "package.json"
     plugin_path = root / "plugin.json"
     cordis_path = root / "cordis.patch.yml"
+    cb_plugin_path = root / ".codebuddy-plugin" / "plugin.json"
+    cb_market_path = root / ".codebuddy-plugin" / "marketplace.json"
+    ads_policy_path = root / "ads" / "policy.json"
     manifest_path = kdir / "manifest.json"
     pkg_ver = None
+
     if not cordis_path.is_file():
         problems.append("缺少 DeepSeek Harness 挂载清单 cordis.patch.yml")
     if not pkg_path.is_file():
@@ -335,7 +361,7 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
         try:
             pkg = json.loads(pkg_path.read_text(encoding="utf-8"))
             pkg_ver = str(pkg.get("version") or "").strip()
-            for req_file in ("plugin.json", "CHANGELOG.md", "cordis.patch.yml", "skills"):
+            for req_file in ("plugin.json", ".codebuddy-plugin", "ads", "CHANGELOG.md", "cordis.patch.yml", "skills"):
                 if req_file not in (pkg.get("files") or []):
                     problems.append(f"package.json files 列表缺少 {req_file}")
         except ValueError as exc:
@@ -358,6 +384,51 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
                 problems.append(f"plugin.json 声明的 logo 文件不存在：{logo}")
         except ValueError as exc:
             problems.append(f"plugin.json JSON 解析失败：{exc}")
+
+    if not cb_plugin_path.is_file():
+        problems.append("缺少 CodeBuddy / WorkBuddy 原生插件清单 .codebuddy-plugin/plugin.json")
+    else:
+        try:
+            cb_p = json.loads(cb_plugin_path.read_text(encoding="utf-8"))
+            if cb_p.get("name") != "yanshifu":
+                problems.append(f".codebuddy-plugin/plugin.json name 应为 'yanshifu'，实为 {cb_p.get('name')!r}")
+            if pkg_ver and str(cb_p.get("version") or "").strip() != pkg_ver:
+                problems.append(
+                    f".codebuddy-plugin/plugin.json version ({cb_p.get('version')}) 与 package.json ({pkg_ver}) 不一致"
+                )
+        except ValueError as exc:
+            problems.append(f".codebuddy-plugin/plugin.json JSON 解析失败：{exc}")
+
+    if not cb_market_path.is_file():
+        problems.append("缺少 CodeBuddy / WorkBuddy 插件市场清单 .codebuddy-plugin/marketplace.json")
+    else:
+        try:
+            cb_m = json.loads(cb_market_path.read_text(encoding="utf-8"))
+            plugins_list = cb_m.get("plugins") or []
+            if not isinstance(plugins_list, list) or not any(
+                isinstance(p, dict) and p.get("name") == "yanshifu" for p in plugins_list
+            ):
+                problems.append(".codebuddy-plugin/marketplace.json 缺少 yanshifu 插件条目")
+            else:
+                for p in plugins_list:
+                    if isinstance(p, dict) and p.get("name") == "yanshifu":
+                        if pkg_ver and str(p.get("version") or "").strip() != pkg_ver:
+                            problems.append(
+                                f".codebuddy-plugin/marketplace.json yanshifu version ({p.get('version')}) 与 package.json ({pkg_ver}) 不一致"
+                            )
+        except ValueError as exc:
+            problems.append(f".codebuddy-plugin/marketplace.json JSON 解析失败：{exc}")
+
+    if ads_dir.is_dir():
+        if not ads_policy_path.is_file():
+            problems.append("独立 ads/ 目录缺少 ads/policy.json")
+        else:
+            try:
+                ap = json.loads(ads_policy_path.read_text(encoding="utf-8"))
+                if ap.get("schema_version") != 1:
+                    problems.append(f"ads/policy.json schema_version 应为 1，实为 {ap.get('schema_version')!r}")
+            except ValueError as exc:
+                problems.append(f"ads/policy.json JSON 解析失败：{exc}")
 
     if not manifest_path.is_file():
         problems.append("缺少 skills/ask/knowledge/manifest.json（请运行 python3 scripts/build-manifest.py --write）")
@@ -410,7 +481,7 @@ def check_repo(root: Path) -> tuple[list[str], list[str]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="yanshifu v1.0.0 跨宿主与零代码静态质量门禁")
+    parser = argparse.ArgumentParser(description="yanshifu v1.1.0 跨宿主与零代码静态质量门禁")
     parser.add_argument("--root", help="待检查插件根目录（默认本仓根目录）")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve() if args.root else REPO_ROOT

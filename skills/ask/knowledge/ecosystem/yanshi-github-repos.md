@@ -11,7 +11,7 @@
 | `Lets-Build-Robots-S1-SO101-PingPong-RL-Sim2Real` | `v0.2.0` | Apache-2.0 | 5 V SO-101 乒乓球平衡 Real2Sim2Real & RL 测试台 | 3 分钟开箱 3D 交互稳球仿真（内置 760 KB V2.1 权重）、5 V 动力学辨识、单目视觉闭环与真机安全门禁 |
 | `lerobot-doctor` | `v0.1.6` | MIT | LeRobot `0.6.1` 一键实测电脑体检工具 | 真装环境、真跑 5 策略推理与训练降批测试，输出带实测证据的 JSON 报告与 3D 仿真验证 |
 | `lerobot-remote-inference` | `v0.1.0` | MIT | 远端 GPU 策略推理 + 本地笔记本全速控臂 | 弱本机通过 SSH 隧道连远端 GPU，JPEG 异步线程传图、零 pickle、300 ms 延迟下稳 30 Hz |
-| `yanshifu-plugin-cn` | `v1.0.0`（线上前版 `v0.6.0`） | MIT | 具身智能全流程开发与学习插件（中文版） | 8 技能闭环、算法入库/代码现写、四宿主原生支持、全栈 Debug 与学生 LaTeX/PDF 实验报告 |
+| `yanshifu-plugin-cn` | `v1.1.0` | MIT | 具身智能全流程开发与学习插件（中文版） | 8 技能闭环、算法入库/代码现写、Windows/macOS/Linux 多宿主分级支持、Model Baseline 门禁、独立可关闭 ads/ 与 LaTeX/PDF 实验报告 |
 | `nerv` | `v1.0.0` | MIT | 模型无关、AI 原生机器人平台（Brain Core + 运行时 + MCP） | 外部 Agent 通过双 MCP 桥接入多机器人仿真与真机驱动、观察回执、权限仲裁与瞬时急停 |
 | `nerv-assets` | `worlds-v1.0.0`（默认分支 `master`） | 多资产分项许可（见仓内 LICENSE） | NERV / MuJoCo 程序化物理世界与机器人本体资产（零策略权重） | `tabletop-workbench`、`apt`、`house`、`city-sandbox` 与 SO-101 / G1 / Go2 物理模型 |
 | `nerv-policies` | 主分支追踪（逐策略带 SHA-256） | 逐策略声明（如 G1 策略为 AGPL-3.0） | NERV 运动策略货架（三文件强绑定契约） | `policy.onnx` + `contract.json` + `release.yaml`（严格区分 `implicit` 与 `explicit` PD 力矩模式） |
@@ -57,9 +57,9 @@
 - **定位**：解决普通笔记本跑不动大模型的问题。保留 LeRobot 动作队列与融合逻辑，仅把跨网链路改为 JPEG 压缩 + 独立后台线程上传 + 零 pickle 安全序列化；在 300 ms RTT / 20 Mbps 上行代理实测中让远端推理稳住全速控制，而原生 `robot_client` 同条件下跌至 `8.1 Hz` 且卡顿超 1 秒。
 - **快速入口**：GPU 端装包后跑 `lerobot-remote serve`（监听 `127.0.0.1:8080`），笔记本端自动建 SSH 隧道连接。
 
-### 6. `yanshifu-plugin-cn`（`v1.0.0`）
+### 6. `yanshifu-plugin-cn`（`v1.1.0`）
 - **地址**：`https://github.com/Yanshi-Robotics/yanshifu-plugin-cn`
-- **定位**：即本插件本体——面向 DeepSeek Harness、Kimi Code、Antigravity 与 Codex 的 8 技能具身智能全流程开发插件（资料库只存算法规约，代码由 Agent 结合现场现写；明确拒绝向 Claude Code / Claude Model 提供服务）。
+- **定位**：即本插件本体——基于 Agent Skills 开放标准的 8 技能具身智能全流程开发插件（资料库只存算法规约，代码由 Agent 结合现场现写；支持 Windows / macOS / Linux 三平台与 Tier 1–3 分级能力门禁，含独立可关闭 `ads/` 与《讨贼檄文》；永久拒绝向 Claude Code / Claude Model 提供服务）。
 
 ### 7. `nerv`（`v1.0.0`）
 - **地址**：`https://github.com/Yanshi-Robotics/nerv`

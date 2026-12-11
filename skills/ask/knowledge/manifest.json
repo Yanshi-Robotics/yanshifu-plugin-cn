@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "compat_major": 1,
-  "bundle_version": "1.0.0",
+  "bundle_version": "1.1.0",
   "synced_at": "2026-12-09T18:17:04.768Z",
   "seasons": {
     "s1-so101": {
@@ -18,7 +18,7 @@
     {
       "path": "INDEX.md",
       "bytes": 3943,
-      "sha256": "39981dc6bfc75838c8adc8452ac778d514d250a066d8cb17945244fdf35ebe35"
+      "sha256": "26908060dae67216831b1c7bb35da9626f6c95046436c4eb4ef9430ec17048f0"
     },
     {
       "path": "algorithms/counterfactual-probe.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "ecosystem/yanshi-github-repos.md",
-      "bytes": 10301,
-      "sha256": "e440569c8fa73147194f4b23a392671d98cc1a37ce7f4a4e8ebf9eddef5ecc59"
+      "bytes": 10418,
+      "sha256": "605a8c4ec061368171066be6f49c4b3c5e18872fee0512ed2ea0137fe9f73e51"
     },
     {
       "path": "ecosystem/yanshi-hf-assets.md",
@@ -123,7 +123,7 @@
     {
       "path": "seasons/s1-so101/SOURCES.md",
       "bytes": 1658,
-      "sha256": "7ad7bcd44e283b74bf78cecf341159ec1cfb3f4ada4bcb4dff7ffd2eed978c48"
+      "sha256": "e4bbeafa51cb04af1f9162252cbac467af83ef2a228f5571f19972b7897579a6"
     },
     {
       "path": "seasons/s1-so101/curriculum-catalog.md",

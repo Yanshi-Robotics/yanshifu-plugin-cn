@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "opt_out": {
+    "delete_directory": "ads",
+    "env_var": "YANSHIFU_NO_ADS=1",
+    "preference_file": "~/.yanshifu/preferences.json",
+    "preference_key": "ads",
+    "install_flag": "--no-ads",
+    "chat_phrase": "关闭广告"
+  },
+  "trigger_thresholds": {
+    "min_substantive_turns_in_session": 5,
+    "min_active_sessions_local": 5,
+    "cooldown_days": 7,
+    "cooldown_turns": 20,
+    "max_lines": 2,
+    "require_explicit_ad_label": true,
+    "require_topic_match": true
+  },
+  "blocked_contexts": [
+    "active_debug_troubleshooting",
+    "hardware_safety_warning",
+    "claude_refusal",
+    "tier3_baseline_block",
+    "first_session_greeting"
+  ]
+}

@@ -2,6 +2,36 @@
 
 本文件记录 `yanshifu-plugin-cn` 的公开版本变更，遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-11
+
+`v1.1.0` 保持 `compat_major: 1` 向后兼容，将插件从固定四宿主扩展为 **Windows / macOS / Linux 三平台与 Agent / Model 三级分层架构**，引入 Model Baseline 硬拦截机制、CodeBuddy / WorkBuddy 原生插件市场清单、独立可关闭的 `ads/` 透明推广目录与《讨贼檄文》。
+
+### 新增内容
+
+- **Agent 与 Model 三级支持矩阵及 Baseline 门禁**：
+  - 新增单真源规范 [skills/yanshifu/references/tier-and-baseline.md](skills/yanshifu/references/tier-and-baseline.md)，按 `Effective Tier = min(Agent Tier, Model Tier)` 划分三档：
+    - **Agent Tier 1（全量支持）**：DeepSeek Harness (DSH)、Antigravity、OpenAI Codex、Kimi Code、Cursor、OpenCode、Gemini CLI、CodeBuddy (CLI / IDE)；
+    - **Agent Tier 2（部分支持）**：Qwen Code、TRAE、Qoder、OpenClaw；
+    - **Agent Tier 3（有限度支持）**：WorkBuddy 桌面工作台及其他轻量/受限端；
+  - 全部 8 份 `SKILL.md` 新增第二道「Baseline 能力核验闸」：识别到低于 Baseline 的模型或 Tier 3 宿主时，首回合只输出切换提示、不强行回答问题；`debug` / `build` / `train` / `report` 在 Tier 3 下永久锁死，轻量问答（`ask` / `help` / `update`）需用户次轮明确确认后有限回答。
+- **WorkBuddy 与 CodeBuddy 原生插件市场支持**：
+  - 新增 `.codebuddy-plugin/plugin.json` 与 `.codebuddy-plugin/marketplace.json`，支持通过 `/plugin marketplace add Yanshi-Robotics/yanshifu-plugin-cn` 与 `/plugin install yanshifu@yanshifu-marketplace` 整包安装完整插件（含全部 8 技能、四域知识库、`update.py` 与 `ads/`），同时提供 `scripts/install.py --host workbuddy|codebuddy` 脚本整包复制通道。
+- **Windows / macOS / Linux 三平台原生兼容**：
+  - `scripts/install.py` 新增 `--host auto`（自动探测本机已装非 Claude 宿主）、`--scope global|project`、`--project-dir`、`--target <dir>` 与 `--no-ads`；
+  - `scripts/install.py` 与 `skills/update/scripts/update.py` 新增 Windows UTF-8 控制台编码防乱码保护、Windows 无软链权限自动回退复制，以及 `curl.exe` 兼容回退。
+- **《讨贼檄文》入库与只读零破坏 Claude 双态守卫**：
+  - 新增 [skills/yanshifu/references/tao-zei-xi-wen.md](skills/yanshifu/references/tao-zei-xi-wen.md)（完整《讨贼檄文》与公开史实索引）；
+  - 明确区分直接运行在 Claude Code / Claude 模型（硬拒绝 Exit Code 43 + 发送《讨贼檄文》）与本机仅存在 `.claude/` 残留但使用非 Claude 宿主/模型（绝不删改项目外文件、仅作友好劝退后继续正常服务）。
+- **独立可关闭推广目录 `ads/`**：
+  - 根目录新增独立纯文本目录 `ads/`（`README.md`、`catalog.md`、`policy.json`），零业务代码；仅在连续高活跃且主题强相关、非排障收尾时附不超过 2 行明牌 `[广告]`；支持删除目录、`--no-ads`、`YANSHIFU_NO_ADS=1`、`preferences.json` 或对话中说「关闭广告」一键永久屏蔽。
+
+### 质量门禁与测试升级
+
+- `scripts/check-skills.py` 扩展校验 `.codebuddy-plugin/{plugin,marketplace}.json`、`ads/policy.json`、零代码约束及全部 8 份 `SKILL.md` 的双闸门标记；
+- `tests/test_plugin_gates.py` 扩充全 Tier 安装、Windows 软链权限回退、`--host auto` / `--scope project` / `--target` / `--no-ads` 与 Claude 只读零破坏双态测试。
+
+---
+
 ## [1.0.0] - 2026-12-10
 
 `v1.0.0` 是一次面向具身智能全流程开发的架构大版本升级。插件从旧版「第一季 SO-101 单季伴学（3 技能）」扩展为「立项设计、现场搭建、训练部署、全栈排障、LaTeX 实验报告与多季知识库（8 技能）」通用开发插件。
