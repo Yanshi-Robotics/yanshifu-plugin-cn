@@ -2,6 +2,21 @@
 
 本文件记录 `yanshifu-plugin-cn` 的公开版本变更，遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.1.2] - 2026-12-14
+
+`v1.1.2` 为第一季 **EP20** 同步小版本（零技能文件漂移，老用户直接运行 `/yanshifu update` 即可增量同步知识库，无需重装）。
+
+### 知识库同步（第一季同步至 EP20 + VLA 训练调参与默认参数速配）
+
+- **新增 `EP20 · VLA模型训练` 完整指南**：同步 `seasons/s1-so101/so101-guide.md` 与行号索引，收录 SmolVLA、π₀.₅ 与 GR00T N1.7 的三步微调闭环：GPU 显存选卡与 CPU 四项前置核对、50 步冒烟四条过关标准、本机 Linux CUDA 环境与准备/训练/断点恢复命令，以及 4 份开源 Colab 模板（含三模型过夜串行总控与可选 `colab-mcp` 协同）。
+- **全面补齐 VLA 调参联动、默认参数推荐与避坑规约**：同步更新通用策略库 `general/policy-selection.md`、训练配置与日志审计规约 `algorithms/run-and-log-analysis.md` 与第一季速查 `seasons/s1-so101/vla-and-rl-guide.md`：
+  - 收录三款 VLA 跨显存 **6 档默认参数速配表**（SmolVLA 16 GB `32×40k / 1.0e-4` 与 80 GB `128×25k / 1.4e-4`、π₀.₅ 24–48 GB 专家估算 `8×60k / 16×30k` 与 80 GB 全参 `32×30k / 2.5e-5` 冻 3 闲置词表头省 `19.6 GiB`、GR00T N1.7 24–40 GB 估算与 80 GB `64×25k / 1.4e-4`）；
+  - 沉淀改 `--batch_size` 时的**四项联动规则**（LeRobot `0.6.1` 无梯度累积、按总样本步反比调 `--steps`、按 `sqrt(新批量/旧批量)` 缩放学习率且写 `--policy.optimizer_lr` 避顶层 `--optimizer.lr` 静默覆盖、锁 `scheduler_decay_steps == steps`、`--save_freq` 等距留 8–10 档）；
+  - 补充 FP32 主权重 + BF16 混精（SmolVLA 切回 FP32 首步误差直降 `56.6%`）、`--dataset.return_uint8=true`（SmolVLA 解码耗时占比 `57.3% → 3.5%`）、在线 5 项光度增强 + `affine.weight=0.0`、π₀.₅ 四处避坑与 OpenPI 5 项防照搬差异，以及 `--resume=true` 与 GitHub/Colab/HF/Google Drive 四方长训防爆盘与 `runtime.unassign()` 自动停计费规范。
+- **同步季别元数据与生态清单**：更新 `seasons/s1-so101/SEASON.json`（`latest_episode: "20"`）、`curriculum-catalog.md`（模块 04 变为 EP17–EP20 已更新 + 8 项预习）、`ecosystem/yanshi-github-repos.md`（登记 `VLA/training/` 核心准备与安全训练入口），并刷新顶层 `INDEX.md` 与 `manifest.json` 全部知识文件 SHA-256。
+
+---
+
 ## [1.1.1] - 2026-12-11
 
 `v1.1.1` 为第一季 **EP19** 同步小版本（后续每期剧集更新统一采用 Patch 小版本 `1.1.x` 递增，老用户直接运行 `/yanshifu update` 即可增量同步知识库）。

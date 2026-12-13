@@ -1,8 +1,8 @@
 # 第一季 SO-101 · VLA 零食分拣 V2、分拣工厂与乒乓球 RL 速查
 
-本文件同步第一季模块 4（已播 EP17–EP19 + 预习资料）与模块 5 公开测试台的最新验证口径，涵盖 **120 条 V2 数据集清洗整理与三款 VLA 离线横评**、**`alice-sorting-factory v2.0.2`** 以及 **`PingPong-RL-Sim2Real v0.2.0`**。所有指标严格区分离线评估与物理真机测试。
+本文件同步第一季模块 4（已播 EP17–EP20 + 预习资料）与模块 5 公开测试台的最新验证口径，涵盖 **120 条 V2 数据集清洗整理、EP20 三模型训练调参配方与离线横评**、**`alice-sorting-factory v2.0.2`** 以及 **`PingPong-RL-Sim2Real v0.2.0`**。所有指标严格区分离线评估与物理真机测试。
 
-## 一、EP17–EP19 与 V2 零食分拣（120 条数据 · 清洗整理 · 三模型对照）
+## 一、EP17–EP20 与 V2 零食分拣（120 条数据 · 清洗整理 · 训练调参 · 三模型对照）
 
 ### 1. 基线与三条锁死英文指令
 - **基线锁定**：`LeRobot 0.6.1` + `Python 3.12` + `LeRobotDataset v3.0` + SO-101 `7629d2a`。
@@ -23,7 +23,21 @@
   1. **核对英文指令与整条切分**：早期中文标签用 `relabel_dual_tasks.py --mode en_explicit` 无损派生英文副本；用 `handover_v3.py`（`declare-settings` → `select --dev-start 32` → `plan` → `verify`）按整条回合切分 `sort_train`（`96` 条 / `28,434` 帧）与 `sort_dev`（`24` 条 / `7,464` 帧），严禁按帧随机打散防 30 FPS 相邻帧泄漏；
   2. **为 π₀.₅ 重算真全局分位数**：LeRobot `0.6.1` 按条平均分位会把 `shoulder_pan` 真实行程 `[-53.2°, +30.9°]` 挤成 `[-19.8°, +8.4°]`，造成 `36.39%` 状态帧和 `34.81%` 动作帧越界，在真实样本 `ep=5 frame=152` 上直接溢出成 `-1`。跑 `recompute_global_quantiles.py` 单独派生 `datasets/vla/snack_sorting_pi05/sort_train` 后，越界率降回正常的 `2.001%`，跨训验 `35,898` 帧零 `-1` OOD（详见 `so101-guide.md` EP19）。
 
-### 3. V2 三模型离线对照（24 条独立 `dev`，192 主帧 + 24 `f0` + 18 搬运探针帧）
+### 3. EP20 三模型训练调参、默认参数速配与云端长程断点恢复
+- **第一步环境准备与 50 步冒烟**：优先单张大显存卡（禁拼小卡，3B 模型避开无原生 BF16 的 Colab T4）；96 条三品（32/33/31）必须混采联合微调防遗忘；开卡前 CPU 核对四项（数据目录与 `total_tasks=3`、HF 门控与写权限 `HF_TOKEN`、磁盘 `>= 120 GB` 与 HF 免费私有库 `100 GB` 上限曾实测撞到 `98.6 GB`、四类文件分目录存放）；每次换卡或改批量必先跑 50 步冒烟（显存 `<=90%`、读盘不卡、Loss 下降、第 50 步完整存盘）。
+- **第二步冻结、四联动超参与默认参数速配**：
+  - 冻结取舍：只训动作专家（样本 `<150` 保预训练视觉与听指令；SmolVLA 16 GB 实测 `8.06 GiB`）；80 GB 全参精度最高（π₀.₅ 冻 3 闲置词表头省 `19.6 GiB`）；24–48 GB 训 π₀.₅ 优先 `--policy.train_expert_only=true`，避 LeRobot `0.6.1` 默认 LoRA 漏层掉点。
+  - 改批量四联动（LeRobot `0.6.1` 无梯度累积，按 `batch_size × steps` 总样本步核算）：① `--steps` 按反比调；② 学习率按 `sqrt(新批量/旧批量)` 缩放且手动改写 `--policy.optimizer_lr`（防顶层 `--optimizer.lr` 被预设覆盖）；③ 余弦退火锁等总步数 `--policy.scheduler_decay_steps == steps`（GR00T 为 `--policy.max_steps == steps`）；④ `--save_freq` 等距留 8–10 档交 EP21 选优。
+  - 两大实测开关：坚持 FP32 主权重 + BF16 混精防纯 BF16 抹零（早期 18 条 dev 上 SmolVLA 切回 FP32 首步误差 `2.41° → 1.05°` 直降 `56.6%`，含冻结 BF16 模块禁开 `--use_amp=true`）；开 `--dataset.return_uint8=true` 将 SmolVLA 解码占比 `57.3% → 3.5%`（π₀.₅ `99.7%` 在 GPU 计算）。
+  - 6 档默认参数速配（标「估算」须先过 50 步冒烟）：
+    - **SmolVLA**：16 GB 专家 `32 × 40k / 1.0e-4`（实测 `8.06 GiB`，FP32 专家）；80 GB 专家 `128 × 25k / 1.4e-4`（实测 `40.41 GiB`，留 10 档）；
+    - **π₀.₅**（必读全局分位派生集）：24–48 GB 专家估算 `8 × 60k (1.25e-5)` 或 `16 × 30k (1.8e-5)`；80 GB 全参 `32 × 30k / 2.5e-5`（实测 `53.78 GiB`，冻 3 闲置词表头省 `19.6 GiB`）；
+    - **GR00T N1.7**（原生集）：24–40 GB 扩散头估算 `8 × 48k (5.0e-5)` 或 `32 × 25k (1.0e-4)`；80 GB 扩散头 `64 × 25k / 1.4e-4`（实测 `42.10 GiB`，SDPA + 滚删旧档）。
+  - π₀.₅ 专项 4 坑与 OpenPI 5 项差异：必用 `--policy.type=pi05` + `--policy.pretrained_path=lerobot/pi05_base`（禁 `--policy.path`）、`use_relative_actions=false`、冒烟排障关 `compile_model`；详见 `../../general/policy-selection.md` 第六节。
+  - 在线光度增强：仅开 5 项光度增强 + `affine.weight=0.0`（完整 5 键 JSON，通过 `VLA/training/prepare_smolvla.py` 或 `prepare_policy.py` 生成，防 CLI 单键清空其余 5 项）。
+- **第三步长程训练与云端四方协同**：本机 Linux 入口为 `VLA/training/run_smolvla_v2_train.py`、`run_pi05_v2_train.py` 与 `lerobot-train`；中断后原地带 `--resume=true` 恢复全状态；云端推荐仓内 `notebooks/` 4 份模板（`vla_sorting_v2_serial_colab.ipynb` 三模型串行总控及三份单模型模板，可选配 `colab-mcp` 复用订阅算力），Colab 过夜收进单格 + `--save_checkpoint_to_hub=true`，3B 检查点单档 `35–45 GB` 传完 HF 再滚删本地旧档（本地留 `<= 2` 档，轻量状态机记 Google Drive），完训或异常自动 `runtime.unassign()` 停计费。
+
+### 4. V2 三模型离线对照（24 条独立 `dev`，192 主帧 + 24 `f0` + 18 搬运探针帧）
 
 | 维度 | SmolVLA V2（主力默认） | π₀.₅ V2 Full-FT（2.83B） | GR00T N1.7 V2（3B） |
 |---|---|---|---|
@@ -36,7 +50,7 @@
 | 离线三关总评（`all_gates`） | **唯一全过（PASS）** | 语言幅值门未过 | 单轴 Do-Nothing 未过 |
 | 物理真机状态 | 已在分拣工厂完成 4/4 闭环烟雾分拣（`27.1–28.3 Hz`）；45 回合三模型正式对照待实测 | 待物理真机对比实测 | 待物理真机对比实测 |
 
-### 4. 训练与部署必备防呆
+### 5. 训练与部署必备防呆
 - **在线增强**：保留 5 项光度增强 + 显式 `affine.weight=0.0`（通过完整 JSON 传入，切勿 CLI 传单键 `tfs` 被 `draccus` 清空其余 5 项）。
 - **样本步守恒**：`batch_size × steps` 守恒，锁定 `scheduler_decay_steps == steps`（GR00T 对齐 `policy.max_steps == steps`、`use_flash_attention=false`、`use_relative_actions=false`）。
 - **跨机防呆与安全撤退**：拉回权重先清 `config.json` / `policy_preprocessor.json` 残余绝对路径、核对 `--rename_map`、强制 `--display_data=false`、绝不半空调用 `SOFollower.disconnect()`，使用 `VLA/rollout/` 单句柄 System 0 零掉力矩撤退。

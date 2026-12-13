@@ -16,7 +16,7 @@
 
 # 偃师傅的 SO-101 落地指南
 
-视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、物料准备与采购 BOM、电脑配置与体检、正片操作指南（更新至 EP19）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训，每一个 EP 后都会同步更新。
+视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、物料准备与采购 BOM、电脑配置与体检、正片操作指南（更新至 EP20）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训，每一个 EP 后都会同步更新。
 
 ## 一、重要基线与链接
 
@@ -3463,6 +3463,228 @@ lerobot-edit-dataset --repo_id=local/sort_mahua --root=datasets/vla/snack_sortin
 - **量好的尺子会跟着模型上真机**：训练完成后，这 6 轴的 `[q01, q99]` 尺子会原样存进模型权重目录（`preprocessor` 的 normalizer 权重负责把真机读数压成 0 到 255，`postprocessor` 的 unnormalizer 权重负责把预测动作反算回真实度数）。这也解释了为什么 1.3 采数时一定要把绿垫四个边角和大角度采全：数据没去过的角落尺子量不到，真机伸过去就容易越界跑偏。
 
 带着原生目录 `sort_train` / `sort_dev` 与 π₀.₅ 专用目录 `snack_sorting_pi05/sort_train`，就可以直接进入 EP20 开始 VLA 模型训练。
+
+### EP20 · VLA模型训练
+
+<!-- EP20 操作与命令依据：站仓 03-first-act/vla-model-training.zh.md（content_version 6）、src/lib/lerobot-platform-commands.ts、开源仓 Lets-Build-Robots-S1-SO101 的 VLA/training/{prepare_smolvla.py,prepare_policy.py,run_smolvla_v2_train.py,run_pi05_v2_train.py} 与 notebooks/ 四份 Colab 模板，2026-12-14。 -->
+
+**主要内容**
+
+这一集全程把机械臂断电，只在显卡或云端算力上微调三款 VLA 模型：SmolVLA、π₀.₅ 与 GR00T N1.7，共用 EP19 洗好的 96 条零食分拣训练集。操作按三大步推进：第一步先把显卡显存门槛和云端四项前置检查核对完，本机直训时顺手跑通 50 步冒烟；第二步敲定冻结范围、改批量时的四项超参数联动与 6 档硬件速配推荐，并配好训练期纯光度增强（彻底关掉空间仿射）；第三步跑通长程训练、断线后 `--resume=true` 原地恢复以及 GitHub、Colab、Hugging Face、Google Drive 四边协同接力。训完存下的多档检查点怎么在 24 条开发集上挑最优档，放到 EP21 第一步一并验收。
+
+**注意事项**
+
+- 选卡优先单张大显存卡，不要拿几张小卡拼，也不要选缺少原生 BF16 的老款 Colab T4 去训 3B 级模型。
+- 三种零食（96 条里分别为 32、33、31 条）必须混在同一个训练池里随机抽样一起更新，不要分批顺序微调，防止模型把先学会的零食忘光。
+- SmolVLA 和 GR00T 读原生 `datasets/vla/snack_sorting/sort_train`，π₀.₅ 只读 EP19 派生的真全局分位目录 `datasets/vla/snack_sorting_pi05/sort_train`。
+- 改了 `--batch_size` 后，步数、学习率、余弦退火长度和保存间隔四项必须一起调；LeRobot 0.6.1 开启预设时会静默盖掉顶层 `--optimizer.lr`，手动改学习率要写 `--policy.optimizer_lr`。
+- 光度增强是训练期在线设置，不改硬盘原视频；只留 5 项光度增强并设 `affine.weight=0.0`，通过完整 JSON 传入，不要在命令行传单键字典清空其余 5 项。
+- 3B 全参检查点单档带优化器约 35 到 45 GB，必须确认传完 Hugging Face 再滚删本地旧档，本机最多留 2 档，不要直接往挂载 Google Drive 里写几十 GB 权重。
+
+<figure class="vla-figure">
+〔配图：ep20-training-framework-overview.zh.svg〕
+<figcaption>图 1　EP20 VLA 模型训练三步总览：备好显卡与环境，定好冻结、超参与光度增强，稳跑长训与断点恢复。</figcaption>
+</figure>
+
+#### 第一步（1.1–1.2）：GPU 选择、云端核对与 50 步冒烟指南
+
+三款模型都采用视觉语言主干配流匹配或扩散动作头。开卡计费之前，先对照下面三款公开 V2 模型的实测显存和定位选好机器：
+
+| 模型与公开权重 | 显存门槛与实测 | 定位与特点 |
+|---|---|---|
+| [SmolVLA V2](https://huggingface.co/yanshi-robotics/so101-smolvla-snack-sorting-v2) | 16 GB 本机可训（实测 8.06 GiB）；80 GB 实测 40.41 GiB | 450M 轻量基线，入门起步和部署最省显存 |
+| [π₀.₅ V2](https://huggingface.co/yanshi-robotics/so101-pi05-snack-sorting-v2) | 24–48 GB 动作专家；80 GB 全参（实测 53.78 GiB） | 3B 高精度标杆，必须读 EP19 派生的独立全局分位目录 |
+| [GR00T N1.7 V2](https://huggingface.co/yanshi-robotics/so101-groot-snack-sorting-v2) | 24–40 GB 扩散头；80 GB 满载（实测 42.10 GiB） | 3B 跨本体基座，自带中心裁剪与双向扩散动作头 |
+
+租 Colab、AutoDL 或启动本机显卡前，先在 CPU 上把下面四件事逐条核完，免得白烧算力：
+
+- **数据目录别指错**：核对总任务数正好是 3，SmolVLA 与 GR00T 读 `sort_train`，π₀.₅ 读 `snack_sorting_pi05/sort_train`。
+- **门控仓库提前点同意**：在 Hugging Face 网页同意协议并准备带写权限的 `HF_TOKEN`。π₀.₅ 需同意 `google/paligemma-3b-pt-224`，GR00T 需同时同意 `nvidia/GR00T-N1.7-3B` 和 `nvidia/Cosmos-Reason2-2B`，少点一个第 0 步就会报 403。
+- **留够磁盘与私有库配额**：本机或云盘至少留出 120 GB 空余。Hugging Face 免费私有库总上限是 100 GB（我们跑 V2 三款模型时曾撞到 98.6 GB），公开模型尽量放公有库，或者按方案独立建库并及时清旧优化器档。
+- **四类文件分目录存放**：只读基座、清洗数据、带优化器状态的中间检查点和纯推理成品分开建目录，不混放。
+
+每次换显卡或改批量，正式拉长训前都要先跑 **50 步冒烟测试**，盯住四条过关标准：显存占用不超过 90%、视频读取不卡顿、训练损失正常下降、第 50 步能完整存盘。
+
+如果准备用第三步的 Colab 模板，环境安装和 50 步冒烟已经内置在模板里，可以直接跳去第二步。手头有 16 GB 以上 Linux CUDA 显卡想先在本机跑通 SmolVLA（macOS / Windows 可直接用 Colab 模板或连远端 Linux），在开源代码仓 `Lets-Build-Robots-S1-SO101` 根目录依次执行下面两段命令（已做过 EP18 环境的机器可跳过 `uv venv` 第一行）：
+
+**Linux CUDA 主机 · 环境准备、下载锁定基座与校验**
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements/linux-py312.txt
+source .venv/bin/activate
+python -m pip check
+hf download lerobot/smolvla_base --revision 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6 --local-dir "<MODEL_BASE_PATH>"
+hf download HuggingFaceTB/SmolVLM2-500M-Video-Instruct --revision 4cde9d208e19519c36917aa170fffc7e381aa0ad --local-dir "<MODEL_BACKBONE_PATH>"
+hf cache verify lerobot/smolvla_base --revision 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6 --local-dir "<MODEL_BASE_PATH>" --fail-on-missing-files
+hf cache verify HuggingFaceTB/SmolVLM2-500M-Video-Instruct --revision 4cde9d208e19519c36917aa170fffc7e381aa0ad --local-dir "<MODEL_BACKBONE_PATH>" --fail-on-missing-files
+```
+
+**Linux CUDA 主机 · 生成 50 步冒烟配置并运行短测**
+
+```bash
+python VLA/training/prepare_smolvla.py \
+  --base "<MODEL_BASE_PATH>" \
+  --local-processor-base "<MODEL_BASE_PATH>-ep18-local" \
+  --vlm "<MODEL_BACKBONE_PATH>" \
+  --repo-id "<MODEL_DATASET>" \
+  --root "<MODEL_EXPORT_DIR>/sort_train" \
+  --output-dir "<MODEL_OUTPUT_DIR>-smoke" \
+  --config "<MODEL_TRAIN_CONFIG>.smoke.json" \
+  --steps 50 --batch 32 \
+  --recording-config "<MODEL_RECORDING_CONFIG>"
+
+set -o pipefail
+mkdir -p "$(dirname -- "<MODEL_OUTPUT_DIR>")"
+python VLA/training/run_smolvla_v2_train.py \
+  --config_path="<MODEL_TRAIN_CONFIG>.smoke.json" \
+  --dataset.repo_id="<MODEL_DATASET>" \
+  --dataset.root="<MODEL_EXPORT_DIR>/sort_train" \
+  --policy.pretrained_path="<MODEL_BASE_PATH>-ep18-local" \
+  --output_dir="<MODEL_OUTPUT_DIR>-smoke" \
+  --batch_size=32 --dataset.image_transforms.enable=true \
+  --steps=50 --seed=42 --save_freq=50 \
+  --wandb.enable=false --resume=false \
+  2>&1 | tee -a "<MODEL_OUTPUT_DIR>-smoke.log"
+```
+
+自备 Linux 大卡准备 π₀.₅ 或 GR00T N1.7 基座时，在同一 `.venv` 里分别下载锁定版本即可（π₀.₅ 用 `lerobot/pi05_base` 修订 `22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0`，GR00T 用 `nvidia/GR00T-N1.7-3B` 修订 `373d34e2723d928870157d07dc216a19a624b5bb`）。
+
+#### 第二步（2.1–2.2）：冻结设置与超参数联动推荐指南
+
+决定微调时放开哪些层，主要看显存容量和示范条数：
+
+- **只训动作专家（冻结视觉与语言主干）**：锁死视觉编码器和语言模型，只更新右侧动作专家。最省显存（SmolVLA 16 GB 实测 8.06 GiB），样本不到 150 条时能完整保住预训练的视觉理解和听指令能力。
+- **全参数微调（80 GB 大卡）**：全部层一起更新，动作轨迹拟合精度最高，但显存翻倍，在 96 条小样本上容易出现画面压过文字指令。80 GB 跑 π₀.₅ 全参时，冻结 3 个闲置词表头可直接省下 **19.6 GiB** 显存。
+- **24 到 48 GB 显卡与 LoRA 取舍**：在 LeRobot 0.6.1 里，π₀.₅ 默认 LoRA 容易漏掉关键层导致掉点；24 到 48 GB 显卡训 π₀.₅ 优先开 `--policy.train_expert_only=true` 完整微调约 300M 动作专家，不要直接套默认 LoRA。
+
+衡量一次训练的真实训练量，不能单看 `--steps`，要看 **总样本步 = 批量 × 步数**（除以 V2 训练集 `28,434` 帧即等效轮数）。LeRobot 0.6.1 不支持梯度累积，单卡有效批量等于 `--batch_size`：比如 SmolVLA 在 16 GB 上用 `32 × 40k` 是 `128 万` 样本步（约 45 轮），换 80 GB 拉到 `128 × 25k` 是 `320 万` 样本步（约 112 轮）。只要改了 `--batch_size`，下面四项必须联动调整：
+
+- **步数 `--steps` 按反比调**：批量翻倍时同等预算下步数减半，保住总样本步不缩水也不暴涨。
+- **学习率按批量比平方根缩放**：新学习率 = 旧学习率 × `sqrt(新批量 / 旧批量)`。手动改学习率要写 `--policy.optimizer_lr`，不要写顶层 `--optimizer.lr`（开启预设时会被静默覆盖），更稳妥的做法是直接用仓库准备脚本生成配置文件。
+- **余弦退火长度锁等于总步数**：把 `--policy.scheduler_decay_steps` 设成和 `--steps` 一致（GR00T 对应 `--policy.max_steps`）。拉长总步数却忘改退火长度，学习率前半程就会跌死在谷底，后半程白烧显卡几乎不更新。
+- **保存间隔 `--save_freq` 等距留 8 到 10 档**：按总步数除以 10 均匀存盘，不要赌最后一个检查点最好，留给 EP21 在 24 条开发集上挑最优档。
+
+<figure class="vla-figure">
+〔配图：ep20-hyperparam-scaling.zh.svg〕
+<figcaption>图 2　改批量时的四项超参数联动、V2 真实 28,434 帧实算对照，以及余弦退火漏改后的曲线翻车。</figcaption>
+</figure>
+
+还有两个影响很大的底层开关要盯紧：第一，**坚持 FP32 主权重配 BF16 混精**，绝不用纯 BF16 存可训练权重，防止 AdamW 后期小步幅更新被四舍五入抹成 0（我们在早期 18 条开发集上把 SmolVLA 动作专家切回 FP32 后，首步误差从 `2.41°` 降到 `1.05°`，直降 **56.6%**；含冻结 BF16 模块时也别手滑开 `--use_amp=true`）。第二，**盯住读盘耗时占比**，打开 `--dataset.return_uint8=true` 配好加载线程后，SmolVLA 的视频解码耗时占比从 **57.3%** 压到了 **3.5%**；π₀.₅ 则有 99.7% 时间花在显卡计算上，瓶颈不在读盘。
+
+配参数时直接对照下面这张三款模型硬件速配表（标“估算”的档位尚未在 96 条数据上全量跑过，开训前务必先过 50 步冒烟）：
+
+| 模型 | 显卡与更新范围 | 批量 × 步数与学习率 | 数据与关键注意点 |
+|---|---|---|---|
+| **SmolVLA** | 16 GB 专家（实测 8.06 GiB） | 32 × 40k，1.0e-4 | 原生集，强制 FP32 专家权重 |
+| **SmolVLA** | 80 GB 专家（实测 40.41 GiB） | 128 × 25k，1.4e-4 | 原生集，等距留 10 档选优 |
+| **π₀.₅** | 24–48 GB 专家（估算） | 8×60k（1.25e-5）或 16×30k（1.8e-5） | 必读独立分位集，先过冒烟 |
+| **π₀.₅** | 80 GB 全参（实测 53.78 GiB） | 32 × 30k，2.5e-5 | 独立分位集，冻 3 闲置词表头省 19.6 GiB |
+| **GR00T N1.7** | 24–40 GB 扩散头（估算） | 8×48k（5.0e-5）或 32×25k（1.0e-4） | 原生集，锁定 `max_steps` 等于总步数 |
+| **GR00T N1.7** | 80 GB 扩散头（实测 42.10 GiB） | 64 × 25k，1.4e-4 | 原生集，SDPA 配合滚删旧档 |
+
+微调 π₀.₅ 还要多盯四处小坑：用 `--policy.type=pi05` 配 `--policy.pretrained_path=lerobot/pi05_base`（不要用 `--policy.path` 避免相机名冲突）；24–48 GB 显卡优先 `--policy.train_expert_only=true`；固定桌面底座保持 `use_relative_actions=false`，冒烟排障先关 `compile_model`；直接用配套脚本或 Colab 模板，不要手写裸命令绕开 FP32 主权重与尾部掩蔽。如果同时翻看官方 OpenPI 仓库，下面 5 处不能直接照搬进 LeRobot 0.6.1：
+
+| 对比维度 | OpenPI 官方常见做法 | LeRobot 0.6.1 与本集做法 |
+|---|---|---|
+| **权重格式** | JAX Orbax 格式，不与 PyTorch 互通 | 使用 HF PyTorch 版 `lerobot/pi05_base`，须先过 PaliGemma 门控 |
+| **分位统计** | 用专用脚本在全量数据上算真全局分位数 | 原生合并会加权平均，必须先走 EP19 重算真全局分位目录 |
+| **权重平滑** | JAX 默认带 0.99 指数滑动平均（EMA） | 未内置 EMA，必须等距留 8 到 10 档检查点在开发集选优 |
+| **LoRA 与范围** | 提供专用多层 LoRA 配方 | 默认 LoRA 会漏层掉点，24–48 GB 选动作专家，80 GB 选全参 |
+| **精度与衰减** | 默认极小权重衰减，常配纯 BF16 权重 | 权重衰减默认 0.01，必须坚持 FP32 主权重配 BF16 混精防抹零 |
+
+#### 第二步（2.3）：训练期光度增强与关闭空间仿射指南
+
+**光度增强是训练阶段的在线设置**，不是在 EP19 提前改原视频。打开 `--dataset.image_transforms.enable=true` 后，数据加载器（DataLoader）在每一步读图进显卡前实时做随机色彩扰动，硬盘里的原始数据集一个字节都不会变。
+
+三款模型统一只开 **5 项纯光度增强**（亮度、对比度、饱和度、色相、锐度），把**空间仿射彻底关死**（`affine.weight=0.0`）。随机调色温和亮度能扛住早晚灯光漂移，但 `RandomAffine`（默认 `±5°` 旋转与 `±5%` 平移）只挪动图像里的零食袋却不同步改关节角标签，在绿垫上平白造出约 3 厘米手眼错位，模型越训越歪。同时不要在命令行传单键字典去关仿射，那样会把其余 5 项光度增强一起清空；直接用准备脚本生成完整 5 键配置（SmolVLA 生成 40,000 步每 4,000 步存一档；π₀.₅ 与 GR00T 走 `prepare_policy.py`）：
+
+**Linux CUDA 主机 · 生成正式训练配置（含 5 项光度增强与 affine.weight=0.0）**
+
+```bash
+# SmolVLA（16 GB 本机示例：bs=32，40,000 步，每 4,000 步存一档）
+python VLA/training/prepare_smolvla.py \
+  --base "<MODEL_BASE_PATH>" \
+  --local-processor-base "<MODEL_BASE_PATH>-ep18-local" \
+  --vlm "<MODEL_BACKBONE_PATH>" \
+  --repo-id "<MODEL_DATASET>" \
+  --root "<MODEL_EXPORT_DIR>/sort_train" \
+  --output-dir "<MODEL_OUTPUT_DIR>" \
+  --config "<MODEL_TRAIN_CONFIG>" \
+  --steps 40000 --save-freq 4000 --batch 32 \
+  --recording-config "<MODEL_RECORDING_CONFIG>"
+
+# 自备 Linux 大卡生成 π₀.₅（30k / 每 3k，读独立分位集）配置：
+python VLA/training/prepare_policy.py --policy pi05 \
+  --base "<MODEL_BASE_PATH>" \
+  --base-revision "22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0" \
+  --repo-id "<MODEL_DATASET>" \
+  --root "<PI05_EXPORT_DIR>/sort_train" \
+  --recording-config "<MODEL_RECORDING_CONFIG>" \
+  --output-dir "<MODEL_OUTPUT_DIR>" --config "<MODEL_TRAIN_CONFIG>" \
+  --steps 30000 --save-freq 3000 --batch 32
+
+# 自备 Linux 大卡生成 GR00T N1.7（25k / 每 2.5k，读原生集）配置：
+python VLA/training/prepare_policy.py --policy groot \
+  --base "<MODEL_BASE_PATH>" \
+  --base-revision "373d34e2723d928870157d07dc216a19a624b5bb" \
+  --repo-id "<MODEL_DATASET>" \
+  --root "<MODEL_EXPORT_DIR>/sort_train" \
+  --recording-config "<MODEL_RECORDING_CONFIG>" \
+  --output-dir "<MODEL_OUTPUT_DIR>" --config "<MODEL_TRAIN_CONFIG>" \
+  --steps 25000 --save-freq 2500 --batch 64
+```
+
+#### 第三步（3.1–3.2）：长程训练、断点恢复与云端算力利用指南
+
+配置落盘后，重点变成怎么把十几个小时的过夜长训稳稳跑完。无论本机还是云端，开工前把下面四件事配齐：
+
+- **断了用 `--resume=true` 接着跑**：停电或断线后不要删原输出目录重来。带 `--resume=true` 指向同一目录的 `checkpoints/last/pretrained_model/train_config.json`，权重、优化器状态、退火进度和步数会原样续上。
+- **Colab 过夜把流程收进同一个单元格**：浏览器合盖后 Colab 只会跑完当前正在执行的单元格，不会自动跳下一格。把冒烟、长训、评测和自动释卡写进同一格，并开 `--save_checkpoint_to_hub=true` 把断点自动推到 Hugging Face、进度记进 Google Drive；第二天满 24 小时断线重开点一次 Run all 就能自动接力。
+- **传完再滚删本地旧档**：3B 全参单档检查点 35 到 45 GB，存 10 档必爆盘，确认上传成功后再删旧档，本地最多留 2 档。
+- **四边解耦、出错自动停机**：脚本放 GitHub，大权重放 Hugging Face，轻量进度和日志放 Google Drive（别直接往网盘写几十 GB 权重）；开好心跳超时与 NaN 检测，训完或算崩自动调 `runtime.unassign()` 释放显卡停计费。
+
+<figure class="vla-figure">
+〔配图：cloud-training-architecture.zh.svg〕
+<figcaption>图 3　GitHub 源码模板、Colab 串行接力、Hugging Face 断点与 Google Drive 状态机四边协同架构。</figcaption>
+</figure>
+
+本机 Linux CUDA 显卡正式开训 SmolVLA 及断线恢复（π₀.₅ 入口为 `python VLA/training/run_pi05_v2_train.py`，GR00T 入口为 `lerobot-train`）：
+
+**Linux CUDA 主机 · 正式开训 SmolVLA 与断线后原地恢复**
+
+```bash
+# 1. 正式开训（40,000 步，FP32 动作专家权重）
+set -o pipefail
+mkdir -p "$(dirname -- "<MODEL_OUTPUT_DIR>")"
+python VLA/training/run_smolvla_v2_train.py \
+  --config_path="<MODEL_TRAIN_CONFIG>" \
+  --dataset.repo_id="<MODEL_DATASET>" \
+  --dataset.root="<MODEL_EXPORT_DIR>/sort_train" \
+  --policy.pretrained_path="<MODEL_BASE_PATH>-ep18-local" \
+  --output_dir="<MODEL_OUTPUT_DIR>" \
+  --batch_size=32 --dataset.image_transforms.enable=true \
+  --steps=40000 --seed=42 --save_freq=4000 \
+  --wandb.enable=false --resume=false \
+  2>&1 | tee -a "<MODEL_OUTPUT_DIR>.log"
+
+# 2. 中断后从最新断点原地恢复（保留同一输出目录与日志）
+set -o pipefail
+python VLA/training/run_smolvla_v2_train.py \
+  --config_path="<MODEL_OUTPUT_DIR>/checkpoints/last/pretrained_model/train_config.json" \
+  --resume=true 2>&1 | tee -a "<MODEL_OUTPUT_DIR>.log"
+```
+
+本机没有大显存卡，或者要训 3B 级的 π₀.₅ 和 GR00T 时，直接打开下面四份开源 Colab 模板（也可选配本地 `colab-mcp` 复用已登录浏览器会话的订阅算力）。开工前只需在 Colab 左侧 Secrets 填好带写权限的 `HF_TOKEN` 并挂载 Google Drive：
+
+| 模板与适用场景 | 一键云端打开（开源代码仓 `notebooks/`） |
+|---|---|
+| **三模型串行总控（过夜无人值守推荐）** | [vla_sorting_v2_serial_colab.ipynb](https://colab.research.google.com/github/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/blob/main/notebooks/vla_sorting_v2_serial_colab.ipynb) |
+| **SmolVLA 单模型（分步交互）** | [smolvla_so101_train_template.ipynb](https://colab.research.google.com/github/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/blob/main/notebooks/smolvla_so101_train_template.ipynb) |
+| **π₀.₅ 单模型（分步交互）** | [pi05_so101_colab_template.ipynb](https://colab.research.google.com/github/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/blob/main/notebooks/pi05_so101_colab_template.ipynb) |
+| **GR00T N1.7 单模型（分步交互）** | [groot_n17_so101_colab_template.ipynb](https://colab.research.google.com/github/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/blob/main/notebooks/groot_n17_so101_colab_template.ipynb) |
+
+判据：目标步数跑满、8 到 10 档检查点按计划保存并同步至 Hugging Face、云端实例已释放停计费。之后就可以带着多档检查点进入 EP21，在 24 条开发集上挑出最优档再拉纯推理权重上真实 SO-101 机械臂测试。
 
 ## Preview. VLA 模块预习资料
 
