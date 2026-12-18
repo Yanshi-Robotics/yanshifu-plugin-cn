@@ -1,6 +1,6 @@
 # `yanshifu` 四域零代码知识库总索引
 
-> 随包版本：`v1.1.2` · 生成工具：`scripts/build-manifest.py` · 严格零业务代码文件（仅纯 Markdown 规约与 JSON 元数据）。
+> 随包版本：`v1.1.3` · 生成工具：`scripts/build-manifest.py` · 严格零业务代码文件（仅纯 Markdown 规约与 JSON 元数据）。
 
 查询原则：**先查本总索引定位文件，再按需局部读取对应文件或行号区间，绝不把大文档从头读到尾。** 涉及需要写代码运行的任务（数据法医、日志解析、反事实探针、脚手架搭建、LaTeX 出图），先读 `algorithms/` 对应规约再结合用户现场现写。
 
@@ -44,7 +44,7 @@
 | `seasons/s1-so101/INDEX.md` | 第一季 SO-101 落地指南与配套通用指南行号索引 |
 | `seasons/s1-so101/SEASON.json` | 季别元数据 · 《一起手搓机器人》第一季 · SO-101 |
 | `seasons/s1-so101/SOURCES.md` | 出处与版本 |
-| `seasons/s1-so101/curriculum-catalog.md` | 《一起手搓机器人》第一季全季目录（10 模块 · 74 节体系） |
+| `seasons/s1-so101/curriculum-catalog.md` | 《一起手搓机器人》第一季全季目录（11 模块 · 72 节体系） |
 | `seasons/s1-so101/so101-guide.md` | 偃师傅的 SO-101 落地指南 |
 | `seasons/s1-so101/third-gen-kits.md` | 第一季 SO-101 套件现状与开源自行采购 BOM 速查 |
 | `seasons/s1-so101/troubleshooting-s1.md` | 第一季 SO-101 专属排障速查（T01–T15） |
@@ -54,4 +54,4 @@
 
 | 季别 ID | 标题 | 机器人 | 状态 | 最新正片集号 |
 |---|---|---|---|---|
-| `s1-so101` | 《一起手搓机器人》第一季 · SO-101 | SO-101 (6-DoF Leader + Follower) | active | EP20 |
+| `s1-so101` | 《一起手搓机器人》第一季 · SO-101 | SO-101 (6-DoF Leader + Follower) | active | EP21 |

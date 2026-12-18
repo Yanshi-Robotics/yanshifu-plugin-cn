@@ -21,7 +21,7 @@ DSH 与 AI Agent 协作指南 · 偃师造物 · 桌面版优先 · 2026-12-11 �
 
 ## 安装 DSH 桌面客户端
 
-打开 [DSH 官方下载页](https://deepseek.com/harness/)，选择与电脑匹配的安装包。当前官网提供 Windows 64 位和 Apple 芯片 Mac 的桌面客户端。桌面版从官方安装包开始，无需照旧版教程先安装 Node.js。
+打开 [DSH 官方下载页](https://deepseek.com/harness/)，选择与电脑匹配的安装包。当前官网提供 Windows 64 位和 Apple 芯片 Mac 的桌面客户端。桌面版从官方安装包开始，无需照旧版指引先安装 Node.js。
 
 1. 安装并打开 DSH，按欢迎页提示登录 DeepSeek 账号；桌面客户端会通过系统浏览器完成授权。也可以按界面提供的方式配置 API 密钥：在 [DeepSeek 开放平台](https://platform.deepseek.com/api_keys) 创建自己的密钥，再到“设置 → 模型”填入。
 2. 若首次引导询问用途，选择“开发”。若已跳过引导，或配置密钥后仍无法读取项目文件、使用终端，到设置中检查代码工作工具是否开启。

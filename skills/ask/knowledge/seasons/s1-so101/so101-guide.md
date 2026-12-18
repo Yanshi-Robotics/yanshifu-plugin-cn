@@ -1,10 +1,15 @@
 偃师傅的 SO-101 落地指南 · 偃师造物 · 2026-12 · 随每集更新
 
 <!-- 数字与命令的来源，不进 PDF：
-  - 2026-11-30 迁入 S1-SO101/03-落地指南/、第三代店铺升级、10 模块目录重构与模块 4 VLA 预习资料增补：
+  - 2026-12-17 同步第八章 VLA 预习资料与 落地指南出版.json 目录至第一季现行 11 模块 · 72 节体系（模块 4 为 EP17–EP23 共 7 期，已发 EP1–EP20 正文保持只增不改）：
+    - 后续 3 期预习对应 EP21 VLA模型部署与安全监督、EP22 语音数字人与全双工系统（Alice Sorting Factory v3.0.0）、EP23 从VLA到WAM（具身智能的过去和未来），并衔接过渡专题 SP03（VLA之死？S2直控）与模块 5 EP24（控制问题与强化学习）。
+    - V2 96/24 三模型离线指标核对自 Yanshi-Robotics/Lets-Build-Robots-S1-SO101（v0.2.1）与 Hugging Face 公开纯推理权重；Alice v3.0.0 离线 161 项单测与架构契约核对自 Yanshi-Robotics/alice-sorting-factory（v3.0.0）。未完成的三模型真机量化对照与全双工 5 组压测标为待实测回填。
+  - 2026-12-16 同步第六代 C3 四档正交产品矩阵（¥188 / ¥1,380 / ¥1,980 / ¥3,280）、全面取消 ¥1,000 项目代金券、去夹爪防滑垫、升级 200+ 篇 AI 论文精读与 1 小时 1v1 专业支持与指导、补齐微雪 5V/4A CCC 编号 2021010907386461 并修复两处合规措辞：
+    - 唯一正本：04-偃师造物电商/S1-SO101/temp/BOM与权益/（套件权益.md、清单数据.json、S1-SO101-第六代总表.md）；四档 C3 首图副本及 SHA-256 见 素材/商品图/2026-12-16-第六代C3素材/来源.json。
+  - 2026-11-30 迁入 S1-SO101/03-落地指南/、10 模块目录重构与模块 4 VLA 预习资料增补：
     - 第三代三档套件（808 / 2180 / 3280 元）、物料清单、五大随箱赠品、数字权益（787 条知识笔记、190 篇中英双语论文精读、128 张前沿研究看板、知识库与工具库 11 类 39 个条目）与售后补件口径：04-偃师造物电商/商品资料/机器人-开源套件/S1-SO101/第三代产品/套件权益.md、清单/清单数据.json 与单品素材库（编辑风棚拍与精准裁切界面素材及 SHA-256 见 素材/商品图/2026-11-30-第三代编辑风素材/来源.json）。
-    - 10 模块 · 74 节现行目录体系：yanshirobotics.com/src/lib/lerobot-season-1.ts。
-    - 第八章 VLA 预习资料：汇总自 yanshirobotics.com 第一季模块 4（EP17–EP28）定稿与草稿、统一开源仓 Yanshi-Robotics/Lets-Build-Robots-S1-SO101（v0.2.0，notebooks/ 与 VLA/）、独立仓 Yanshi-Robotics/alice-sorting-factory（v1.3.1 基线）及 Hugging Face 公开推理权重 yanshi-robotics/so101-smolvla-snack-sorting-v1（v1.0.0-best-step-015000，864.75 MiB，离线 sort_dev MAE 2.413°，反事实语言 L1 17.650°）。未完成的三模型 36 回合真机量化对比与 5 组压测标为待实测回填。
+    - 现行目录体系已于 2026-12-17 同步为 11 模块 · 72 节：yanshirobotics.com/src/lib/lerobot-season-1.ts。
+    - 第八章 VLA 预习资料已于 2026-12-17 同步为模块 4（EP17–EP23 · 7 节）、统一开源仓 Yanshi-Robotics/Lets-Build-Robots-S1-SO101（v0.2.1）与独立仓 Yanshi-Robotics/alice-sorting-factory（v3.0.0 全双工基线）；此前 2026-11-30 初版记录已归档，未完成的真机量化对比与 5 组压测标为待实测回填。
     - 5 张 VLA 预习核心配图副本与 SHA-256：素材/课程图表/VLA预习/来源.json。
   - 2026-10-12 制作投入与版权补充：按 Jeff 后续确认，写历时至少 6 个月、每月约 400 美元订阅投入及持续更新，不写累计 3000 美元。永久权益按本轮要求补充。
   - 版权声明依据 https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html 的第五十二至五十四、五十六至五十七、第六十条；现有内容水印记载为默认关闭、尚未上线，不写成用户页面已植入。
@@ -16,7 +21,7 @@
 
 # 偃师傅的 SO-101 落地指南
 
-视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、物料准备与采购 BOM、电脑配置与体检、正片操作指南（更新至 EP20）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训，每一个 EP 后都会同步更新。
+视频里的表格和链接一闪就过，下单和实操时容易对不上。这份资料把《一起手搓机器人 第一季 · 手搓机械臂 LeRobot SO-101》讲过的链接、物料准备与采购 BOM、电脑配置与体检、正片操作指南（更新至 EP21）以及模块 4 VLA 抢先预习资料收在一处，方便照着买、照着装、照着训，每一个 EP 后都会同步更新。
 
 ## 一、重要基线与链接
 
@@ -89,52 +94,64 @@
 
 ## 三、做好准备：打印与购买机械臂所需的一切内容
 
-**抖音橱窗与开源说明**：打开抖音“偃师傅造机器人”主页点击橱窗进入。第一季提供**完整学习套件**（¥3280），随箱附赠 **¥1,000 项目代金券**（满 ¥1,000 项目可用，单个项目限用 1 张、不叠加、长期有效）。硬件方案保持开源，同时寻找合适的硬件合作商家；全部自行采购链接与开源 3D 打印文件收在后文第 3.1 节。
+**抖音橱窗与开源说明**：打开抖音“偃师傅造机器人”主页点击橱窗进入。SO-101 按手头已有零件拆成四档明码选购：**3D打印结构件（¥188）**、**电机电控套件（¥1,380）**、**全BOM标准套件（¥1,980）**、**豪华学习套件（¥3,280）**。前两档零件完全不重叠，可按需搭配；硬件方案保持开源，自行采购链接与开源 3D 打印文件收在后文第 3.1 节。
 
-〔配图：整臂装配实拍.jpg〕
+〔配图：sku1-3d打印结构件-188.png〕
 
-SO-101 主从双臂整机装配参考（Leader 主臂 ＋ Follower 6 自由度从臂）
+**3D打印结构件 · ¥188**
 
-〔配图：TPU柔性夹爪抓物实拍.png〕
+〔配图：sku2-电机电控套件-1380.png〕
 
-从臂配随箱白色 TPU 柔性夹爪实机抓取效果（随箱免费附赠）
+**电机电控套件 · ¥1,380**
 
-| 配置与核心权益 | 偃师造物 SO-101 完整学习套件（¥3280 · 第一季唯一在售） |
-|---|---|
-| 双臂核心硬件底座 | 12 台原盒飞特 7.4 V 总线舵机（C001×7、C044×2、C046×3，原盒含舵盘、螺丝与 12 根三针总线线；请保留原盒至装完以便区分减速比）、23 件白色 PETG 标准结构件（官方提交 `7629d2a`）、HF867-720P 无畸变广角双摄、微雪驱动板 ×2、5 V / 4 A 电源 ×2、USB-C 线 ×4（2 装机 2 备用）、德力西 3 寸重型 G 字夹 ×4 与桌夹式悬臂相机架 |
-| 随箱免费五大赠品 | 同步配件套装（腕部支架、俯视转接件、控制板平台及 M2.5/M3 备用五金）、白色 TPU 柔性夹爪 1 套、夹爪防滑垫 ×2、白色迷你分拣筐 ×3、适配 #0/#1 十字螺丝刀 ×1 |
-| 软件与知识底座（永久） | 第一季互动学习中心（3D 拆解、端口参数联动与 ACT 实验台，含该季后续更新）与四维知识底座（787 条机器人知识笔记、190 篇中英双语论文精读、128 张前沿研究看板、11 类 39 项工具与知识库） |
-| 装配容错补件保障 | 收货后 12 个月内享 3 次非电子件装配损坏免费包邮补发（覆盖结构件、同步件、五金、TPU 夹爪与防滑垫，不占用开箱缺错坏补发） |
-| 项目代金券权益 | 随箱附赠 **¥1,000 项目代金券**，满 ¥1,000 的偃师造物项目均可抵扣 ¥1,000（单个项目限用 1 张、不叠加、长期有效），开放项目见第三章“专项提升项目介绍” |
+〔配图：sku3-全BOM标准套件-1980.png〕
 
-#### 专属软件增值、售后保障与排障
+**全BOM标准套件 · ¥1,980**
 
-完整学习套件包含第一季互动学习中心与四维知识底座（787 条机器人知识笔记、190 篇中英双语论文精读、128 张具身与世界模型前沿研究看板、11 类 39 项工程工具与知识库），并支持 Linux / macOS / Windows 11 个人串口参数保存与全季命令自动代入。
+〔配图：sku4-豪华学习套件-3280.png〕
+
+**豪华学习套件 · ¥3,280**
+
+| 配置与核心权益 | 3D打印结构件<br>¥188 | 电机电控套件<br>¥1,380 | 全BOM标准套件<br>¥1,980 | 豪华学习套件<br>¥3,280 |
+|---|---|---|---|---|
+| 23 件主从双臂哑光白 PETG 结构件（提交 `7629d2a`）+ 4 件同步支架 + 4 袋带备用五金 | **含** | 不含 | **含** | **含** |
+| 12 台原盒飞特 7.4 V 舵机（C001×7 / C044×2 / C046×3，含原盒舵盘、螺丝与三针线） | 不含 | **含** | **含** | **含** |
+| 2 块微雪总线驱动板 + 2 个 5 V / 4 A 电源（CCC `2021010907386461`）+ 4 条高速数据线 | 不含 | **含** | **含** | **含** |
+| 2 台 HF867-720P 无畸变相机（腕部+俯视）+ 4 个德力西重型 G 字夹 + 悬臂相机支架 | 不含 | 不含 | **含** | **含** |
+| 四大随箱赠品（同步配件含五金、白色 TPU 柔性夹爪、白色分拣筐 ×3、十字螺丝刀） | 不含 | 不含 | **含** | **含** |
+| **第一季视频同款课件**（学习中心图文正文、3D 拆解与 ACT 互动实验台，永久权限） | 不含 | 不含 | 不含 | **含** |
+| **200+ 篇 AI 论文精读**（787 条笔记、128 张前沿看板、11 类 39 项工具库，永久权限） | 不含 | 不含 | 不含 | **含** |
+| **1 小时 1v1 专业支持与指导**（1 次 60 分钟硬件装配与调试工程师远程视频支持） | 不含 | 不含 | 不含 | **含（90 天内）** |
+| 收货后 12 个月内非电子件装配损坏免费包邮补发 3 次（结构件、同步件、五金、TPU 夹爪） | 不含 | 不含 | 不含 | **含** |
+
+#### 豪华版专属礼遇、分层售后与自助排障
+
+豪华学习套件（¥3,280）在全套双臂硬件与四大随箱赠品之外，增加三项专属礼遇：第一季视频同款课件（图文正文、3D 拆解、Linux / macOS / Windows 11 个人串口参数自动代入与 ACT 交互实验台）、四维知识底座（787 条机器人知识笔记、200+ 篇中英双语 AI 论文精读、128 张前沿研究看板、11 类 39 项工程工具库），以及 1 小时 1v1 专业支持与指导（确认收货起 90 天内预约 1 次 60 分钟工程师远程视频排障，需先完成基础组装并跑完 `lerobot-doctor` 与 `yanshifu` 自检，提前 24 小时可免费改期 1 次）。
 
 〔配图：3D分解视图-核心画布.png〕
 
-**SO-101 3D 交互分解视图**：自由旋转分解，12 路关节与 C001 / C044 / C046 舵机双向高亮，装机核对零装错。
+**SO-101 3D 交互分解视图**：自由旋转分解，12 路关节与 C001 / C044 / C046 舵机双向高亮，方便装机逐一核对。
 
 〔配图：ACT交互实验台-弹窗主体.png〕
 
-**ACT 动作分块交互实验台**：实时拖动预测长度 `k`、执行长度 `h` 与控制频率 `f`，直观联动观察 3D 臂与轨迹曲线。
+**ACT 动作分块交互实验台**：实时拖动预测长度 `k`、执行长度 `h` 与控制频率 `f`，联动观察 3D 臂与轨迹曲线。
 
-| 售后与保障情形 | 完整学习套件（¥3280）保障标准 |
-|---|---|
-| 开箱缺件、错件或运输损坏 | 平台售后时效内拍照核对，免费补发且免寄回，不计入 3 次补件次数 |
-| 装配中装坏非电子件 | 收货后 12 个月内享 3 次免费包邮补发（结构件、同步件、五金、TPU 夹爪与防滑垫） |
-| 电子件故障 | 舵机、驱动板、电源与摄像头按厂家保修政策协助转交处理 |
+| 售后与保障情形 | 前三档纯硬件（¥188 / ¥1,380 / ¥1,980） | 豪华学习套件（¥3,280） |
+|---|---|---|
+| 开箱缺件、错件或运损 | 平台售后时效内拍照核对，免费补发免寄回 | 同左，不计入 3 次补件次数 |
+| 电子件故障 | 舵机、驱动板、电源与摄像头按厂家保修协助转交（7.4 V 舵机严禁接 12 V） | 同左 |
+| 装配中装坏非电子件 | 可按需单独增购结构件或配件 | 收货 12 个月内享 3 次免费包邮补发（结构件、同步件、五金、TPU 夹爪） |
+| 装机与调试答疑 | 不含人工答疑，按下方四步自助排障处理 | 含 1 次 60 分钟 1v1 硬件装配与调试工程师远程视频支持 |
 
-下单后按订单页随单指引绑定账号，即可启用第一季互动学习中心与四维知识底座（版权、权益范围与代金券详细条款见末章「免责声明与使用条款」）。
+豪华学习套件在开箱清点并点击确认收货后，可在订单页联系店长开通数字资料并预约 1v1 时段（详细权益边界与退换条款见末章「免责声明与使用条款」）。
 
-**五步自助排障通道**：
+**四步自助排障通道**：
 
 <ol class="ed-steps-list">
-<li><strong>环境体检</strong>：按第四章使用 <code>yanshifu</code> 插件快速体检或运行 <code>lerobot-doctor</code>，快速排除 Python、CUDA 与依赖缺口。</li>
-<li><strong>硬件自检</strong>：按本指南依次完成串口识别、双摄帧率与 12 路舵机总线通信自检。</li>
-<li><strong>插件定位</strong>：将终端报错与完整日志交给第六章的开源辅助插件 <code>yanshifu</code>（v1.0.0）辅助定位根因。</li>
-<li><strong>排障核对</strong>：对照各期指南与排障表，按「现象 → 原因 → 处置」复核接线与参数。</li>
-<li><strong>订单售后</strong>：确认为开箱缺错坏、补件范围内损坏或电子件故障，通过平台订单页申请处理。</li>
+<li><strong>环境体检</strong>：按第四章运行 <code>lerobot-doctor</code>，核查 Python、CUDA、驱动与算力配置。</li>
+<li><strong>官方自检</strong>：按本指南依次跑通 LeRobot 串口识别、双摄枚举与 12 路舵机总线通信自检。</li>
+<li><strong>插件定位</strong>：将终端报错与完整日志交给第六章的开源辅助插件 <code>yanshifu</code>，定位根因并获取修复命令。</li>
+<li><strong>排障核对与订单售后</strong>：对照各期排障表按「现象 → 原因 → 处置」复核接线与参数；确属缺错件、运损或电子件故障的，在平台订单页拍照联系客服处理。</li>
 </ol>
 
 ### 3.1 自行采购 BOM 与结构件打印
@@ -147,17 +164,17 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 
 | 物料 | 数量 | 单价（元） | 小计（元） | 备注 | 参考链接 |
 |---|---|---:|---:|---|---|
-| 同步配件 | 1 套 | 29.9 | 29.9 | 杰锐微通相机支架、俯视转接件与控制板优化平台；STL 文件已开源可自打，完整学习套件随箱免费附赠 | 已开源：https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/tree/main/Yanshifu-DIY-STL-Files |
-| 3D 打印结构件 | 1 套（Leader + Follower） | 169 | 169 | 市场均价，可按官方开源仓提交 `7629d2a` 自行打印或网购打印服务（完整学习套件已包含） | 已开源：https://github.com/TheRobotStudio/SO-ARM100 |
+| 同步配件 | 1 套 | 29.9 | 29.9 | 杰锐微通相机支架、俯视转接件与控制板优化平台；STL 文件已开源可自打，3D打印结构件套件标配，全BOM标准与豪华学习套件随箱附赠 | 已开源：https://github.com/Yanshi-Robotics/Lets-Build-Robots-S1-SO101/tree/main/Yanshifu-DIY-STL-Files |
+| 3D 打印结构件 | 1 套（Leader + Follower） | 169 | 169 | 市场均价，可按官方开源仓提交 `7629d2a` 自行打印或网购打印服务（3D打印结构件、全BOM标准与豪华学习套件已包含） | 已开源：https://github.com/TheRobotStudio/SO-ARM100 |
 | 飞特舵机 ST-3215-C001 | 7 个 | 99 | 693 | Follower F1–F6 加 Leader L2；三款舵机都买飞特官方旗舰店或官方工厂店，进店按型号选 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
 | 飞特舵机 ST-3215-C044 | 2 个 | 110 | 220 | Leader L1、L3 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
 | 飞特舵机 ST-3215-C046 | 3 个 | 110 | 330 | Leader L4–L6 | https://e.tb.cn/h.8DedpTxQwZ1sWL4?tk=tnyyTNTctE1 |
 | 微雪总线舵机驱动板 Bus Servo Adapter (A) | 2 块 | 30 | 60 | 每臂 1 块；买微雪官方旗舰店或官方工厂店 | https://e.tb.cn/h.8Exj1aVdTtelDcN?tk=XsaYTNTdEkj |
-| 微雪 5 V / 4 A 电源 | 2 个 | 37 | 74 | 每臂 1 个，DC5521 插头。5 V / 4 A 是官方标准配置：舵机写的 7.4 V 是最大电压，官方按 5 V 供电；4 A 是保证电流够用，不要用 1 A 的电源顶替 | 原链接已售罄，可自行搜索购买 |
+| 微雪 5 V / 4 A 电源 | 2 个 | 37 | 74 | 每臂 1 个，DC5521 插头，CCC 编号 2021010907386461（电机电控、全BOM标准与豪华学习套件标配）。7.4 V 舵机按 5 V / 4 A 供电，严禁接 12 V 电源，也不要用 1 A 电源顶替 | 原链接已售罄，可自行搜索购买 |
 | 杰锐微通 HF867-720P USB 摄像头 | 2 个 | 148 | 296 | 2.8 mm 无畸变 110° 版，俯视和腕部各 1 台；买杰锐微通官方旗舰店或官方工厂店 | https://e.tb.cn/h.8vDk9BTeECZZW5n?tk=Ex7ITNTWtdS |
 | USB 数据线 | 4 条 | 4 | 16 | 装机只用 2 条，多买的 2 条备用；控制板那头是 USB-C，电脑那头按自己电脑的接口挑；要支持数据传输，USB 2.0（480 Mbps）就够用 | https://e.tb.cn/h.8DePb0fWhGf1yhK?tk=uhzZTNT9Bfo |
 | 螺丝、垫片、螺丝刀等 | 1 批 | | 约 20 | 估算值；舵机原盒内已含装配螺丝与三针线 | |
-| 3 英寸 G 字夹 | 4 个 | 12.8 | 51.2 | 每臂 2 个夹稳底座；完整学习套件标配德力西 3 寸黑色碳钢重型款 | https://e.tb.cn/h.8vDGJ503K7fvxwR?tk=kXl8TNTlUqw |
+| 3 英寸 G 字夹 | 4 个 | 12.8 | 51.2 | 每臂 2 个夹稳底座；全BOM标准与豪华学习套件标配德力西 3 寸黑色碳钢重型款 | https://e.tb.cn/h.8vDGJ503K7fvxwR?tk=kXl8TNTlUqw |
 | 桌夹式悬臂相机支架 | 1 个 | 17 | 17 | 固定俯视相机；要能稳稳立在桌面上，伸到工作区上方俯拍 | https://e.tb.cn/h.8xrzPE6bVtBwwk6?tk=umbJTNgAPr1 |
 | 合计 | | | 约 1980 | 不含电脑；USB 延长线、Hub 及柔性夹爪与分拣筐未计入 | |
 
@@ -199,9 +216,9 @@ BOM 是 Bill of Materials（物料清单），列出组装一对主从臂所需�
 
 | 首期核心规格 | 安排说明 |
 |---|---|
-| 开营与实时节奏 | 2027 年 1 月开营，共 20 周（约 5 个月），每周四 20:00–22:00 腾讯会议实时分享与讨论（遇法定假期顺延） |
+| 开营与实时节奏 | 2027 年 1 月开营，共 20 周（约 5 个月），每周四 20:00–22:00 线上实时视频分享与讨论（遇法定假期顺延） |
 | 营员规模与结营 | 4–6 人闭门 Camp（满 4 人发车、6 人封顶，实时席位请私信确认）；第 20 周后另约 Final Project & Pitch 专场 |
-| 首期费用 | ¥20,000 / 人（含 20 周实时分享、偃师傅本人逐份代码评议与结营路演；完整学习套件随赠的 ¥1,000 项目代金券可直接抵扣） |
+| 首期费用 | ¥20,000 / 人（含 20 周实时分享、偃师傅本人逐份代码评议与结营路演） |
 | 承办与开票 | 本次活动由斑迪科技承办，支持对公付款与个人支付，可签订正式协议并开具正规增值税发票 |
 
 〔配图：cohort-bus.jpg〕
@@ -3686,21 +3703,172 @@ python VLA/training/run_smolvla_v2_train.py \
 
 判据：目标步数跑满、8 到 10 档检查点按计划保存并同步至 Hugging Face、云端实例已释放停计费。之后就可以带着多档检查点进入 EP21，在 24 条开发集上挑出最优档再拉纯推理权重上真实 SO-101 机械臂测试。
 
+### EP21 · VLA模型部署与安全监督
+
+<!-- EP21 操作与命令依据：站仓 03-first-act/vla-model-deployment.zh.md（content_version 6）、EP21 成片发布文案与实拍记录、开源仓 Yanshi-Robotics/alice-sorting-factory（v3.0.0）与 Yanshi-Robotics/Lets-Build-Robots-S1-SO101（VLA/evaluation 与 VLA/rollout），2026-12-18。 -->
+
+**主要内容**
+
+上一集训完多档检查点后，这一集分三步把 VLA 模型安全跑上真实 SO-101 机械臂。第一步先在 24 条独立验证集上按三项硬标准挑出首发检查点，不拿最后一档或最低训练损失盲目上臂。第二步在开源控台 [Alice Sorting Factory](https://github.com/Yanshi-Robotics/alice-sorting-factory)（Alice Harness）里拉取纯推理权重、核绿串口与双摄安检、调好动作步长 `n_action_steps`（对比 `n=1` 卡顿与 `n=20` 顺滑运行），并在待机位零掉线热切 SmolVLA、π₀.₅ 与 GR00T N1.7，配合大模型完成自动分拣。第三步立起底层的 System 0（S0）安全监督，实现持位急停不砸臂、碰撞硬锁、拿错物品中途带回绿垫与三段防扫撞回位，同时给出真机跑偏卡顿的四项快查表和轻薄本远端推理入口。
+
+**注意事项**
+
+- 训练损失只能判断训练没算崩，不能用来选检查点，首发权重必须在 24 条未参与训练的验证集上通过三项检查。
+- 首次通电时绿垫只摆一包零食，实体断电开关留在手边；串口、双摄、标定和权重全部核绿前不要通电。
+- 悬在半空严禁直接断开 `SOFollower` 串口或断电泄力，急停必须先锁住力矩稳在半空。
+- 动作步长不要设为 `1`，否则每步重算会把帧率拖垮并引发明显顿挫；日常实机设在 `10` 到 `30` 之间。
+- 连续 VLA 没有停机分支，空桌也会继续伸手，停机与盘点判断交由 System 2 大模型把关，不要往训练集里塞空桌帧。
+- 本地没有 16 GB 显卡的 Windows 或 macOS 主机，可以改用开源工具 [lerobot-remote-inference](https://github.com/Yanshi-Robotics/lerobot-remote-inference) 连远端 Linux 显卡推理。
+
+<figure class="vla-figure">
+〔配图：ep21-deploy-safety-overview.zh.png〕
+<figcaption>图 1　EP21 三步部署总览：先在验证集按三项标准选点，再在三摄控台调好步长热切上臂，最后配齐 S0 安全保护。</figcaption>
+</figure>
+
+#### 第一步：训练结果验收与离线选点指南
+
+在 96 条小样本上微调，训练损失往往一路往下掉，但后期检查点容易死记训练画面。因此我们把 EP19 独立留出的 24 条验证集拿出来，对每隔几千步存下的检查点逐一跑离线评测，先卡三项基础门槛：
+
+- **验证集误差低于原地静止基线**：六轴预测平均误差必须优于原地不动基线（`7.88°`）。
+- **语言转向测试达标**：同一帧画面换喂三条规范英文指令，底座转向幅度至少达到 `3°`，确认模型真在看指令而不是走视觉捷径。
+- **分位归一化零越界**：微调 π₀.₅ 时状态分位越界帧数必须为 `0`。
+
+三项门槛都过关后，在达标档位里直接挑验证集 MAE 最低的一档首发上真机。下面对照三款公开 V2 模型的 24 条开发集实测结果（三款模型 45 回合真机盲测后续补录）：
+
+| 模型与公开权重 | 选优步数与体积 | 验证集误差 | 语言转向幅度 | 离线三门禁与真机现状 |
+|---|---|---|---|---|
+| [SmolVLA V2](https://huggingface.co/yanshi-robotics/so101-smolvla-snack-sorting-v2) | `17,500` · `1.024 GiB` | `4.067°` | `17.002°` | 三项全过；真机已跑通连续 4 包分拣（`27.1–28.3 Hz`） |
+| [π₀.₅ V2](https://huggingface.co/yanshi-robotics/so101-pi05-snack-sorting-v2) | `27,000` · `12.983 GiB` | `3.705°` | `2.156°` | 轨迹误差最低、分位零越界，但 96 条全参微调语言幅度未过 `3°` |
+| [GR00T N1.7 V2](https://huggingface.co/yanshi-robotics/so101-groot-snack-sorting-v2) | `12,500` · `11.713 GiB` | `5.561°` | `11.926°` | 语言门达标，手腕翻转轴误差高于静止基线（`1.530×`） |
+
+SmolVLA（`17.5k` 步）是唯一三项全过、显存最省（实机约 `2.5 GB`）的一档，离线选它首发上臂；若真机有轻微抖动，再就近回试相邻的 `15k` 或 `20k` 档。
+
+在开源主仓 `Lets-Build-Robots-S1-SO101` 根目录运行离线批量评测（不连机械臂）：
+
+**Linux / macOS · 终端（24 条验证集批量选点）**
+
+```bash
+source .venv/bin/activate
+python VLA/evaluation/eval_dev_and_probe.py \
+  --checkpoints-root outputs/smolvla/checkpoints \
+  --dev-root datasets/vla/snack_sorting_v2/sort_dev \
+  --out-dir outputs/smolvla/eval
+```
+
+**Windows 11 · PowerShell（24 条验证集批量选点）**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python VLA/evaluation/eval_dev_and_probe.py `
+  --checkpoints-root outputs/smolvla/checkpoints `
+  --dev-root datasets/vla/snack_sorting_v2/sort_dev `
+  --out-dir outputs/smolvla/eval
+```
+
+判据：评测报告里目标检查点同时标出三门禁通过，且从云端拉回的纯推理包 `config.json` 与 `policy_preprocessor.json` 中没有残留远端绝对路径。
+
+#### 第二步：Alice Harness 实机部署与滚动窗口指南
+
+选好检查点后，我们在独立工程仓 [Alice Sorting Factory](https://github.com/Yanshi-Robotics/alice-sorting-factory)（Alice Harness）里把模型跑上真实机械臂。它把 30 Hz 的 System-1 VLA 推理放进独立子进程 `vla-runtime/.venv`，与前端三摄预览（俯视入模、腕部入模加第三视角观察）和自动录像彻底分开，免去反复手敲长命令行。
+
+<figure class="vla-figure">
+〔配图：ep21-alice-harness-deploy.zh.png〕
+<figcaption>图 2　Alice Harness 实机部署四步流：按清单拉纯推理权重、入场安检核绿、30 Hz 稳控机械臂并自动存盘复盘。</figcaption>
+</figure>
+
+把模型稳跑上真机，按顺序盯紧四件事：
+
+- **按清单拉纯推理权重**：运行 `make pull-policy`（或按 `--policy-id` 拉 π₀.₅ 与 GR00T N1.7），脚本通过 `policies/MANIFEST.json` 自动跳过几十 GB 优化器目录并核对 SHA-256，一次配齐相机映射与英文指令。单张 16 GB 显卡可以顺序运行全部三款模型（桌面实测显存约 SmolVLA `2.5 GB`、π₀.₅ `8.0 GB`、GR00T `8.5 GB`）。
+- **安检全绿再手动通电**：在 `config/config.yaml` 填好从臂固定串口（`/dev/serial/by-id/*`）、标定目录与 `TOP` / `WRIST` 双摄路径（含腕摄 180° 校正）。先跑 `make run-naive`（零 WebGL 工程调试台）或 `make start`（3D 分拣车间），默认 `auto_enter_on_pass: false`，串口、双摄、标定和权重全部核绿之前绝不自动上电，由人确认后再点击连接。
+- **把滚动窗口 `n_action_steps` 调顺**：VLA 单次推理输出 40 到 50 步动作块。如果设成 `n_action_steps = 1`（每步重算），SmolVLA 单次推理接近 80 ms，帧率会跌到 `11.6 Hz`，机械臂一顿一顿；调到 `20`（控台默认 `30`，首次单包试跑可先设 `10`），执行完窗口步数再采新帧重规划，配合 `fps: 30` 与 `stop_on_rest: true`（抓完回待机位静止 0.6 s 自动收尾），实机可以稳在 `27–30 Hz`。
+- **热切模型与跨机推理**：机械臂停在待机位时，可以直接在页面零掉线热切 SmolVLA、π₀.₅ 与 GR00T N1.7，后台自动释放旧显存并加载新权重，不用拔插串口；每次运行的关节遥测、时间线和三摄视频自动落盘。如果手边只有 Windows 轻薄本或 Mac，参考仓库文档改用 [lerobot-remote-inference](https://github.com/Yanshi-Robotics/lerobot-remote-inference) 把推理放到远端 Linux 显卡，本机只传画面和播动作。
+
+在本地 Linux CUDA 主机首次安装并启动 Alice Harness：
+
+**Linux CUDA 主机 · 安装隔离环境、拉权重并启动控台**
+
+```bash
+git clone https://github.com/Yanshi-Robotics/alice-sorting-factory.git
+cd alice-sorting-factory
+make setup
+make setup-vla
+
+# 拉取默认 SmolVLA V2 纯推理权重（按需追加 π₀.₅ 与 GR00T）
+make pull-policy
+python3 scripts/pull_policy.py --policy-id pi05-sort-en3-96ep-v2
+python3 scripts/pull_policy.py --policy-id groot-sort-en3-96ep-v2
+
+# 复制硬件配置并填入固定串口与双摄路径后启动
+cp config/config.example.yaml config/config.yaml
+make run-naive
+```
+
+**macOS / Windows · 核对原始无头测试或配置远端 GPU 推理**
+
+```bash
+# 本地无 16 GB CUDA 显卡时，先拉取远端推理桥工具，按仓库 README 配置 SSH 隧道
+git clone https://github.com/Yanshi-Robotics/lerobot-remote-inference.git
+cd lerobot-remote-inference
+# 上电前先测端到端网络延迟，确认双摄分辨率 640x480 @ 30 fps 稳定后再连从臂
+```
+
+判据：控台三路画面流畅无花屏、入场安检四项全绿、绿垫摆单包零食时机械臂能以 27–30 Hz 平顺抓取入盒，并在回待机位后自动结束。
+
+#### 第三步：System 0 安全监督与真机排障指南
+
+机械臂能抓起零食，不代表可以放心连续干活。连续 VLA 只管输出六个关节角，既没有停机出口，也感知不到快要撞盒或有人伸手进来。接上自动循环之前，必须先立好底层的 System 0（S0）硬安全监督。
+
+<figure class="vla-figure">
+〔配图：ep26-safety-state-and-zones.zh.png〕
+<figcaption>图 3　System 0 安全监督：桌面分区标注、毫秒级持位急停、碰撞硬锁以及左盒上方中断后带回绿垫放稳实拍。</figcaption>
+</figure>
+
+底层安全保护重点守住四道防线：
+
+- **持位急停**：按键盘 `Esc` 或页面急停时，S0 在 `1 ms` 内通过 `SIGUSR1` 让舵机锁在当前角度保持力矩，先把手臂稳在半空，绝不直接断电砸桌。
+- **碰撞硬锁**：大臂或肘部被盒沿、线缆卡住且关节追踪滞后超限时，S0 立刻锁死全部关节。此时绝不自动松爪，也不自动回位，等人工排除障碍后再手动复位。
+- **分区安全释放**：中断或超时后按机械臂所在区域处置。有人手进入绿垫就原地悬停；停在空绿垫上方才原地松爪；如果正拎着零食停在料盒上方，就闭爪抬高越过盒沿，带回绿垫放稳再松爪。在 12 月 5 日真机实拍中，左盒上方中断响应耗时 `0.04 ms`，全程 `8.55 s` 平稳把果仁酥带回绿垫并回到待机位。
+- **三段防扫撞回位与四档灵敏度**：回待机位时先垂直抬高越过白盒高度再收拢，避免横扫桌面；界面提供 `relaxed`、`balanced`、`strict`、`paranoid` 四档监督灵敏度（日常选 `balanced`），实体断电开关依然放在手边。
+
+上电前先跑一遍纯 CPU 离线测试，验证状态机与急停逻辑（不打开串口、不驱动电机）：
+
+**Linux / macOS / Windows · 纯 CPU 离线验证安全状态机**
+
+```bash
+# 在 alice-sorting-factory 根目录运行全栈 CPU 测试（161 项离线用例）
+make test
+
+# 在 Lets-Build-Robots-S1-SO101 根目录单独验证 System 0 状态机与模拟回退
+python -m unittest VLA/rollout/test_safe_episode_runner.py -v
+python -m VLA.rollout.safe_episode_runner --mock --contract VLA/rollout/sorting_policy_contract.example.json
+```
+
+真机跑起来不对劲时，先回看控台自动存盘的三摄录像和时间线日志，按下面四条定位，不要盲目重训：
+
+| 常见现象 | 先查什么 | 怎么修 |
+|---|---|---|
+| 空桌照样抓空气 | 放回零食左右挪动，能追着抓说明视觉正常，死抓固定点才是视觉盲 | 视觉正常是因为连续 VLA 没有停机分支，交给 System 2 拦截；视觉盲就查 `config.yaml` 双摄路径是否接反 |
+| 无视指令全扔一盒 | 核对 `MANIFEST.json` 的英文指令原文和句末句号 | 补齐三条互异英文指令；若是 π₀.₅ 小样本全参走捷径，直接在待机位热切回 SmolVLA |
+| 半路一顿一顿卡住 | 查 `config.yaml` 的 `n_action_steps` 和单次推理耗时 | 把滚动窗口设在 `10` 到 `30`（不要设为 `1`）；如跑原始 LeRobot 命令，关掉 `--display_data` 的 Rerun 弹窗 |
+| 抓偏 1–3 cm 或开场发呆 | 查腕摄 180° 校正、训练增强和头尾静止帧 | 核对 `wrist_rotate_180`；抓偏多半是训练误开空间仿射或未留边距，发呆回 EP19 剪净头尾静止帧 |
+
+到这里，三款 VLA 模型已经在统一控台上跑通了选点、热切部署和 S0 硬安全闭环。从实机对比也能看清当前务实路线：用轻量小 VLA 承担 30 Hz 灵巧操作，把场景盘点、任务拆解与异常处理交给高阶视觉语言大脑。下一集 EP22 接上全双工语音和 3D 数字人 Alice，EP23 再把从 VLA 到 WAM 的底层演进逻辑完整拆开。
+
 ## Preview. VLA 模块预习资料
 
-**抢先预习说明（模块 4：零食分拣 · VLA与智能体）**
+**抢先预习说明（模块 4：零食分拣 · VLA与智能体，EP17–EP23）**
 
-本章汇总第一季模块 4 尚未播出的核心工程预习内容，重点聚焦 **VLA 模型介绍、分拣数据采集与清洗、跨显存模型训练、真机部署排障评测**，并在末尾附带一页零食分拣工厂延伸导览。正片尚在录制与排期中，最终集号、演示顺序和实测细节以正式播出版本为准；**三模型 36 回合真机量化对比**与**分拣工厂 5 组边界压测**均明确保留为“待实测回填”，不提前写死未完成的成绩。
+模块 4 前五期（EP17 至 EP21）已完整收录在第七章。本章汇总后续两期尚未播出的核心工程预习内容，依次对应 **EP22 语音数字人与全双工系统**（Alice Sorting Factory `v3.0.0`）以及 **EP23 从VLA到WAM**（具身智能的过去和未来），并在末尾衔接过渡专题 **SP03（VLA之死？S2直控）** 与模块 5 **EP24（控制问题与强化学习）**。正片尚在录制与排期中，最终演示顺序与实测细节以正式发布版本为准；**三模型 V2 真机量化盲测**与**分拣工厂全双工 5 组边界压测**均保留为待实测回填，不提前写死未完成的成绩。
 
-### 8.1 VLA 模型介绍与三层架构蓝图
+### 8.1 从 VLA 到 WAM：具身智能的过去和未来与三层架构蓝图（EP23 预习）
 
-在模块 3 的 ACT 实践中，一套权重通常只绑定一个固定动作（如把单种零食放进固定盒子里），任务一换就要重新采数、重新训练。模块 4 升级为**多品零食分拣**：桌面绿垫上会出现三种不同包装零食（棕袋果仁酥、绿袋南瓜仁酥、黄袋小麻花），远端固定摆放左、中、右三只白色货盒，机械臂必须听懂指令，把指定零食送入对应货盒。
+在模块 3 的 ACT 实践中，一套权重只绑定一个固定动作（把单种零食放进固定盒子），换任务就需要重新采数和训练。模块 4 升级为**多品零食分拣**：桌面绿垫上会出现三种不同包装零食（棕袋果仁酥、绿袋南瓜仁酥、黄袋小麻花），远端固定摆放左、中、右三只白色货盒，机械臂必须听懂指令，把指定零食送进对应货盒。
 
-为在单张 16 GB 消费级显卡与入门双臂 SO-101 上稳定跑通，模块 4 采用**三层具身架构（System 2 / System 1 / System 0）**：
+要在单张 16 GB 消费级显卡和入门双臂 SO-101 上稳定跑通，模块 4 采用**三层具身架构（System 2 / System 1 / System 0）**：
 
-- **System 2 大脑（0.2–5 Hz）**：由视觉语言模型（VLM）承担双摄盘点、语义理解和多步任务编排，把复杂口语需求拆成按序执行的单包分拣指令，并在每步前后复核结果。
-- **System 1 小脑（30 Hz）**：由 **1 个统一 VLA 策略**取代多套单任务 ACT，同时吃进顶部俯视 + 腕部双摄画面、6 维关节角和 1 句规范英文原子指令，直接输出连续抓放动作块。
-- **System 0 脊髓（确定性实时保护）**：不依赖神经网络推理，在共享串口句柄下负责毫秒级急停锁位（保持力矩不断电不砸臂）与三段式防扫撞安全撤退。
+- **System 2 大脑（0.2–5 Hz）**：由视觉语言模型（VLM）负责双摄盘点、语义理解和多步任务编排，把复杂口语需求拆成按序执行的单包分拣指令，并在每步前后复核结果。
+- **System 1 小脑（30 Hz）**：用 **1 个统一 VLA 策略**取代多套单任务 ACT，吃进顶部俯视加腕部双摄画面、6 维关节角和 1 句规范英文原子指令，直接输出连续抓放动作块。
+- **System 0 脊髓（确定性硬保护）**：不依赖神经网络推理，在共享串口句柄下负责毫秒级急停锁位（保持力矩不断电不砸臂）、碰撞硬锁与三段式防扫撞安全撤退。
 
 <figure class="vla-figure">
 〔配图：workstation-dual-cam.zh.webp〕
@@ -3712,35 +3880,34 @@ python VLA/training/run_smolvla_v2_train.py \
 <figcaption>图 8-2　三层具身架构分工：System 2 派发 3 选 1 规范英文原子指令，System 1 统一 VLA 执行 30 Hz 抓放，System 0 兜底物理安全。</figcaption>
 </figure>
 
-#### 三款主流开源 VLA 模型横向对照
+#### 三款主流开源 VLA 模型 V2 同台对照
 
-当前开源 VLA 主轴包括自回归离散动作（如 OpenVLA、π₀-FAST）、VLM 骨干 + 连续流匹配/扩散动作头（如 SmolVLA、π₀.₅、GR00T N1.7）以及世界动作模型（WAM，安排在后续季展开）。模块 4 精选三款代表模型，在同一套 90 条零食分拣数据集（72 训练 / 18 独立开发）上同台训练与部署：
+EP20 统一使用 96 条清洗训练示范（`so101-snack-sorting-v2-train` / `train-pi05`）和 24 条分层独立开发集（`so101-snack-sorting-v2-dev`），在 LeRobot 0.6.1 下同台训练三款代表 VLA。离线开发集横评与 16 GB 显卡能力如下：
 
-| 对比维度 | SmolVLA | π₀.₅ | GR00T N1.7 |
+| 对比维度 | SmolVLA V2 | π₀.₅ V2 Full-FT | GR00T N1.7 V2 |
 |---|---|---|---|
 | 精确基座 ID（LeRobot 0.6.1） | `lerobot/smolvla_base` | `lerobot/pi05_base` | `nvidia/GR00T-N1.7-3B` |
-| 参数规模与结构 | ~450M（冻结 SmolVLM2 视觉主干，训约 100M 动作专家，流匹配头） | ~3.3B（PaliGemma SigLIP 骨干 + 双向流匹配动作专家） | ~3B（Cosmos-Reason2-2B 骨干 + 扩散/流匹配头 + 跨本体投影） |
-| 观测步与视觉压缩 | `n_obs_steps=1`，单图压缩至 48 个视觉 token，轻量高速 | `n_obs_steps=1`，192 视觉格保留更多细节，多包选品标杆 | `n_obs_steps=1`，含 `230/256` 中心裁剪，需留足视野安全边距 |
-| 块注意力与 RTC 边界 | 因果块注意力；LeRobot 0.6.1 的 `modeling_rtc.py` 不支持推理期 ΠGDM RTC | 双向块注意力，原生支持推理期 ΠGDM RTC 引导 | 双向扩散/流匹配；开启 `use_flash_attention=false` 走原生 SDPA |
-| 相机键与数据格式 | 云端训练常配 `--rename_map` 映射 `camera1`/`camera2` + `empty_cameras=1` | 原生直连 `top`/`wrist`，零空相机；须用全局分位修补数据 | LeRobot 0.6.1 原生直读 `v3.0` 的 `top`/`wrist`，勿用旧 v2 转换脚本 |
-| 专属数据目录 | `smolvla-and-groot/sort_train` | `pi05/sort_train`（含 `global_quantiles_patch.json`） | `smolvla-and-groot/sort_train` |
-| 16 GB 本机能力 | 可本地训练（`bs=32`，峰值 8.06 GiB）+ BF16 推理（约 2.4 GB） | 仅 BF16 推理（约 7–10 GB）；训练需 24/40/80 GB 云端卡 | 仅 BF16 推理（约 7.5 GB）；训练需 24/40/80 GB 云端卡 |
+| 参数规模与结构 | ~450M（冻结 SmolVLM2 视觉主干，训约 100M FP32 动作专家） | 2.83B（PaliGemma SigLIP 骨干加双向流匹配动作专家，全参微调） | ~3B（Cosmos-Reason2-2B 骨干加扩散流匹配头与跨本体投影） |
+| 观测步与视觉压缩 | `n_obs_steps=1`，单图压缩至 48 视觉 token，轻量高速 | `n_obs_steps=1`，192 视觉格保留更多细节，运动学精度最高 | `n_obs_steps=1`，含 `230/256` 中心裁剪，需留足视野边距 |
+| 块注意力与 RTC 边界 | 因果块注意力；LeRobot 0.6.1 暂不支持推理期 ΠGDM RTC | 双向块注意力，原生支持推理期 ΠGDM RTC 引导 | 双向扩散流匹配；开启 `use_flash_attention=false` 走原生 SDPA |
+| V2 纯推理权重体积 | `1.024 GiB`（`step 17,500`） | `12.983 GiB`（`step 27,000`） | `11.713 GiB`（`step 12,500`） |
+| 24 条开发集三门禁结果 | `h15_arm5 4.067°`、`pan_spread 17.002°`，三门禁全过 | `h15_arm5 3.705°`、`OOD 0`，语言门 `2.156°` 未过 | `h15_arm5 5.561°`、`pan_spread 11.926°`，腕翻静置门 `1.530×` 超限 |
+| 16 GB 本机能力 | 可本地训练与推理（约 2.5 GB 显存） | 仅 BF16 推理（约 8.0 GB）；训练需云端大显存 | 仅 BF16 推理（约 8.5 GB）；训练需云端大显存 |
 
-补充区分：LeRobot 0.6.1 已原生适配 **GR00T N1.7**（`nvidia/GR00T-N1.7-3B`）；更新一代的 GR00T 2 尚未进入 0.6.1 稳定实操链路，预习与复现统一锁定 N1.7。
+#### EP23 思想主线：从 VLA 到 WAM——具身智能的过去和未来
 
-### 8.2 如何采集与清洗分拣数据
+EP23 站在亲手训过、部署过、接过语音数字人的台阶上，沿「表征学习 → VLA → WAM → 前沿 VLM 与具身 AGI」四步打通底层逻辑，为后续模块做好范式交接：
 
-#### 主动简化边界：从 9 包乱堆到 3 品标准台架
+1. **表征学习与物理 AI 的四堵墙**：深度学习的本质是学出压缩世界的表征 `z = f(x)`；语言是人类预压缩好的低熵离散符号，纯文本 LLM 走进物理世界会撞上四堵硬墙——感官带宽与有损压缩墙（4 岁儿童约 `10^14` 字节视觉流）、叙述性知识与操作性知识断层（连续控制误差逐帧放大）、静态相关性与因果干预缺口，以及 30–1000 Hz 物理不可逆墙。
+2. **VLA 思路与动作原生演进**：从第一代离散自回归（RT-1、RT-2、OpenVLA）、第二代连续流匹配专家（π₀、SmolVLA）、第三代双系统与经验强化学习（Helix、GR00T N1.7、π₀.₅、π*₀.₆ RECAP），走到第四代动作原生（Action-Native）双路径——预训练级三专家融合动作/视频/价值的闭源 π₁（官方披露程序化时程近 7 分钟），以及基于 `Qwen3.5-9B` 单自回归流叠加 NVFP4 与 `DFlash2` 的开源 9B `Ora`。结合 SO-101 实证，小数据微调下的 VLA 仍有无停机出口、定位与开关耦合、流形锁死与单帧健忘等边界。
+3. **WAM 思路与世界演化建模**：直接 VLA 建模 `p(a | o, l)` 吃不下海量无动作人类视频，也无法在动手前推演后果。WAM 沿 Dreamer、UniSim、Cosmos 走到 GR00T 2、Fast-WAM、SANA-Robot（像素视频潜空间）与 V-JEPA 2、VLA-JEPA（免像素抽象潜空间），联合预测未来观测与动作 `p(o_{t+1:t+H}, a_{t:t+H} | o_t, l)`。工程上守住两条红线：预测视频好看绝不等于机械臂抓取稳定，且大型编码器（如 UMT5-XXL 约 11.35 GB）会隐形吃掉显存；完整三阶 WAM 实战交棒第二季 XLeRobot 模块 7。
+4. **前沿 VLM 跃迁、双时钟 AGI 与三层终局**：2026 年末前沿 VLM 凭原生 3D 空间接地、全双工实时流（~5 Hz）与 RUA 三支柱（外围薄壳、仿真可验证 RL 与离线 ADC 数据飞轮）强势反攻，在 LIBERO-Enhance L3 强规则压测中拿下 20%–36%（Fast-WAM 为 0%），但仍跨不过毫米精插力控墙与 100–300 ms 动态失稳墙。未来 AGI 正沿数字形式化真理时钟与物理具身体验时钟双轨演进，物理时间尺度锁死了 **System 2 通用推理 / System 1（统一 `Skill Contract` 热插拔）/ System 0 确定性安全核** 三层分工。EP23 之后先读过渡专题 **SP03（VLA之死？S2直控）**，再进入模块 5 **EP24（控制问题与强化学习）** 用 50 Hz Sim2Real RL 攻克 5 V 单臂乒乓球拾取与平衡。
 
-早期尝试直接在桌面混摆 9 包不同零食做多品抓取时，杂乱遮挡与多模态目标导致首轮自主执行录得 `0/5` 失败。工程上必须先做**主动简化**，把能稳定复现的单包语言条件分拣闭环跑牢，再把杂乱推拨留给后续高阶模块：
+### 8.2 分拣数据采集与清洗速查（对应 EP18–EP19）
 
-- **工作台约束**：绿垫内规划 5 个采样点位并叠加 `±30°` 偏航角变化；远端固定左、中、右三只白色货盒，且所有零食与盒沿距离画面边缘留出至少 **6% 安全边距**，避免 GR00T N1.7 的 `230/256` 中心裁剪切掉关键目标。
-- **90 条统一数据预算**：每种零食录 24 条训练 + 6 条独立开发验证，合计 **72 条训练（`sort_train`）+ 18 条验证（`sort_dev`）**。验证集必须在重新整理桌面布局后独立录制，绝不与训练集混抽。
-- **示范手法四要点**：① 腕部旋转遵循**单值逆时针（CCW）规则**，杜绝同一朝向有时顺转有时逆转导致策略平均卡死；② 透明袋装小麻花对齐内容物实心侧捏稳，不捏空袋角；③ 录制全程强制关闭实时 Rerun 显示（`--display_data=false`），锁稳 30 Hz 采样节拍；④ 开录大批量前先跑 1 条诊断回放（REPLAY），确认双摄无颠倒、串口无丢帧。
+EP18 与 EP19 的完整步骤已收入第七章，这里留出复现部署时最常回查的三个硬约束。桌面绿垫内规划 5 个采样点位并叠加 `±30°` 偏航角变化，远端固定左、中、右三只白色货盒，所有零食与盒沿距离画面边缘留出至少 **6% 安全边距**，防止 GR00T N1.7 的 `230/256` 中心裁剪切掉目标。V2 公开基线包含 **96 条训练（`28,434` 帧）与 24 条独立分层开发集（`7,464` 帧，每品类 8 条）**，验证集在重新整理桌面后独立录制，绝不与训练集混抽。
 
-#### 三条锁死的规范英文原子指令
-
-多任务 VLA 依靠文本条件区分目标零食与落盒方向。训练与部署必须一字不差地复用下面 3 句英文原子指令（末尾句号也不能少），严禁混写中英文或让多条样本共享同一句笼统提示词——否则会直接触发 **`TASK_COLLAPSE`（单任务坍缩）**，导致模型无视语言只盯固定路线：
+训练与部署必须一字不差地复用以下 3 句规范英文原子指令（包含末尾句号），严禁混写中英文或共用笼统提示词，否则模型会忽略语言提示直接触发单任务坍缩：
 
 | 目标货盒 | 对应零食与外观特征 | 锁定的规范英文原子指令（须逐字一致） |
 |---|---|---|
@@ -3750,191 +3917,118 @@ python VLA/training/run_smolvla_v2_train.py \
 
 <figure class="vla-figure">
 〔配图：dataset-spatial-coverage.zh.png〕
-<figcaption>图 8-3　实录数据集 120 条干净示范的绿垫空间覆盖与九宫格定向补录审计；本模块三模型统一基线从中按 72 训练 + 18 独立验证划分。</figcaption>
+<figcaption>图 8-3　120 条实录示范的绿垫空间覆盖与九宫格定向补录审计；V2 公开基准按 96 训练加 24 分层开发划分。</figcaption>
 </figure>
 
 <figure class="vla-figure">
 〔配图：dataset-pose-cleaning.zh.png〕
-<figcaption>图 8-4　120 条实录抓放腕翻姿态分布与头尾空白帧无损裁剪对比：剔除开头等待与失误回合后再派生模型专用目录。</figcaption>
+<figcaption>图 8-4　120 条实录抓放腕翻姿态分布与头尾空白帧无损裁剪对比：先裁剪头尾空帧并过 6 关审计，再派生模型专用目录。</figcaption>
 </figure>
 
-#### 四目录物理隔离、6 关审计与 π₀.₅ 全局分位修复
+不同阶段与不同模型依赖的数据集按四目录物理隔离：`original-dataset/`（只读原件）→ `processing/`（裁剪与审计记录）→ `smolvla-and-groot/`（SmolVLA 与 GR00T N1.7 专用）与 `pi05/`（经 `recompute_global_quantiles.py` 重算全局 `q01/q99` 分位后的 π₀.₅ 专用目录，可将超限比例压降至 `2.001%` 且消除 `"-1"` 越界帧）。
 
-不同阶段、不同模型依赖的数据文件**严禁混放同一文件夹**，统一按四目录严格物理隔离：`original-dataset/`（只读原始录件）→ `processing/`（审计报告、裁剪清单与合并记录）→ `smolvla-and-groot/`（SmolVLA 与 GR00T N1.7 专用洁净数据集）与 `pi05/`（π₀.₅ 专用全局分位修补数据集）。
+### 8.3 跨显存训练与 Colab 模板速查（对应 EP20）
 
-开训前用开源仓中的 `VLA/collection/audit_dataset.py` 执行 **6 关硬熔断审计**（核验 `LeRobotDataset v3.0` 结构、`total_tasks >= 3` 防坍缩、三品帧数波动 `±15%` 以内、关节与动作有限边界、双摄分辨率与 30 fps 一致性、以及裁剪后统计量完整性）。在合并后的 72 条数据上，LeRobot 默认逐回合合并的 `q01/q99` 分位近似会导致极端边界占比偏高，对分位归一化敏感的 π₀.₅ 必须运行 `recompute_global_quantiles.py` 重算全局真实分位（实测可将超限比例从 `33.94%` 压降至 `2.01%`）。常用清洗与审计命令如下（在开源主仓根目录 `.venv` 下运行）：
+EP20 完整训练流程已收录在第七章。微调体量统一看总样本步（`batch_size × steps`）：显存减半时将步数翻倍并同步锁定学习率衰减步数；同时保留 5 项光度增强并锁死 `affine.weight=0.0`，避免空间仿射制造厘米级手眼错位。
 
-```bash
-python VLA/collection/audit_dataset.py \
-  --root datasets/vla/snack_sorting/sort_mahua \
-  --protocol snack-sorting-v1
+本地没有大显存显卡或需要同台训练三款 V2 模型时，直接使用开源主仓 `Yanshi-Robotics/Lets-Build-Robots-S1-SO101` 的 `notebooks/` 目录下的 4 份云端模板（全部内置 0-CU 门控预检、Watchdog v2 止损、Hub 断线续训、10 档流式开发集选优与自动释放实例停计费）：
 
-lerobot-edit-dataset \
-  --repo_id=local/sort_mahua \
-  --root=datasets/vla/snack_sorting/sort_mahua \
-  --new_repo_id=local/sort_mahua \
-  --new_root=datasets/vla/snack_sorting/sort_mahua_clean \
-  --operation.type=delete_episodes \
-  --operation.episode_indices="[0,13]" \
-  --push_to_hub=false
-
-python VLA/collection/audit_dataset.py \
-  --root datasets/vla/snack_sorting/sort_train \
-  --protocol snack-sorting-v1 \
-  --target-policy smolvla-and-groot
-
-python VLA/collection/recompute_global_quantiles.py \
-  --in-root datasets/vla/snack_sorting/sort_train \
-  --out-root datasets/vla/snack_sorting_pi05/sort_train
-
-python VLA/collection/audit_dataset.py \
-  --root datasets/vla/snack_sorting_pi05/sort_train \
-  --protocol snack-sorting-v1 \
-  --target-policy pi05
-```
-
-### 8.3 如何训练 VLA 模型
-
-#### 两条共通硬规律：联合微调与禁用空间仿射
-
-1. **联合微调而非顺序微调**：三款零食必须在同一个 72 条训练池里混合随机采样联合更新。若先训 A 再单独训 B/C，后期梯度缺失旧品样本会引发灾难性遗忘（LIBERO 连续学习基准已定量验证）。未来扩充第四种零食时，也应混回旧品样本重新联合微调。
-2. **开启 5 项光度增强，严禁开启 RandomAffine**：LeRobot 0.6.1 默认图像增强含 5 项光度扰动（亮度、对比度、饱和度、色调、锐度）和 1 项空间仿射（旋转 `±5°`、平移 `±5%`）。光度扰动能提升室内色温与反光鲁棒性；但空间仿射只挪画面像素不改关节标签，会在 640×480 绿垫上制造 `2.80–3.13 cm` 的手眼错位（大于 `2.50 cm` 包装安全缝隙），必须锁定 `affine.weight=0.0`。**命令行防坑**：绝不要直接在 CLI 传单键字典 `--dataset.image_transforms.tfs='{"affine":{"weight":0.0}}'`，否则 `draccus` 会清空其余 5 项光度增强，应通过 `prepare_smolvla.py` / `prepare_policy.py` 生成完整 JSON 配置再传 `--dataset.image_transforms.enable=true`。
-
-#### 跨显存的样本步守恒法则
-
-衡量一次微调的真实训练体量，看的是 **总样本步 = `batch_size × steps`**（等效轮数 = 总样本步 ÷ 训练集总帧数约 19,605 帧），而不是死记步数。显存缩小导致批量减半时，必须把 `steps` 等比翻倍，并同步锁定 `scheduler_decay_steps == steps`（GR00T 为 `policy.max_steps == steps`）以及 6–8 档等距 `save_freq`：
-
-| 模型（目标总样本步） | 16 GB 本机（如 RTX 5070 Ti） | 24 GB（L4 / 4090） | 40 GB（A100 40 GB） | 80／96 GB（A100 / H100 / G4） |
-|---|---|---|---|---|
-| SmolVLA（1,280,000，~65.3 轮） | `bs=32 × 40,000`（峰值 8.06 GiB，约 4.6 h） | `bs=32 × 40,000` 或 `64 × 20,000` | `bs=64 × 20,000`（每 2,500 步存） | `bs=64 × 20,000`（G4 约 2.8 h；Colab A100 约 8 h） |
-| π₀.₅ 1A 动作专家（480,000，~24.5 轮） | 显存不足（仅做 BF16 推理） | `bs=8 × 60,000`（`grad_ckpt + bf16`） | `bs=16 × 30,000`（`grad_ckpt + bf16`） | `bs=32 × 15,000`（约 1.2–1.6 h；可选 1B 全参 `16 × 12,500`） |
-| GR00T N1.7（384,000，~19.6 轮） | 显存不足（冻结主干仍超 16 GB） | `bs=8 × 48,000`（仅训 diffusion + projector） | `bs=16 × 24,000`（每 4,000 步存） | `bs=32 × 12,000`（每 2,000 步存，原生 SDPA） |
-
-#### 路线 A：本机 16 GB GPU 训练 SmolVLA（含 50 步冒烟）
-
-拥有 16 GB Linux CUDA 显卡的股东可在本机直接跑通 SmolVLA 全流程。先下载锁定修订的只读基座权重，再生成带 5 项光度增强与 `affine.weight=0.0` 的 50 步冒烟配置，验证显存、AV1 解码速度、有限 loss 与第 50 步检查点无误后，再切换 `bs=32 × 40,000` 正式开训：
-
-```bash
-source .venv/bin/activate
-BASE_DIR="${BASE_DIR:-models}"
-hf download lerobot/smolvla_base \
-  --revision 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6 \
-  --local-dir "$BASE_DIR/smolvla-base"
-hf download HuggingFaceTB/SmolVLM2-500M-Video-Instruct \
-  --revision 4cde9d208e19519c36917aa170fffc7e381aa0ad \
-  --local-dir "$BASE_DIR/smolvlm2-500m"
-
-python VLA/training/prepare_smolvla.py \
-  --base "$BASE_DIR/smolvla-base" --vlm "$BASE_DIR/smolvlm2-500m" \
-  --local-processor-base "$BASE_DIR/smolvla-base-ep18-local" \
-  --repo-id local/sort_train --root datasets/vla/snack_sorting/sort_train \
-  --recording-config records/vla/sort_mahua/recording.json \
-  --output-dir outputs/smolvla-smoke --config configs/smolvla-smoke.json \
-  --steps 50 --batch 16
-
-lerobot-train \
-  --config_path=configs/smolvla-smoke.json \
-  --dataset.image_transforms.enable=true
-```
-
-#### 路线 B：云端 Colab 模板与 π₀.₅ / GR00T N1.7 关键差异
-
-本机没有 16 GB+ CUDA 显卡，或需要训练 3B 级 π₀.₅ 与 GR00T N1.7 时，统一使用第一季开源主仓 `notebooks/` 下的 4 份零改动云端模板（消费级 Colab Compute Units 运行，勿开后付费云账单；务必选单张大显存 A100/H100 80 GB 或 G4 96 GB，Turing T4 缺少原生 `bf16` 且无法多卡拼接）。全部模板内置 0-CU 门控预检、四层 Watchdog（NaN / 梯度爆炸 / 发散 / 240 s 死锁 5 秒止损）、`--save_checkpoint_to_hub=true` 断线续训、云端 2 分钟 `sort_dev` 自动选优及 `runtime.unassign()` 自动停计：
-
-| Notebook 文件（位于开源主仓 `notebooks/`） | 定位与内置防护 |
+| Notebook 文件（位于开源主仓 `notebooks/`） | 定位与 V2 参考配方 |
 |---|---|
-| `smolvla_so101_train_template.ipynb` | SmolVLA 单模型模板：1.28M 样本步守恒、`--rename_map` + `empty_cameras=1`、Hub 续训 |
-| `pi05_so101_colab_template.ipynb` | π₀.₅ 单模型模板：PaliGemma 门控预检、`global_quantiles_patch.json` 门禁、1A 动作专家 / 1B 全参切换 |
-| `groot_n17_so101_colab_template.ipynb` | GR00T N1.7 单模型模板：双门控预检、PyTorch 原生 SDPA、DiskGuard 滚动清理优化器（省 65 GB 盘） |
-| `vla_sorting_v2_serial_colab.ipynb` | 单会话三模型串行总控：A100 80 GB 顺序跑完三款模型并自动做 `sort_dev` 选优与停计 |
+| `vla_sorting_v2_serial_colab.ipynb` | 单会话三模型串行总控（80 GB+ 单卡）：SmolVLA `bs=128×25k` → π₀.₅ Full-FT `bs=32×30k` → GR00T N1.7 `bs=64×25k` |
+| `smolvla_so101_train_template.ipynb` | SmolVLA 单模型模板：`1.28M` 样本步守恒、`--rename_map` 加 `empty_cameras=1`、Hub 续训 |
+| `pi05_so101_colab_template.ipynb` | π₀.₅ 单模型模板：PaliGemma 门控预检、全局分位门禁、1A 动作专家与 1B 全参两档切换 |
+| `groot_n17_so101_colab_template.ipynb` | GR00T N1.7 单模型模板：双门控仓预检、PyTorch 原生 SDPA、DiskGuard 滚动清理优化器 |
 
-训练 π₀.₅ 与 GR00T N1.7 时紧盯三条专属红线：① **π₀.₅** 必须读 `pi05/sort_train` 并提前在 Hugging Face 同意 `google/paligemma-3b-pt-224` 协议；默认推荐 `--policy.train_expert_only=true --policy.dtype=bfloat16`（独立对照显示窄默认 LoRA 仅约 3.6%，只训动作专家可达 70%–75%）。② **GR00T N1.7** 必须用同一 `HF_TOKEN` 同时同意 `nvidia/GR00T-N1.7-3B` 与 `nvidia/Cosmos-Reason2-2B` 两座门控仓，原始基座必须传 `policy.base_model_path`（绝非 `pretrained_path`），并锁定 `use_flash_attention=false` 与 `use_relative_actions=false`。③ **三层监控不盲目早停**：严禁只看单条训练 loss 提前砍训，必须联合观察训练 loss、梯度范数 `grad_norm` 以及全部等距存档点在独立 `sort_dev` 上的离线误差 U 型曲线。
+### 8.4 VLA 模型部署、离线选点与 System 0 速查（对应 EP21）
 
-### 8.4 如何部署、排障与评测
+EP21 完整实操、Alice Harness 部署与实机对比已收录在第七章，这里留出复现部署时最常回查的离线三门禁、无头 30 Hz 启动命令与 System 0 硬安全底线。
 
-#### 第一步：跨机拉回检查点三项防呆核验
+#### 第一步：24 条开发集三门禁选点与跨机前置防呆
 
-从 Colab 或云主机拉回 `pretrained_model` 到真机前，给机械臂通电之前必须逐条核对：
-
-1. **清除残余训练机绝对路径**：检查 `config.json`（如 `vlm_model_name`）和 `policy_preprocessor.json`（如 `tokenizer_name`），把任何残留云端或训练机本地绝对路径改回标准 Hugging Face 仓库名或当前真机存在的基座目录。
-2. **对齐云端 `--rename_map`**：若 SmolVLA 在云端带 `--rename_map` 训练，真机推理命令必须携带完全一致的图像键映射。
-3. **确认本机 16 GB BF16 显存预算**：SmolVLA 约 `2.4 GB`、π₀.₅ 约 `7–10 GB`、GR00T N1.7 约 `7.5 GB`，单张 16 GB 显卡均可稳定运行闭环推理。
-
-#### 第二步：离线 10 步 ODE 选点与 `[16:40]` 反事实语言探针
-
-不要拍脑袋直接拿最后一个检查点上真机。先用统一评估脚本 `VLA/evaluation/eval_dev_and_probe.py` 在从未参与训练的 18 条 `sort_dev` 上做两道离线硬筛：① 用固定种子跑完 10 步去噪 ODE，选出 5 臂关节 + 夹爪 MAE 最低的 U 型谷底档；② 在同时兼容 GR00T（`chunk_size=40`）和 SmolVLA / π₀.₅（`chunk_size=50`）的统一块尾窗口 **`[16:40]`** 上，对同一帧画面喂入 3 句不同英文指令，强制要求跨指令偏航极差或左右任务块 L1 差异 `>= 3.0°`，彻底拦截“只背路线、不听指令”的伪低误差权重。
+用开源主仓的 `VLA/evaluation/eval_dev_and_probe.py` 在从未参与训练的 24 条 `so101-snack-sorting-v2-dev` 上跑完 3 种子 10 步去噪 ODE，只有同时通过三条硬门禁的检查点才允许进入真机部署：① **反事实语言门**（`[16:40]` 块尾窗口三句英文指令满足 `L > M > R` 严格单调且每对偏航差或 L1 差 `>= 3.0°`）；② **静置基线门**（主视野 `t0_15` 上 6 个关节误差全部小于 Do-Nothing 基准，即比值 `< 1.0`）；③ **分位越界门**（π₀.₅ 状态越界 `"-1"` 帧数为 `0`）。
 
 ```bash
 python VLA/evaluation/eval_dev_and_probe.py \
   --checkpoints-root outputs/smolvla/checkpoints \
-  --dev-root datasets/vla/snack_sorting/sort_dev \
+  --dev-root datasets/vla/snack_sorting_v2/sort_dev \
   --out-dir outputs/smolvla/eval
 ```
 
-**已公开可直接复现的基线权重**：偃师造物已在 Hugging Face 公开第一季首个纯推理零食分拣权重 `yanshi-robotics/so101-smolvla-snack-sorting-v1`（版本 `v1.0.0-best-step-015000`，体积 `864.75 MiB`），在 18 条 `sort_dev` 上离线 MAE 为 **`2.413°`**，反事实语言探针 L1 差异达 **`17.650°`**，已完成真机定性验收，股东可先用来复现部署闭环。
+选定纯推理权重并拉回真机后，上电前做三项跨机防呆核验：① 用 CPU 跑 `verify_package.py` 清除 `config.json` 与 `policy_preprocessor.json` 中残留的云端绝对路径；② 核对 SmolVLA 的 `--rename_map` 与训练期完全一致；③ 核对本机 16 GB 显存预算（SmolVLA 约 2.5 GB、π₀.₅ 约 8.0 GB、GR00T N1.7 约 8.5 GB）。
 
-#### 第三步：无头真机闭环部署与 System 0 零掉力矩安全撤退
+#### 第二步：无头 30 Hz 真机部署与动作块衔接
 
-真机实测表明，开启 `--display_data=true` 会在主控制线程同步推送双摄到 Rerun，拖垮 30 Hz 节拍导致机械臂卡顿；首次上机统一锁定**同步执行（`sync`）+ 无头模式（`--display_data=false`）+ 关闭脚本自动回位（`return_to_initial_position=false`）**，同步分块默认 `n_action_steps=10`（SmolVLA 单次前向约 80 ms，缓存步约 2.1 ms，30 Hz 流畅顺滑；在后续工厂运行时可按需调至 30 步）。
-
-**千万不要在半空断开 `SOFollower` 连接**——`disconnect()` 会瞬间卸力砸臂。开源主仓 `VLA/rollout/` 提供单句柄 **System 0 三段式安全撤退控制器**（`Torque_Enable=1` 全程不断电、`0 ms` 掉力矩窗口：先原地松爪 → 锁死 `shoulder_pan` 垂直抬臂越过货盒 → 居中回折 Rest 姿态）。先在纯 CPU 环境下跑通安全控制器模拟自检，再按冻结配置执行可见的 `lerobot-rollout`：
+实机测试中，开启 `--display_data=true` 会在控制主线程同步推送双摄到 Rerun，拖慢 30 Hz 节拍导致机械臂卡顿。首次上机统一锁定**无头模式（`--display_data=false`）+ 关闭自动回位（`return_to_initial_position=false`）+ 同步动作块 `n_action_steps=10`**（对比 `k=1` 退化至 `11.64 Hz`，`k=10` 可稳在 `30 Hz`；进阶章节同时拆解 Sync、Async、RTC、TTAC 与 BID 五种动作块拼接策略的权衡）。
 
 ```bash
-# 1. 纯 CPU 验证 System 2/1/0 安全控制逻辑（不打开串口，不驱动电机）
+# 1. 纯 CPU 验证 System 2/1/0 安全状态机（不打开串口，不驱动电机）
 python -m unittest VLA/rollout/test_safe_episode_runner.py -v
 python -m VLA.rollout.safe_episode_runner \
   --mock --contract VLA/rollout/sorting_policy_contract.example.json
 
-# 2. 按冻结部署配置启动官方无头真机推理（由操作者亲手确认串口、相机与急停开关后执行）
+# 2. 按冻结配置启动无头真机推理（由操作者现场核验串口、相机与急停后再执行）
 lerobot-rollout \
   --config_path="configs/rollout-smolvla.json" \
   --task="Put the yellow twist snack into the right box."
 ```
 
-三款模型真机部署共用同一套硬件台架字段：
+三款模型共用同一套硬件台架字段：从臂固定使用 `so101_follower` 与 Linux 永久串口 `/dev/serial/by-id/...`（不带入 Leader）；双摄固定 `top`（0°）与 `wrist`（180°）`640×480 @ 30 fps` 按 `by-path` 绑定防接反；`task` 逐字符匹配 8.2 节三句锁死英文指令。
 
-| 部署关键字段 | 统一填写依据（SmolVLA / π₀.₅ / GR00T N1.7 共用） |
-|---|---|
-| `robot.type` / 串口 / 校准 | `so101_follower` + Linux 永久串口 `/dev/serial/by-id/...` 与已核验校准目录（不带入 Leader） |
-| `robot.cameras` | 真实 `top`（0°）与 `wrist`（180°），640×480 @ 30 fps（建议按 `by-path` 绑定防接反） |
-| `task` | 8.2 节三句锁死英文原子指令之一，逐字符完全一致（含句末句号） |
-| 执行与安全开关 | `strategy.type=base`、`inference.type=sync`、`--display_data=false`、`return_to_initial_position=false` |
+#### 第三步：System 0 硬安全监督与真机排障
 
-#### 第四步：真机四段排障速查表
+神经网络只负责给出动作提案，绝不允许直接拥有物理安全决策权。System 0 在共享串口的单主控进程内维护 `IDLE`、`VLA_RUN`、`GO_REST`、`ESTOP_HOLD` 四个显式状态，并把五条物理门禁写进确定性代码（禁止自动上电、`/dev/shm` 双摄单主控防抢占、帧新鲜度校验、`_active_op_id` 代际锁与急停锁存），推理透传阶段不做额外隐式限幅。
 
-真机抓空或偏移时切忌立刻返工重训，先回看离线录制的双摄与 `action`/`observation.state` 曲线，把问题锁定在四个阶段之一：
+- **绝不在半空调用 `SOFollower.disconnect()`**：断开串口会立刻卸力砸臂。紧急情况通过 **`<1 ms` `SIGUSR1` 信号原地锁稳力矩**；检测到物理碰撞或堵转时强制进入 **`COLLISION_HARD_LOCK`**，禁止自动张爪或自动回撤，必须由人工排除障碍后解锁。
+- **三信号抓取融合与分区撤退**：在途取消或正常收尾时，先融合夹爪角、腕部画面与运动阶段判断夹爪是否持物，再按所在区域分支处理。位于绿垫上方且无人手入侵时执行原位松爪抬臂（`open_and_lift`）；位于料仓或过渡区上方时闭爪抬升带回绿垫再放稳（`carry_to_mat_and_release`），配合 `VLA/rollout/system0_retract.py` 三段式防扫撞回 Rest，全程 `0 ms` 掉力矩窗口。在 2026 年 12 月 5 日真机实测的 `ZONE_BIN_1` 在途拦截中，抢占延迟实测 **`0.04 ms`**，六段带回绿垫放稳耗时 **`8.553 s`**，回 Rest 最大关节误差 **`1.836°`**。
+
+抓空或偏移时先回看双摄录像与 `action`/`observation.state` 曲线，对照四阶段根因定位后再动手修：
 
 | 失败阶段 | 典型现象 | 先查什么 | 对症修法 |
 |---|---|---|---|
 | 选品与启动 | 伸向错误零食，或在 Rest 原地不动 | 两路相机是否接反；`--task` 是否漏句号或与训练不同 | 按 `by-path` 核对 `cameras.json` 与英文指令原文 |
-| 接近与张爪 | 到了包装上方但夹爪不张或微张 | 对比 `action.gripper` 与 `state.gripper` 曲线 | 目标值小查视角与示范分布；目标大但反馈跟不上查校准和 5 V 供电 |
-| 捏稳与入盒 | 抓偏 1–2 cm、蹭翻邻包或掉盒边 | 核查训练是否误开 `RandomAffine`；查弱侧角度覆盖或 π₀.₅ 分位 | 确认 `affine.weight=0.0`；补 `recompute_global_quantiles.py` 或定向补录 |
-| 卡顿或摇摆 | 半路僵住，或在两包之间左右犹豫 | 查终端 Rerun 阻塞或帧率告警；确认绿垫是否同款双包 | 强制 `--display_data=false` 与 `n_action_steps=10`；遵循单包/异品测试边界 |
+| 接近与张爪 | 到了包装上方但夹爪不张或微张 | 对比 `action.gripper` 与 `state.gripper` 曲线 | 目标值小查视角与示范分布；目标大但反馈跟不上查校准与 5 V 供电 |
+| 捏稳与入盒 | 抓偏 1–2 cm、蹭翻邻包或掉盒边 | 核查训练是否误开 `RandomAffine`；查弱侧覆盖或 π₀.₅ 分位 | 锁死 `affine.weight=0.0`；补 `recompute_global_quantiles.py` 或定向补录 |
+| 卡顿或摇摆 | 半路僵住，或在两包之间左右犹豫 | 查终端 Rerun 阻塞或帧率告警；确认绿垫是否同款双包 | 强制 `--display_data=false` 与 `n_action_steps=10`；遵循单包或异品测试边界 |
 
-#### 第五步：36 回合三模型统一评测表（待实测回填）
+#### V2 三模型离线三门禁与真机对照表
 
-三模型统一在 `snack-sorting-v1` 冻结计划下交替测试 **36 回合 / 模型**：**24 次孤立单包分拣**（三品各 8 次，覆盖 5 点位 + `±30°`）+ **12 次多包语言选品与边界压力**（绿垫并排 2 包不同零食检验纯语言路由与边缘偏置），阶段进度与完整入盒空爪回 Rest 分开记分。以下成绩栏按真实进度留空待实测回填：
+公开基线权重均已在 Hugging Face `yanshi-robotics` 组织按 Apache-2.0 发布；V1 基线 `so101-smolvla-snack-sorting-v1` 已通过真机定性验收，V2 三款纯推理权重的统一真机盲测对照按真实进度留空待实测回填：
 
-| 模型 | 离线 `sort_dev` MAE | `[16:40]` 反事实语言 L1 | 孤立单包分拣（24 回合） | 多包选品与压力（12 回合） | 状态说明 |
+| 模型（`yanshi-robotics/...`） | 选优步数与体积 | 开发集 `h15_arm5` | 反事实 `pan_spread` | 离线三门禁 | 真机盲测对照 |
 |---|---|---|---|---|---|
-| SmolVLA（公开基线 v1） | `2.413°` | `17.650°` | 待实测回填 | 待实测回填 | 已完成真机定性验收，量化对照待录制 |
-| π₀.₅（1A / 1B） | 待实测回填 | 待实测回填 | 待实测回填 | 待实测回填 | 云端模板已就绪，真机 36 回合待实测 |
-| GR00T N1.7（SDPA） | 待实测回填 | 待实测回填 | 待实测回填 | 待实测回填 | 云端模板已就绪，真机 36 回合待实测 |
+| `so101-smolvla-snack-sorting-v2` | `17,500` · `1.024 GiB` | `4.067°` | `17.002°` | 全过（PASS） | 待实测回填 |
+| `so101-pi05-snack-sorting-v2` | `27,000` · `12.983 GiB` | `3.705°` | `2.156°` | 语言门未过（OOD 0） | 待实测回填 |
+| `so101-groot-snack-sorting-v2` | `12,500` · `11.713 GiB` | `5.561°` | `11.926°` | 腕翻静置门 `1.530×` 未过 | 待实测回填 |
+| `so101-smolvla-snack-sorting-v1` | `15,000` · `864.75 MiB` | `2.413°`（18 条 V1 dev） | `17.650°`（L1） | 历史基线 | 已通过真机定性验收 |
 
-### 8.5 延伸导览：从单模型到零食分拣工厂
+### 8.5 EP22 预习：语音数字人 Alice（v3.0.0）与全双工分拣系统
 
-当单个 VLA 策略能够听懂 3 句英文原子指令并稳定执行抓放后，模块 4 后半段将其封装进独立开源工程仓 `Yanshi-Robotics/alice-sorting-factory`（双模前端 + System 2 网关 + 本地 VLA 运行时），在一台 **16 GB 显存主机**上实现“语音下达复杂多品需求 → 视觉盘点拆解 → 连续安全分拣”的完整闭环：
+单条 VLA 策略安全跑通之后，EP22 把它封装进独立开源工程仓 `Yanshi-Robotics/alice-sorting-factory`（**`v3.0.0` 原生全双工大版本**），在一台 **16 GB 显存主机**上把语音数字人、视觉推理大脑和 30 Hz 机械臂控制总线彻底解耦并发运行：
 
 <figure class="vla-figure">
 〔配图：alice-system-architecture.zh.svg〕
-<figcaption>图 8-5　零食分拣工厂全栈架构：前端双模零断臂切换，纯 Python 契约包单一事实源，本地 16 GB 显存零冲突运行。</figcaption>
+<figcaption>图 8-5　零食分拣工厂全栈三包架构：薄语音前端与后端 System-2 VLM 解耦，纯 Python 契约包单一事实源，本地 16 GB 显存零冲突运行。</figcaption>
 </figure>
 
-- **异步 System-2 与 6 工具 ReAct 闭环（`v2.0.0`）**：`core-harness/` 纯 Python 契约包以单一事实源约束后端与 `vla-runtime`，System 2 由常驻 `WorldStateEngine` + `5 Hz` CPU 哨兵 + `0.5–1.0 Hz` 在途双摄 VLM 监督驱动（原生支持本地微调 Ollama 小 VLM 与云端 Fast API 四档路由），向大脑暴露 6 个单职责工具（`get_world_state`、`get_arm_pose_status`、`inspect_sorting_station`、`execute_vla_pick_and_place`、`pause_arm_hold`、`return_arm_to_rest`）；视觉推理与多步 ReAct 编排始终由后端 VLM 承担，实时语音通道严禁绕过 VLM 直接操臂。
-- **System 0 物理安全兜底**：急停经 `<1 ms` `SIGUSR1` 信号立即原地锁稳力矩；检测物理碰撞/卡阻时强制进入 `COLLISION_HARD_LOCK` 严禁自动松爪或回位；非碰撞异常按工作空间分区执行安全释放（绿垫上方无人手原位开爪 `open_and_lift`，料仓/过渡区上方闭爪抬升带回绿垫 `carry_to_mat_and_release`），配合 8.4 节三段式防扫撞安全撤退，避免急停砸臂或跨盒横扫。
-- **0 GB 显存四档语音、实时循环 HUD 与双模前端**：四档语音让出完整本地显存给 VLA 小脑；同时提供零 WebGL **朴素模式（Naive Mode）**（`make run-naive`）与 **3D 工厂模式（3D Factory Mode）**（`make run-3d-factory` / 默认 `make run`，0 ms 不断臂原地切换，左下角实时循环 HUD 展示 S2/S1/S0 运行态与实测 Hz）。
+#### 从半双工级联到原生全双工前后台解耦
 
-快速体验与安全自检（里程碑 2 五组工厂压测保留为**待实测回填**）：
+传统机器人语音交互之所以听起来笨重，问题出在交互分层混在一起。EP22 用实测耗时拆清三代语音双工架构的真实边界（语音双工只能压缩对话首音与插话停顿，不会缩短机械臂 9–11 秒的物理运动时间）：
+
+- **半双工级联（本地离线档 `/ws/voice`）**：Silero VAD 等静音切句，再串行过 SenseVoice 与 Kokoro 合成，像对讲机一样轮流说话。`v3.0.0` 修复了本地语音并发缺陷：物理任务统一经 `StationAgentBridge` 异步派发，说话打断只停止播报，绝不误杀正在抓取的机械臂。
+- **准全双工轮次打断（`gpt-realtime` 等旧协议）**：虽走 WebRTC 双向流，但模型仍是单响应锁，用户随口附和一声“嗯”或“好的”就会触发硬打断截断整句。
+- **原生全双工前后台解耦（Alice `v3.0.0`）**：升级适配 OpenAI **`gpt-live-1.1`** 与 Google **`gemini-4-live`**。前者走 WebRTC 媒体流加 sideband 附着通道，支持 `idle_timeout_s` 空闲切入 `$0.02/min` Standby 计费档（比旧实时协议低 4 至 6 倍）。后者全模式默认非阻塞工具声明，并用播放态队列门控回传防止自截断，同时修正嵌套 `interactionStatus` 解析与长空闲静默重连。前端负责自然听、说、附和与打断，机械臂分拣在后台多速率总线上持续推进。
+
+#### 薄语音前端边界、单轮预检提速与 `<100 ms` 语音急停
+
+- **薄语音前端与后端 VLM 防火墙**：无论接入哪一档云端或本地语音模型，实时语音前端只能调用 `voice_front` 范围内的四个轻量桥接与表情工具（`dispatch_station_task`、`cancel_station_task`、`get_station_status`、`set_avatar_expression`），强制使用客户端委派（`delegation.type = "client"`），严禁直接调用任何物理控制工具。双摄视觉盘点、多步推理、`WorldStateEngine` `world_version` 乐观锁（CAS）与六项原子物理工具始终锁定在后端 System-2 VLM。
+- **过期自动预检单轮提速（`auto_pre_inspect_on_stale`）**：当 `StationAgentBridge` 收到新的物理指令且台面状态已过期、机械臂又停在 Rest 时，先自动运行一次 `vlm_inspector` 刷新台面库存与最新 `world_version`，再把最新事实送入 VLM 首轮决策，直接省去一轮额外的工具往返，同时零削弱 CAS 安全门禁。
+- **纯 CPU `<100 ms` 语音急停侧车（0 显存占用）**：等待完整语音识别出字再触发急停往往超过 350–900 ms。`v3.0.0` 新增纯 CPU 流式关键词急停检测器 `StreamingEStopKws`，全语音挡并行监听麦克风 PCM，命中急停口令直接贯通 System 0 原地锁臂，与键盘 `Esc` 和实体红钮的 `<1 ms` `SIGUSR1` 急停构成双层兜底。
+- **本地 4B VLM 选配与 16 GB 显存账本**：本机同时驻留 SmolVLA V2（约 2.5 GB）与微调 4B Ollama VLM（约 4.2 GB，双摄盘点中位 `808.9 ms / 1.24 Hz`，在途监督 `674.2 ms / 1.48 Hz`）合计约 6.7 GB，远低于 16 GB 上限；本地 4B VLM 的 88 题零泄漏评测与 LoRA 微调完整笔记已独立收录为开源技术笔记，供需要完全离线的朋友按需拓展。
+
+#### 3D 数字人 Alice 与离线验证入口
+
+前端单画布 `CyberFactoryStage.tsx` 驱动 VRM 1.0 角色 `alice-wasteland-v1.vrm`（CPU WASM `wlipsync` 嘴型同步加本地 BlazeFace 视线跟踪），搭配三屏实时监控湾与左下角 `SystemLoopMiniHud` 实时回路指示器，支持零 WebGL 朴素模式（`make run-naive`）与 3D 工厂模式（`make run-3d-factory`）零掉力矩原地热切。`v3.0.0` 已通过 161 项离线单测与开源零泄漏自检，真机已完成 `4/4` 闭环冒烟与 `ZONE_BIN_1` 带回实证；全双工实机语音打断实拍与里程碑 2 五组边界压测保留为**待实测回填**。
 
 ```bash
 git clone https://github.com/Yanshi-Robotics/alice-sorting-factory.git
@@ -3954,18 +4048,19 @@ make run-naive
 
 ### 9.2 硬件套件、自行采购与真机安全声明
 
-1. **DIY 散件属性与服务范围**：完整学习套件属于开源 DIY 散件包，需要购买者自行完成结构件装配、电路接线、串口配置与软件校准，不包含电脑、显示器、手柄与云端算力。套件仅含明示的补件与厂家电子件保修协助，不含人工一对一答疑、代装、接线校准代做、远程代操作或代写代码。商品在中国境内发货，标价与库存以平台商品页实时显示为准。
+1. **DIY 散件属性与分层服务范围**：SO-101 四档套件均为开源 DIY 散件包，需要购买者自行完成结构件装配、电路接线、串口配置与软件校准，不包含电脑、显示器、手柄与云端算力。3D打印结构件（¥188）、电机电控套件（¥1,380）与全BOM标准套件（¥1,980）仅含明示的缺错坏补发与厂家电子件保修协助，不含人工技术答疑、代装、接线校准代做或远程代操作；豪华学习套件（¥3,280）另含 12 个月 3 次非电子件免费补件与 1 次 60 分钟 1v1 硬件装配与调试工程师远程视频支持，不含代写定制项目代码或无限次日常答疑。商品在中国境内发货，标价与库存以平台商品页实时显示为准。
 2. **自行采购与第三方链接**：本指南 BOM 表中的参考价与第三方商品链接按实测记录整理，受店铺换货、下架与时间波动影响会有出入，仅供参考；使用任何第三方元器件或云算力服务时，交易与售后均由对应商家或平台承担。
-3. **电气与机械安全责任**：舵机供电电压（5 V / 4 A 电源规范，禁止混接高压电源）、串口写 ID、上电校准、遥操作与模型推理控制机械臂均涉及真实电气与机械运动。所有接线、上电、防撞空间核查与急停保护必须由操作者本人现场确认并承担安全责任；因违规供电、接线错误、超载堵转或未清空工作区造成的硬件损坏或人身财产损失，偃师造物不承担赔偿责任。
+3. **电气与机械安全责任**：本批舵机为 7.4 V 规格，需严格按 5 V / 4 A 电源规范供电，严禁接入 12 V 等高压电源，接错电压烧毁不属质量问题。串口写 ID、上电校准、遥操作与模型推理控制机械臂均涉及真实电气与机械运动，所有接线、上电、防撞空间核查与急停保护必须由操作者本人现场确认并承担安全责任；因违规供电、接线错误、超载堵转或未清空工作区造成的硬件损坏或人身财产损失，偃师造物不承担赔偿责任。
 
-### 9.3 数字权益与项目代金券使用条款
+### 9.3 豪华学习套件数字权益与 1v1 远程支持条款
 
-1. **数字权益边界**：完整学习套件随单包含第一季（SO-101）全部互动资料及该季后续更新（后续其他机器人系列需另购），以及四维知识底座一次买断权限；个人串口参数保存属于基础便利功能，不等同于划词笔记服务，每日 AI 新闻、划词笔记与社区评论不在本套件权益范围内。
-2. **项目代金券规则**：随完整学习套件附赠的 ¥1,000 项目代金券，满 ¥1,000 的偃师造物专项项目均可抵扣 ¥1,000；单个项目限用 1 张、不可叠加使用、不折现、不找零；持有多张可分别用于不同项目，长期有效。
+1. **数字权益边界**：豪华学习套件（¥3,280）随单包含第一季（SO-101）视频同款课件（图文正文、3D 拆解、串口参数保存与 ACT 交互实验台）及四维知识底座（200+ 篇中英双语 AI 论文精读、787 条机器人知识笔记、128 张前沿看板、11 类 39 项工具库）。“永久权限”指本站存续期内上述列明范围及第一季后续更新内容均可访问，不含第二季及其他机器人系列，也不含每日 AI 新闻、划词笔记或社区评论服务。
+2. **1 小时 1v1 专业支持与指导规则**：确认收货起 90 天内有效，包含 1 次 60 分钟硬件装配与调试工程师远程视频支持。接入前须先完成基础机械组装，并运行 `lerobot-doctor` 与开源辅助插件 `yanshifu` 导出环境及报错日志，将 60 分钟集中在接线、串口识别、舵机校准与首跑排障上；提前 24 小时可免费改期 1 次，未提前告知爽约视为已核销。
+3. **开通前提与防退货边界**：数字学习资料权限与 1v1 远程视频支持均须开箱清点硬件无误并点击“确认收货”后联系店长开通或预约；上述任一项一经开通或核销完成，不再支持无理由退货（开箱缺件运损补发与 12 个月 3 次非电子件免费补件保障不受影响）。
 
 ### 9.4 专项提升项目、Camp 与猫头鹰俱乐部条款
 
-1. **活动性质与结果边界**：偃师造物开展的全部专项提升项目与闭门 Camp 均为非学历工程技术实践活动，采用腾讯会议真人实时分享与项目评议形式运转；不颁发文凭或学历证书，也不对院校录取、求职就业、竞赛获奖或商业收益作任何明示或暗示承诺。
+1. **活动性质与结果边界**：偃师造物开展的全部专项提升项目与闭门 Camp 均为非学历工程技术实践活动，采用线上真人实时分享与项目评议形式运转；不颁发文凭或学历证书，也不对院校录取、求职就业、竞赛获奖或商业收益作任何明示或暗示承诺。
 2. **承办签约与开票**：2027 首期专项提升活动由斑迪科技承办，支持对公付款与个人支付，可签订正式协议并开具正规增值税发票；具体对公账户、协议文本与开票抬头以双方确认开营档期时核对为准。
 3. **猫头鹰俱乐部边界**：猫头鹰俱乐部以长期技术交流、同行互助与项目共创为初衷，圈内所有信息共享、组队合作与生态展示均基于成员真实作品与自愿参与，同样不作就业、录取、竞赛获奖或商业收益承诺。
 

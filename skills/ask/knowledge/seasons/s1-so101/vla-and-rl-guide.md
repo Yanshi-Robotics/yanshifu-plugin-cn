@@ -1,8 +1,8 @@
 # 第一季 SO-101 · VLA 零食分拣 V2、分拣工厂与乒乓球 RL 速查
 
-本文件同步第一季模块 4（已播 EP17–EP20 + 预习资料）与模块 5 公开测试台的最新验证口径，涵盖 **120 条 V2 数据集清洗整理、EP20 三模型训练调参配方与离线横评**、**`alice-sorting-factory v2.0.2`** 以及 **`PingPong-RL-Sim2Real v0.2.0`**。所有指标严格区分离线评估与物理真机测试。
+本文件同步第一季模块 4（已播 EP17–EP21 + EP22–EP23 预习资料）与模块 5 公开测试台的最新验证口径，涵盖 **120 条 V2 数据集清洗整理、EP20 三模型训练调参配方、EP21 离线三门禁选点、Alice Harness 实机部署与 System 0 硬安全监督**、**`alice-sorting-factory v3.0.0`** 以及 **`PingPong-RL-Sim2Real v0.2.0`**。所有指标严格区分离线评估与物理真机测试。
 
-## 一、EP17–EP20 与 V2 零食分拣（120 条数据 · 清洗整理 · 训练调参 · 三模型对照）
+## 一、EP17–EP21 与 V2 零食分拣（120 条数据 · 清洗整理 · 训练调参 · 实机部署与 S0 安全）
 
 ### 1. 基线与三条锁死英文指令
 - **基线锁定**：`LeRobot 0.6.1` + `Python 3.12` + `LeRobotDataset v3.0` + SO-101 `7629d2a`。
@@ -50,12 +50,13 @@
 | 离线三关总评（`all_gates`） | **唯一全过（PASS）** | 语言幅值门未过 | 单轴 Do-Nothing 未过 |
 | 物理真机状态 | 已在分拣工厂完成 4/4 闭环烟雾分拣（`27.1–28.3 Hz`）；45 回合三模型正式对照待实测 | 待物理真机对比实测 | 待物理真机对比实测 |
 
-### 5. 训练与部署必备防呆
-- **在线增强**：保留 5 项光度增强 + 显式 `affine.weight=0.0`（通过完整 JSON 传入，切勿 CLI 传单键 `tfs` 被 `draccus` 清空其余 5 项）。
-- **样本步守恒**：`batch_size × steps` 守恒，锁定 `scheduler_decay_steps == steps`（GR00T 对齐 `policy.max_steps == steps`、`use_flash_attention=false`、`use_relative_actions=false`）。
-- **跨机防呆与安全撤退**：拉回权重先清 `config.json` / `policy_preprocessor.json` 残余绝对路径、核对 `--rename_map`、强制 `--display_data=false`、绝不半空调用 `SOFollower.disconnect()`，使用 `VLA/rollout/` 单句柄 System 0 零掉力矩撤退。
+### 5. EP21 实机部署、滚动窗口与 System 0 硬安全监督
+- **离线三门禁选点**：绝不按 Training Loss 或最后一档选点；用 `VLA/evaluation/eval_dev_and_probe.py` 在 24 条 `sort_dev` 上卡三项门槛（优于原地静止基线 `7.88°`、三句英文指令语言转向幅度 `>= 3°`、π₀.₅ 分位 `0` 越界），在达标档位中选 MAE 最低的 **SmolVLA `17.5k`**（`4.067°` / `17.002°`）首发上真机，若实机略抖再试邻档 `15k` 或 `20k`。
+- **Alice Harness 实机部署与滚动窗口**：在 `alice-sorting-factory v3.0.0` 里按 `policies/MANIFEST.json` 跑 `make pull-policy`（跳过优化器并验 SHA-256），独立子进程 `vla-runtime/.venv` 解耦 30 Hz 推理与前端三摄预览；`auto_enter_on_pass: false` 保证串口、双摄、标定与权重全绿前绝不自动上电；滚动窗口 `n_action_steps=1` 会因每步重算（~80 ms）跌至 `11.6 Hz` 卡顿，设为 `20`（默认 `30`，单包试跑可设 `10`）配合 `fps: 30` 与 `stop_on_rest: true` 可稳在 `27–30 Hz`；待机位零掉线热切 SmolVLA（`~2.5 GB`）、π₀.₅（`~8.0 GB`）与 GR00T N1.7（`~8.5 GB`）；无 16 GB 显卡的 Windows/macOS 主机可走 `lerobot-remote-inference`。
+- **System 0 四道硬保护**：① `< 1 ms` `SIGUSR1` 持位急停（锁力矩不砸桌，严禁半空调用 `SOFollower.disconnect()`）；② 物理卡阻触发 `COLLISION_HARD_LOCK` 锁死全部关节不自动松爪或回位，须人工复位；③ 分区安全释放（人手进绿垫悬停、空绿垫原位松爪、料仓上方闭爪抬高带回绿垫放稳，12 月 5 日实拍抢占 `0.04 ms`、全程 `8.55 s`、回 Rest 误差 `1.836°`）；④ 三段防扫撞回位与四档灵敏度（`relaxed` / `balanced` / `strict` / `paranoid`）；上电前先跑 `make test`（161 项）或 `VLA/rollout/test_safe_episode_runner.py` 离线验状态机。
+- **跨机防呆与训练守恒**：保留 5 项光度增强 + 显式 `affine.weight=0.0`（完整 JSON）；`batch_size × steps` 守恒且锁 `scheduler_decay_steps == steps`；拉回权重先清 `config.json` / `policy_preprocessor.json` 残余绝对路径、核对 `--rename_map` 与腕摄 `180°` 翻转、跑原始 CLI 务必 `--display_data=false`。
 
-## 二、零食分拣工厂（`alice-sorting-factory v2.0.2`）
+## 二、零食分拣工厂（`alice-sorting-factory v3.0.0`）
 
 - **异步三层架构**：`WorldStateEngine` + `5 Hz` 零显存 CPU 哨兵 + `0.5–1.5 Hz` 双摄在途 VLM 监督 + 6 个带 `world_version` CAS 的原子 ReAct 工具 + 只读 `query_run_logs`；默认无状态日志记忆模式 `stateless_logs`。
 - **本地 4B System 2 大脑**：开源模型 `yanshi-robotics/alice-sys2-qwen3vl-4b-instruct-v1`（Ollama `Q4_K_M ~4.2 GiB`），离线 `Alice-Sys2-Bench v1.1`（88 例）`448px` S1 盘点 `100%`、S2 误报 `0%`、碰撞解锁违规 `0`；RTX 5070 Ti 同卡共驻 SmolVLA V2 实测盘点中位 `808.9 ms`、在途监督 `674.2 ms`。

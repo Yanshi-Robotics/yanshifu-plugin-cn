@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "compat_major": 1,
-  "bundle_version": "1.1.2",
-  "synced_at": "2026-12-13T18:12:46.579Z",
+  "bundle_version": "1.1.3",
+  "synced_at": "2026-12-18T14:59:28.214Z",
   "seasons": {
     "s1-so101": {
       "title": "《一起手搓机器人》第一季 · SO-101",
       "robot": "SO-101 (6-DoF Leader + Follower)",
       "status": "active",
-      "latest_episode": "20",
+      "latest_episode": "21",
       "guide_file": "seasons/s1-so101/so101-guide.md",
-      "synced_at": "2026-12-13T18:12:46.579Z"
+      "synced_at": "2026-12-18T14:59:28.214Z"
     }
   },
   "file_count": 27,
@@ -18,7 +18,7 @@
     {
       "path": "INDEX.md",
       "bytes": 3943,
-      "sha256": "082ca63bb4c5a5d2ad22b77dbe599b56e8b2eec16be1222b4746d997261cc4b6"
+      "sha256": "8e53e9ce4d65e7e636b78ea3e6cb5647639c0e59a9829a587c7189bdccf0dd5d"
     },
     {
       "path": "algorithms/counterfactual-probe.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "ecosystem/yanshi-github-repos.md",
-      "bytes": 10780,
-      "sha256": "530443cf8589b504dae32a4a3391e3988ed3cf39647bab49779628b40a60d5fe"
+      "bytes": 11095,
+      "sha256": "bdd0b384b7106d2d2f70f09aa24284b0d24c74e2e2f4053bf195350df2220c40"
     },
     {
       "path": "ecosystem/yanshi-hf-assets.md",
@@ -78,7 +78,7 @@
     {
       "path": "general/dsh-install.md",
       "bytes": 5706,
-      "sha256": "c16546045c1f32ce3572925e7a4b041f95be837c62071f2d4c9788a46e6c8a28"
+      "sha256": "c848f162e0ba91ed2d81fc15d70fa10cb8d373d726937e8aac98488b31ca12de"
     },
     {
       "path": "general/eval-and-safety.md",
@@ -112,28 +112,28 @@
     },
     {
       "path": "seasons/s1-so101/INDEX.md",
-      "bytes": 12901,
-      "sha256": "c7dc3c5e26f0c663356e21af18e971e7c57cec17dfe7bae333ba3ee4d3097e53"
+      "bytes": 13089,
+      "sha256": "6398d84ec34bbe893b2b2f76d0904df802dc55ce725553f69a8435c09b6c1e28"
     },
     {
       "path": "seasons/s1-so101/SEASON.json",
-      "bytes": 814,
-      "sha256": "d3106f3dc189ee7bc013237f375863040d4e92c7c31ce3ff4c29c4386d8f4626"
+      "bytes": 907,
+      "sha256": "a3793ed3a82b84240d55cdcf8fba8c352180af12e2758de108d4720a8f3cf4df"
     },
     {
       "path": "seasons/s1-so101/SOURCES.md",
       "bytes": 1658,
-      "sha256": "e5b4a90778a74f25a5a9b31fb0f1cb0434d36559cbe857991ddb1bee1ef050a5"
+      "sha256": "8256eaf82675ca4cba477b06c8ac3cd5a79294efc6e9a393758f081c8269e2d4"
     },
     {
       "path": "seasons/s1-so101/curriculum-catalog.md",
-      "bytes": 6478,
-      "sha256": "5b448764b93965df422822dd9858aeedf41f487ee11366cc8273937a907aff4b"
+      "bytes": 7579,
+      "sha256": "1f94af12577e047085959b72cb17e1d2ff8a28edc724b33568fef3bac7ce29b0"
     },
     {
       "path": "seasons/s1-so101/so101-guide.md",
-      "bytes": 311377,
-      "sha256": "d86979f1ff6aeebc2043da622a6b48838e9e01027ccbb1bc9303ba757279107d"
+      "bytes": 324590,
+      "sha256": "a69b92b6c146bc48b765b2ec78caf07f6e390b6abc443363050bf76649cdcdbf"
     },
     {
       "path": "seasons/s1-so101/third-gen-kits.md",
@@ -147,8 +147,8 @@
     },
     {
       "path": "seasons/s1-so101/vla-and-rl-guide.md",
-      "bytes": 11696,
-      "sha256": "3281fdf62c66cc74480691917e7633bb5119dbfb6a5fa0d4781dc9c32d093786"
+      "bytes": 13354,
+      "sha256": "1c8e0b9933b0267b9486bbfd6c6d6cea3056721e3185dad501bb59ca2726f8fa"
     }
   ]
 }

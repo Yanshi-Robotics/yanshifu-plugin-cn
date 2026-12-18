@@ -1,16 +1,16 @@
 ---
-bundle_version: 1.1.2
-synced_at: 2026-12-13T18:12:46.579Z
-latest_ep: 20
-latest_episode: 20
+bundle_version: 1.1.3
+synced_at: 2026-12-18T14:59:28.214Z
+latest_ep: 21
+latest_episode: 21
 season: s1-so101
 ---
 
 # 出处与版本
 
-同步时间：2026-12-13T18:12:46.579Z
-随包版本：1.1.2
-最新一集：EP20（取自《落地指南》附录 EP Review 的最后一节）
+同步时间：2026-12-18T14:59:28.214Z
+随包版本：1.1.3
+最新一集：EP21（取自《落地指南》附录 EP Review 的最后一节）
 
 答「更新到第几集」时：说这里的一集，再补一句抖音那边可能已经有新的更新、以抖音为准。
 
@@ -21,7 +21,7 @@ season: s1-so101
 
 | 文件 | 标题 | 源文件 | 源字节 | 包内字节 | 包内 sha256（前 12 位） |
 |---|---|---|---:|---:|---|
-| `seasons/s1-so101/so101-guide.md` | 偃师傅的 SO-101 落地指南 | `偃师傅的SO101落地指南.md` | 328681 | 311377 | `d86979f1ff6a` |
+| `seasons/s1-so101/so101-guide.md` | 偃师傅的 SO-101 落地指南 | `偃师傅的SO101落地指南.md` | 343069 | 324590 | `a69b92b6c146` |
 | `general/pc-checkup.md` | 偃师傅的电脑体检指南 | `偃师傅的电脑体检指南.md` | 9618 | 9583 | `a3e106ab66f1` |
 | `general/github-signup.md` | GitHub 注册指南 | `GitHub注册指南.md` | 7862 | 7703 | `0d7daead4f98` |
-| `general/dsh-install.md` | DeepSeek Harness 安装指南 | `DeepSeek-Harness安装指南.md` | 5706 | 5706 | `c16546045c1f` |
+| `general/dsh-install.md` | DeepSeek Harness 安装指南 | `DeepSeek-Harness安装指南.md` | 5706 | 5706 | `c848f162e0ba` |

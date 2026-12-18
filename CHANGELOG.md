@@ -2,6 +2,17 @@
 
 本文件记录 `yanshifu-plugin-cn` 的公开版本变更，遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.1.3] - 2026-12-18
+
+`v1.1.3` 为第一季 **EP21** 同步小版本（零技能文件漂移，老用户直接运行 `/yanshifu update` 即可增量同步知识库，无需重装）。
+
+### 知识库同步（第一季同步至 EP21 + VLA 实机部署与 System 0 安全监督）
+
+- **新增 `EP21 · VLA模型部署与安全监督` 完整实操指南**：同步 `seasons/s1-so101/so101-guide.md`、更新后的 `general/dsh-install.md` 与最新行号索引，收录三步实机部署闭环：24 条独立开发集三门禁选点（MAE 优于 `7.88°` 静止基线、语言转向 `>= 3°`、π₀.₅ 零越界）、Alice Harness（`alice-sorting-factory v3.0.0`）按 `MANIFEST.json` 拉纯推理权重与入场安检零自动上电、滚动窗口 `n_action_steps`（`n=1` 掉至 `11.6 Hz` 卡顿 vs `n=20/30` 稳 `27–30 Hz`）与待机位零掉线热切三模型，以及 System 0 四道硬保护（`<1 ms` `SIGUSR1` 持位急停、碰撞硬锁、分区安全释放与 12 月 5 日 `0.04 ms` 拦截 / `8.55 s` 带回绿垫实拍、三段防扫撞回位）和四项真机快查排障表。
+- **同步第一季 11 模块目录与公开生态台账**：更新 `seasons/s1-so101/SEASON.json`（`latest_episode: "21"`）、`curriculum-catalog.md`（对齐现行 11 模块 · 72 节体系，模块 04 变为 EP17–EP21 已更新 + EP22–EP23 预习）、`vla-and-rl-guide.md` 与 `ecosystem/yanshi-github-repos.md`（同步 `alice-sorting-factory v3.0.0` 与 `yanshifu-plugin-cn v1.1.3`），并刷新顶层 `INDEX.md` 与 `manifest.json` 全量文件 SHA-256。
+
+---
+
 ## [1.1.2] - 2026-12-14
 
 `v1.1.2` 为第一季 **EP20** 同步小版本（零技能文件漂移，老用户直接运行 `/yanshifu update` 即可增量同步知识库，无需重装）。
