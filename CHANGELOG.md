@@ -2,6 +2,10 @@
 
 本文件记录 `yanshifu-plugin-cn` 的公开版本变更，遵循 [Keep a Changelog 1.1.0](https://keepachangelog.com/zh-CN/1.1.0/) 与 [Semantic Versioning 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## v1.1.4 · SO-101 全双工与分拣路线
+
+第一季知识库同步到 EP23。新增对话打断、任务取消和执行状态的排查方法，以及更换分拣目标后的验证步骤。当前版本使用 MITNC-1.0 许可。
+
 ## [1.1.3] - 2026-12-18
 
 `v1.1.3` 为第一季 **EP21** 同步小版本（零技能文件漂移，老用户直接运行 `/yanshifu update` 即可增量同步知识库，无需重装）。

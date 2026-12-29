@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "compat_major": 1,
-  "bundle_version": "1.1.3",
-  "synced_at": "2026-12-18T14:59:28.214Z",
+  "bundle_version": "1.1.4",
+  "synced_at": "2026-12-29T03:08:53.150Z",
   "seasons": {
     "s1-so101": {
       "title": "《一起手搓机器人》第一季 · SO-101",
       "robot": "SO-101 (6-DoF Leader + Follower)",
       "status": "active",
-      "latest_episode": "21",
+      "latest_episode": "23",
       "guide_file": "seasons/s1-so101/so101-guide.md",
-      "synced_at": "2026-12-18T14:59:28.214Z"
+      "synced_at": "2026-12-29T03:08:53.150Z"
     }
   },
   "file_count": 27,
@@ -18,7 +18,7 @@
     {
       "path": "INDEX.md",
       "bytes": 3943,
-      "sha256": "8e53e9ce4d65e7e636b78ea3e6cb5647639c0e59a9829a587c7189bdccf0dd5d"
+      "sha256": "40065d4e4b7e6a559ad1f46aed08713a20ebf0a1e511bb8d89892e86cc4d332b"
     },
     {
       "path": "algorithms/counterfactual-probe.md",
@@ -112,18 +112,18 @@
     },
     {
       "path": "seasons/s1-so101/INDEX.md",
-      "bytes": 13089,
-      "sha256": "6398d84ec34bbe893b2b2f76d0904df802dc55ce725553f69a8435c09b6c1e28"
+      "bytes": 13208,
+      "sha256": "21e4936ec7efb1ccf638af7c0ee0b69241008afb84e18bc9f085b1732653a32e"
     },
     {
       "path": "seasons/s1-so101/SEASON.json",
       "bytes": 907,
-      "sha256": "a3793ed3a82b84240d55cdcf8fba8c352180af12e2758de108d4720a8f3cf4df"
+      "sha256": "f187f7aca14e913b63e6564e862b8f56ca6b7aec4ce1190e9897c1091f1b8dc5"
     },
     {
       "path": "seasons/s1-so101/SOURCES.md",
       "bytes": 1658,
-      "sha256": "8256eaf82675ca4cba477b06c8ac3cd5a79294efc6e9a393758f081c8269e2d4"
+      "sha256": "04dcadcd5baa9c048db64058b76d01e97e292438893dd7a2ac263fb8dd314f55"
     },
     {
       "path": "seasons/s1-so101/curriculum-catalog.md",
@@ -132,8 +132,8 @@
     },
     {
       "path": "seasons/s1-so101/so101-guide.md",
-      "bytes": 324590,
-      "sha256": "a69b92b6c146bc48b765b2ec78caf07f6e390b6abc443363050bf76649cdcdbf"
+      "bytes": 325824,
+      "sha256": "7b0adbb1f03467c05aaa4777bdcf0ba56e66b32c09b6259834570dcf5a30ac8f"
     },
     {
       "path": "seasons/s1-so101/third-gen-kits.md",

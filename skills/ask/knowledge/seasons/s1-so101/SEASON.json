@@ -3,7 +3,7 @@
   "title": "《一起手搓机器人》第一季 · SO-101",
   "robot": "SO-101 (6-DoF Leader + Follower)",
   "status": "active",
-  "latest_episode": "21",
+  "latest_episode": "23",
   "baseline": {
     "python": "3.12",
     "lerobot": "0.6.1",
